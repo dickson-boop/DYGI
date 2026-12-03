@@ -20,7 +20,14 @@ export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const target = normalize(pathname);
 
-  const match = rules.redirects.find((rule) => normalize(rule.source) === target);
+  const match = rules.redirects.find((rule) => {
+    if (normalize(rule.source) !== target) return false;
+    // Guard: never redirect to the same normalised path. Without this, rules like
+    // "/events/" -> "/events" match a request for "/events" and loop forever.
+    if (normalize(rule.destination) === target) return false;
+    return true;
+  });
+
   if (!match) {
     return NextResponse.next();
   }

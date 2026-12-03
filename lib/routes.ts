@@ -25,6 +25,8 @@ export const publicRoutes: SiteRoute[] = [
   { href: '/events', label: 'Events' },
   { href: '/donate', label: 'Donate' },
   { href: '/contact-dygi', label: 'Contact us' },
+  { href: '/contact-dygi/business', label: 'Business & partnerships' },
+  { href: '/contact-dygi/enroll', label: 'Youth & family signup' },
   { href: '/privacy', label: 'Privacy policy' },
   { href: '/terms', label: 'Terms and booking policy' },
   { href: '/accessibility', label: 'Accessibility' },

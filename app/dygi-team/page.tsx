@@ -1,0 +1,88 @@
+import type { Metadata } from 'next';
+import { PageHeader } from '@/components/PageHeader';
+import { CtaBand } from '@/components/CtaBand';
+import { getTeam, type TeamMember } from '@/lib/sanity/content';
+
+export const metadata: Metadata = {
+  title: 'Our Team',
+  description:
+    'Meet the people behind DYGI — leadership, program staff, and advisors working to open tech pathways for youth.',
+  alternates: { canonical: '/dygi-team' },
+};
+
+export const revalidate = 300;
+
+/** Public roster, used only when Sanity has no team documents yet. */
+const fallbackTeam: TeamMember[] = [
+  { _id: 'f1', name: 'Hal Reynolds', role: 'Founder & CEO' },
+  { _id: 'f2', name: 'Dan White', role: 'Co-Founder & Board of Advisors' },
+  { _id: 'f3', name: 'Lauren Reynolds', role: 'Sr. VP Partnerships & Employer Services' },
+  { _id: 'f4', name: 'Rayna Taylor', role: 'Director of Marketing & Digital Content Design' },
+  { _id: 'f5', name: 'David Le', role: 'Events Director' },
+  { _id: 'f6', name: 'Brandon Lutz', role: 'Operations Manager' },
+  { _id: 'f7', name: 'Lenny Silbernagle', role: 'Deployment Manager' },
+];
+
+/** Public advisors, shown as a secondary group. */
+const advisors = [
+  'Andrea Wood — President & CEO, Association of Corporate Citizenship Professionals',
+  'Steve Buchanan — Technology Leader, Jamf',
+  'Joe Berg — President, Data Stream',
+  'Sam Ndely — Program Officer, The Minneapolis Foundation',
+  'Adam Thao — Strategy & Performance Consultant, Xcel Energy',
+];
+
+export default async function TeamPage() {
+  const fromCms = await getTeam();
+  const team = fromCms.length > 0 ? fromCms : fallbackTeam;
+
+  return (
+    <>
+      <PageHeader
+        eyebrow="Our team"
+        title="Meet the team that makes the magic happen"
+        intro="Staff, leadership, and advisors building pathways from gaming to careers."
+      />
+
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="sr-only">Staff</h2>
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {team.map((member) => (
+            <li key={member._id} className="rounded-xl border border-line p-6 shadow-card">
+              <div
+                aria-hidden="true"
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-navy font-display text-lg font-bold text-orange"
+              >
+                {member.name
+                  .split(' ')
+                  .map((part) => part.charAt(0))
+                  .slice(0, 2)
+                  .join('')}
+              </div>
+              <h3 className="mt-4 font-display text-lg font-bold">{member.name}</h3>
+              {member.role ? <p className="mt-1 text-sm text-muted">{member.role}</p> : null}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-16">
+          <h2 className="font-display text-2xl font-bold">Board of advisors</h2>
+          <ul className="mt-4 space-y-2 text-muted">
+            {advisors.map((advisor) => (
+              <li key={advisor}>{advisor}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CtaBand
+        title="Work with us"
+        body="Whether you mentor, teach, or build — there is a place for you at DYGI."
+        primaryHref="/volunteer"
+        primaryLabel="Volunteer"
+        secondaryHref="/contact-dygi/business"
+        secondaryLabel="Partner with us"
+      />
+    </>
+  );
+}

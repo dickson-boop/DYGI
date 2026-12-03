@@ -1,0 +1,105 @@
+import type { Metadata } from 'next';
+import { PageHeader } from '@/components/PageHeader';
+import { CtaBand } from '@/components/CtaBand';
+import { getLocations, type LocationItem } from '@/lib/sanity/content';
+
+export const metadata: Metadata = {
+  title: 'Locations',
+  description:
+    'Find a DYGI program near you. We deliver in partner community spaces across Minneapolis and Saint Paul.',
+  alternates: { canonical: '/locations' },
+};
+
+export const revalidate = 300;
+
+/** Public locations, used only when Sanity has no location documents yet. */
+const fallbackLocations: LocationItem[] = [
+  {
+    _id: 'l1',
+    name: 'Jerry Gamble Boys & Girls Club',
+    address: { line1: '2410 N Irving Ave', city: 'Minneapolis', region: 'MN', postalCode: '55411' },
+  },
+  {
+    _id: 'l2',
+    name: 'Phyllis Wheatley Community Center',
+    address: { line1: '1301 N. 10th Avenue', city: 'Minneapolis', region: 'MN', postalCode: '55411' },
+  },
+  {
+    _id: 'l3',
+    name: 'Smart North',
+    address: { line1: '310 E 38th St', city: 'Minneapolis', region: 'MN', postalCode: '55409' },
+  },
+  {
+    _id: 'l4',
+    name: 'The JK Movement',
+    address: { line1: '1063 Iglehart Ave', city: 'Saint Paul', region: 'MN', postalCode: '55104' },
+  },
+  {
+    _id: 'l5',
+    name: 'The Sanneh Foundation',
+    address: { line1: '2090 Conway St', city: 'Saint Paul', region: 'MN', postalCode: '55119' },
+  },
+];
+
+function formatAddress(location: LocationItem): string {
+  const a = location.address;
+  if (!a) return '';
+  return [a.line1, a.city, a.region, a.postalCode].filter(Boolean).join(', ');
+}
+
+export default async function LocationsPage() {
+  const fromCms = await getLocations();
+  const locations = fromCms.length > 0 ? fromCms : fallbackLocations;
+
+  return (
+    <>
+      <PageHeader
+        eyebrow="Locations"
+        title="Where we work"
+        intro="We deliver programs in partner community spaces across Minneapolis and Saint Paul."
+      />
+
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="sr-only">Partner locations</h2>
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {locations.map((location) => {
+            const address = formatAddress(location);
+            const mapHref =
+              location.mapUrl ??
+              `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                `${location.name} ${address}`,
+              )}`;
+
+            return (
+              <li key={location._id} className="flex flex-col rounded-xl border border-line p-6">
+                <h3 className="font-display text-lg font-bold">{location.name}</h3>
+                {location.partner ? (
+                  <p className="mt-1 text-sm text-muted">With {location.partner}</p>
+                ) : null}
+                {address ? <p className="mt-3 text-sm text-muted">{address}</p> : null}
+                {location.hours ? <p className="mt-1 text-sm text-muted">{location.hours}</p> : null}
+                <a
+                  href={mapHref}
+                  className="mt-4 text-sm font-semibold text-orange-dark underline"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Directions
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <CtaBand
+        title="Want DYGI in your space?"
+        body="We partner with schools, community centres, and clubs to bring programs to where youth already are."
+        primaryHref="/partner"
+        primaryLabel="Partner with us"
+        secondaryHref="/programs"
+        secondaryLabel="See programs"
+      />
+    </>
+  );
+}

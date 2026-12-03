@@ -1,0 +1,86 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageHeader } from '@/components/PageHeader';
+import { CtaBand } from '@/components/CtaBand';
+
+export const metadata: Metadata = {
+  title: 'Partner with us',
+  description:
+    'Host DYGI programs, book the Drive, or build a sponsorship package for your organisation.',
+  alternates: { canonical: '/partner' },
+};
+
+const paths = [
+  {
+    title: 'Host a program',
+    body: 'Bring an academy or bootcamp to your school, club, or community centre. We handle curriculum and coaching; you provide the room and the young people.',
+    cta: 'Start a partnership',
+  },
+  {
+    title: 'Book DYGI Drive',
+    body: 'A mobile gaming and tech lab for events, festivals, and community days across the Twin Cities.',
+    cta: 'See availability',
+  },
+  {
+    title: 'Sponsor a cohort',
+    body: 'Fund a group through a full program and be recognised on the site, at events, and in the annual review.',
+    cta: 'See sponsor tiers',
+  },
+  {
+    title: 'Hire our graduates',
+    body: 'Meet emerging talent through job placement services and apprenticeship pipelines.',
+    cta: 'Talk to us',
+  },
+];
+
+export default function PartnerPage() {
+  return (
+    <>
+      <PageHeader
+        eyebrow="Partner with us"
+        title="Build a pipeline, not a photo op"
+        intro="DYGI partnerships are practical: rooms filled, skills built, and young people connected to real roles."
+      >
+        <Link
+          href="/contact-dygi/business"
+          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange-dark hover:text-white"
+        >
+          Start a conversation
+        </Link>
+        <Link
+          href="/dygi-drive"
+          className="rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+        >
+          Book the Drive
+        </Link>
+      </PageHeader>
+
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="font-display text-2xl font-bold">Ways to partner</h2>
+        <ul className="mt-6 grid gap-6 sm:grid-cols-2">
+          {paths.map((path) => (
+            <li key={path.title} className="rounded-xl border border-line p-6">
+              <h3 className="font-display text-lg font-bold">{path.title}</h3>
+              <p className="mt-2 text-sm text-muted">{path.body}</p>
+              <p className="mt-4 text-sm font-semibold text-orange-dark">{path.cta} →</p>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-10 text-sm text-muted">
+          All partnerships run through the Minneapolis Foundation, so contributions are
+          tax-deductible and documented.
+        </p>
+      </section>
+
+      <CtaBand
+        title="Tell us what you need"
+        body="Headcount, dates, and outcomes — we will shape a program around it."
+        primaryHref="/contact-dygi/business"
+        primaryLabel="Contact us"
+        secondaryHref="/get-involved"
+        secondaryLabel="Sponsor DYGI"
+      />
+    </>
+  );
+}
