@@ -4,6 +4,16 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { siteUrl } from '@/lib/site';
 
+/**
+ * Fonts: the design intent is Space Grotesk (display) + Inter (body), but
+ * `next/font/google` cannot fetch from this build environment (Google Fonts is
+ * unreachable). Until the font files are self-hosted (T-04), the same CSS
+ * variables resolve to system stacks in globals.css.
+ *
+ * To switch: add the .woff2 files, then use next/font/local and keep the same
+ * --font-inter / --font-grotesk variable names. No component changes needed.
+ */
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -21,16 +31,17 @@ export const metadata: Metadata = {
     description:
       'DYGI equips youth with real-world skills through mentorship, technology, and gamified learning experiences.',
   },
+  twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-screen flex-col font-sans">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-navy"
         >
           Skip to content
         </a>

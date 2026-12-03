@@ -5,35 +5,46 @@ Depends on `decisions.md`. Implements `requirements.md`.
 
 ---
 
-## 1. Navigation (keeps live slugs — default #10)
+## 1. Navigation — task-first, 5 groups + 2 buttons
 
 ```text
-Logo → Home                                            /
-  Programs ▾                                          /programs
-    Academies                                         /programs/academies
-    Bootcamps                                         /programs/bootcamps
-    Locations                                         /locations
-  DYGI Drive                                          /dygi-drive
-  Store                                               /store
-  DYGI App                                            /app
-  About Us ▾                                          /about-dygi
-    Mission & Impact                                  /about-dygi
-    DYGI Team                                         /dygi-team
-    Sponsors                                          /get-involved
-  Updates ▾
-    News                                              /newsletter
-    Events                                            /events
-  Donate                                              /donate
-  Contact                                             /contact-dygi
+Logo ── Programs ▾ ── DYGI Drive ── Store ── Get Involved ▾ ── About ▾ ── [Contact] [DONATE]
+
+Programs ▾
+  Academies                                         /programs/academies
+  Bootcamps                                         /programs/bootcamps
+  Locations                                         /locations
+DYGI Drive                                          /dygi-drive
+Store                                               /store
+Get Involved ▾
+  Donate                                            /donate
+  Sponsor                                           /get-involved
+  Volunteer                                         /volunteer          [NEW]
+  Partner with us                                   /partner            [NEW]
+About ▾
+  Mission & Impact                                  /about-dygi
+  Team                                              /dygi-team
+  News                                              /newsletter
+  Events                                            /events
+[Contact] (secondary button)                        /contact-dygi
+[DONATE]  (primary button)                          /donate
 ```
 
-Footer: the same links plus `/privacy`, `/terms`, `/accessibility`,
-`/safeguarding`, social profiles, and the legal name as registered.
+Footer mirrors the groups, plus `/privacy`, `/terms`, `/accessibility`,
+`/safeguarding`, social profiles, the legal name, and the 501(c)(3) line.
 
-Rationale for keeping `/about-dygi`, `/dygi-team`, `/get-involved`,
-`/contact-dygi`: Search Console already knows them, and renaming buys nothing.
-The v1 document's prettier slugs (`/about`, `/about/team`, `/contact`) are
-rejected in `decisions.md`.
+Rationale:
+- **Five groups + two buttons** is the proven nonprofit ceiling (charity:water,
+  Gates Foundation, UNICEF sit at 5–7 top-level items).
+- **Task-first, not org-chart:** Programs (join), Drive (book), Store (buy),
+  Get Involved (support), About (trust).
+- **Donate is both nested and persistent** — the always-visible revenue CTA.
+- **Volunteer** restores the orphaned internship programme from the old
+  "Invest" page (IT support, social media, event management, graphic design,
+  digital literacy).
+- **Live slugs are kept** (`/about-dygi`, `/dygi-team`, `/get-involved`,
+  `/contact-dygi`); nav labels change, URLs do not. `/volunteer` and
+  `/partner` are the only new routes.
 
 ---
 
@@ -54,6 +65,8 @@ rejected in `decisions.md`.
 | `/about-dygi` | Mission & impact | Donate / Partner | Page + Metrics (toggle) |
 | `/dygi-team` | Team directory | Contact | TeamMembers |
 | `/get-involved` | Sponsor recognition | Sponsor inquiry | Sponsors + Form |
+| `/volunteer` | Volunteer & internships | Apply | Page + Form |
+| `/partner` | Partner / host the Drive | Inquiry | Form + HubSpot |
 | `/newsletter` | Post listing | Read / Subscribe | Posts |
 | `/newsletter/[slug]` | Post detail | Share / Subscribe | Post |
 | `/events` | Event listing | Register | Events (derived status) |
@@ -226,4 +239,133 @@ Breakpoints 360 / 768 / 1024 / 1440. Booking and checkout are mobile-first —
 most family bookings will happen on a phone. Every interactive control is
 keyboard reachable with a visible focus ring; the booking flow is a single
 linear path with a persistent summary of the chosen package, date, and deposit.
+
+---
+
+## 12. UX principles & interaction patterns
+
+**Principles**
+
+1. **Mobile-first.** Most family bookings and donations happen on a phone; every flow must be thumb-complete at 360px.
+2. **One primary action per screen.** Never two competing primary buttons.
+3. **Clarity over cleverness.** Plain labels: "Book the Drive", "Donate", "Send message".
+4. **Trust above the fold.** Social proof and reassurance appear before the ask.
+5. **Never a dead end.** Every empty, error, or sold-out state offers a recovery path.
+
+### 12.1 Booking flow (`/dygi-drive`)
+
+- Four steps: **Location → Date & time → Package → Details & deposit**, with a step indicator.
+- **Sticky summary bar** carrying package, date, and deposit through every step.
+- **Minimal youth fields**: first name + age only (data minimisation).
+- **15-minute hold countdown** ("Your slot is held for 14:32") so a lost hold is never silent.
+- Deposit **and** balance due shown on the summary — no surprise at the event.
+- Payment step carries "Secure checkout · Powered by Stripe" and the refund-policy link.
+- Confirmation: "You're booked", what happens next, add-to-calendar.
+- No availability → the self-serve block becomes the inquiry prompt. The page never dead-ends.
+
+### 12.2 Forms
+
+- **Split first, then short**: two cards (Business / Youth & family), each ≤ 6 fields.
+- Validation on blur, an error summary at the top, `aria-live` announcements.
+- Consent is one plain-language checkbox linking to `/privacy`.
+- Autofill-friendly field types (`autocomplete="name email tel organization"`).
+- Success states say what happens next and to which address.
+- Email, phone, and social shown alongside every form — a form is never the only path.
+
+### 12.3 Donations
+
+- Persistent **Donate** button in the header on every page.
+- Suggested amounts with impact framing ("$25 = one student's session").
+- Three fields: amount → name/email → pay.
+- Reassurance at payment: 501(c)(3), tax-deductible, secure.
+- Recurring designed for but shipped in v2.
+
+### 12.4 Navigation & mobile
+
+- Sticky header with Donate always visible.
+- Full-screen mobile menu with 44px+ targets, not a cramped dropdown.
+- Breadcrumbs on depth-2+ pages (Home / Programs / Bootcamps).
+- Active/current page state everywhere.
+
+### 12.5 Store
+
+- Price and availability visible on every card; "Buy" is unambiguous about single-item checkout.
+- Quantity selector even without a cart (buy N of one item).
+- Confirmation plus Stripe receipt, and a clear "back to store".
+
+### 12.6 Trust (a conversion feature, not decoration)
+
+- Partner / "as seen at" logos on Home and the Drive page (State Fair, YMCA, Sanneh Foundation).
+- Testimonials with consent near every ask.
+- Verified metrics with the reporting period stated.
+- 501(c)(3) line in the footer and on every money page.
+
+### 12.7 Accessibility as UX
+
+- Focus moves to the top of each booking step and into the mobile menu when opened.
+- `aria-live` for validation errors and the hold countdown.
+- 44×44px touch targets, visible focus ring, no keyboard traps (Radix primitives).
+
+### 12.8 Perceived speed
+
+- Skeleton loaders on card grids instead of layout shift.
+- Loading states on Book / Donate during redirects.
+- Link prefetch on the primary nav (Next Link default).
+
+### 12.9 Empty and error states
+
+| State | What the user sees |
+|---|---|
+| No upcoming events | "New events are announced here — subscribe" |
+| No Drive availability | The inquiry form, inline |
+| Payment cancelled | Friendly return screen, try again, email fallback |
+| 404 | Search and top links (built) |
+
+### 12.10 Motion
+
+150–200ms ease transitions, subtle card lift on hover, and
+`prefers-reduced-motion` respected throughout.
+
+---
+
+## 13. Wireframes (content priority)
+
+**HOME**
+
+```text
+┌ STICKY NAV · Programs · Drive · Store · Get Involved · About · [Contact] [DONATE]
+├ HERO (navy) headline + subline · [Explore programs] [Book the Drive]
+│  trust strip: 501(c)(3) · Minneapolis Foundation · verified youth count
+├ AUDIENCE CARDS  For families · For students · For donors
+├ METRICS (only when verified)
+├ DYGI DRIVE band → [Check availability]
+├ PROGRAMS preview (3 cards)
+├ UPCOMING EVENTS (derived, max 3)
+├ TESTIMONIAL + PARTNER LOGOS
+└ CTA band → Get involved · Donate
+```
+
+**DYGI DRIVE**
+
+```text
+┌ HERO "DYGI Drive" + real vehicle photo · [Check availability]
+├ PACKAGES (3 cards: price · deposit · includes) · [Book]
+├ AVAILABILITY staff-gated: location → date → slot
+│  empty state → [Send an inquiry]
+├ FOR SCHOOLS & ORGANISATIONS → inquiry form (HubSpot)
+├ HOW IT WORKS (3 steps) · FAQ
+├ PHOTOS + SPONSOR WALL
+└ CTA band
+```
+
+**GET INVOLVED**
+
+```text
+┌ HERO "Support DYGI"
+├ 4 cards: [Donate] [Sponsor] [Volunteer] [Partner with us]
+├ SPONSOR TIERS table — Executive · Platinum · Gold · Community (named)
+├ 501(c)(3) tax note + Minneapolis Foundation line
+├ VOLUNTEER & INTERNSHIP openings
+└ CTA band
+```
 

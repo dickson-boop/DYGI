@@ -1,5 +1,13 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getHomeData, type UpcomingEvent } from '@/lib/sanity/queries';
+
+export const metadata: Metadata = {
+  title: 'DYGI — Helping youth reach greater potential',
+  description:
+    'DYGI equips youth with real-world skills through mentorship, technology, and gamified learning. Explore programs, book DYGI Drive, or support our work.',
+  alternates: { canonical: '/' },
+};
 
 export const revalidate = 300;
 
@@ -65,7 +73,7 @@ export default async function HomePage() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/programs"
-            className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white"
+            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange-dark hover:text-white"
           >
             Explore programs
           </Link>
@@ -170,7 +178,7 @@ export default async function HomePage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/dygi-drive"
-              className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white"
+              className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange-dark hover:text-white"
             >
               Check availability
             </Link>

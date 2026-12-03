@@ -23,6 +23,10 @@ Source of truth for the DYGI website rebuild (v2).
 - Spec package: **complete and validated**
 - Application code: **scaffolded and building**
   - Next.js 14 (App Router) + TypeScript + Tailwind
+  - **Design system:** navy `#073B4C` / orange `#F28C28` / white tokens, contrast rules,
+    Space Grotesk + Inter variables (system fallback until fonts self-hosted)
+  - **Navigation:** 5 groups + 2 buttons (Programs · DYGI Drive · Store · Get Involved · About
+    + Contact/Donate), sticky header, mobile panel with 44px targets
   - 19 Sanity schema types mirroring `spec/content-model.yaml`
   - Home page (CMS-driven with static fallback), real 404 with search,
     generated `sitemap.xml` (19 URLs) and `robots.txt`

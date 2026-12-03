@@ -19,6 +19,8 @@ export const publicRoutes: SiteRoute[] = [
   { href: '/about-dygi', label: 'About DYGI' },
   { href: '/dygi-team', label: 'DYGI Team' },
   { href: '/get-involved', label: 'Sponsors and partners' },
+  { href: '/volunteer', label: 'Volunteer and internships' },
+  { href: '/partner', label: 'Partner with us' },
   { href: '/newsletter', label: 'News and updates' },
   { href: '/events', label: 'Events' },
   { href: '/donate', label: 'Donate' },

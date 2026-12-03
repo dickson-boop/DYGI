@@ -140,7 +140,7 @@ Testimonial:
 
 Form:
   fields:
-    type: enum[business_inquiry, youth_signup, sponsor_inquiry, drive_inquiry]
+    type: enum[business_inquiry, youth_signup, sponsor_inquiry, drive_inquiry, volunteer_application, partner_inquiry]
     fields: [FormField]
     destinationMailbox: email
     hubspotPipeline: string?

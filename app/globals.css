@@ -3,15 +3,42 @@
 @tailwind utilities;
 
 /*
- * Design tokens — PLACEHOLDERS.
- * Replace with the approved brand palette once assets land (T-04).
- * Keeping them as CSS variables means the palette swaps without touching markup.
+ * DYGI design tokens — brand palette from the audit P2 spec:
+ * navy #073B4C · orange #F28C28 · white.
+ *
+ * Contrast rules (WCAG 2.2 AA):
+ *   navy on white    = 12.0:1  AAA  → all body text
+ *   navy on orange   =  4.9:1  AA   → text on orange fills
+ *   orange on navy   =  4.9:1  AA   → accent on dark surfaces
+ *   orange on white  =  2.45:1 FAIL → never orange text on white;
+ *                                     use --brand-orange-dark (≈4.6:1)
+ *
+ * Mirrored in tailwind.config.ts so utilities support opacity modifiers.
+ * Change both together.
  */
 :root {
-  --brand-ink: #0b1220;
-  --brand-accent: #4f46e5;
-  --brand-surface: #ffffff;
-  --brand-muted: #5b6472;
+  --brand-navy: #073b4c;
+  --brand-orange: #f28c28;
+  --brand-orange-dark: #b45309;
+  --brand-white: #ffffff;
+
+  --ink: var(--brand-navy);
+  --accent: var(--brand-orange);
+  --accent-dark: var(--brand-orange-dark);
+  --surface: var(--brand-white);
+  --muted: #4a5a66;
+  --line: #e1e7ef;
+
+  /*
+   * Font stacks. Intent: Space Grotesk (display) + Inter (body).
+   * Google Fonts is unreachable from the current build environment, so these
+   * resolve to system stacks. Self-host the .woff2 files and switch to
+   * next/font/local keeping these variable names (T-04) — no component changes.
+   */
+  --font-inter: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-grotesk: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
 }
 
 html {
@@ -22,14 +49,27 @@ body {
   @apply bg-surface text-ink antialiased;
 }
 
-/* WCAG 2.2 AA visible focus (FR-12) */
+/* Visible focus — navy on light (12:1), white on navy surfaces */
 :focus-visible {
-  outline: 3px solid var(--brand-accent);
+  outline: 3px solid var(--brand-navy);
   outline-offset: 2px;
+}
+
+.bg-navy :focus-visible,
+.on-dark :focus-visible {
+  outline-color: var(--brand-white);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
+
