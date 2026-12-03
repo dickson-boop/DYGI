@@ -37,8 +37,11 @@ stack is settled as **Next.js App Router**.
 | `architecture.json` | Real stack, integrations, security, SEO, hosting |
 | `tasks.json` | Execution backlog with honest estimates, risks, and owners |
 | `day0-signoff.md` | **One-page sign-off sheet** — 10 questions, who answers, what each blocks |
-| `snippets/next.config.js` | Redirect rules, 1:1 with `redirects.json` (validated) |
 | `snippets/env.example` | Environment variable template, 1:1 with `architecture.json` |
+
+> Redirects are implemented in the app at `middleware.ts` + `redirects.json`, not
+> in `next.config.js` — Next's config `redirects()` emits 308, and FR-09 requires
+> a literal 301.
 
 **Read order:** `decisions.md` → `audit-findings.md` → `requirements.md` →
 `design.md` → `content-model.yaml` → `architecture.json` → `tasks.json`.
