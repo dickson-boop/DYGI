@@ -1,0 +1,94 @@
+{
+  "_comment": "Legacy -> new redirect matrix for the DYGI rebuild. Implement in next.config.js `redirects()` (or Vercel edge config). Every rule must be a 301.",
+  "_generated": "2026-12-02",
+  "_basis": "Live route audit of dygi.org (see audit-findings.md). Live slugs are kept; only legacy or obsolete paths redirect.",
+
+  "normalization": {
+    "trailingSlash": false,
+    "lowercase": true,
+    "note": "Next.js trailingSlash:false handles the common cases; the explicit rules below exist so the behaviour does not depend on framework defaults."
+  },
+
+  "keep_as_is": [
+    "/",
+    "/about-dygi",
+    "/dygi-team",
+    "/get-involved",
+    "/locations",
+    "/contact-dygi",
+    "/newsletter",
+    "/events"
+  ],
+
+  "redirects": [
+    { "source": "/aboutdygi", "destination": "/about-dygi", "permanent": true },
+    { "source": "/aboutdygi/", "destination": "/about-dygi", "permanent": true },
+    { "source": "/about", "destination": "/about-dygi", "permanent": true },
+    { "source": "/about/", "destination": "/about-dygi", "permanent": true },
+    { "source": "/about/team", "destination": "/dygi-team", "permanent": true },
+    { "source": "/about/sponsors", "destination": "/get-involved", "permanent": true },
+    { "source": "/team", "destination": "/dygi-team", "permanent": true },
+    { "source": "/team/", "destination": "/dygi-team", "permanent": true },
+    { "source": "/sponsors", "destination": "/get-involved", "permanent": true },
+    { "source": "/sponsors/", "destination": "/get-involved", "permanent": true },
+    { "source": "/contact", "destination": "/contact-dygi", "permanent": true },
+    { "source": "/contact/", "destination": "/contact-dygi", "permanent": true },
+    { "source": "/contact/business", "destination": "/contact-dygi/business", "permanent": true },
+    { "source": "/contact/enroll", "destination": "/contact-dygi/enroll", "permanent": true },
+    { "source": "/updates", "destination": "/newsletter", "permanent": true },
+    { "source": "/updates/news", "destination": "/newsletter", "permanent": true },
+    { "source": "/updates/events", "destination": "/events", "permanent": true },
+    { "source": "/newsletter/", "destination": "/newsletter", "permanent": true },
+    { "source": "/events/", "destination": "/events", "permanent": true },
+    { "source": "/custom-built-blog-post-in-the-supertheme-phoenix", "destination": "/newsletter", "permanent": true },
+    { "source": "/custom-built-blog-post-in-the-supertheme-phoenix/", "destination": "/newsletter", "permanent": true },
+    { "source": "/invest", "destination": "/get-involved", "permanent": true },
+    { "source": "/meet-the-team", "destination": "/dygi-team", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true }
+  ],
+
+  "create_not_redirect": [
+    "/programs",
+    "/programs/academies",
+    "/programs/bootcamps",
+    "/locations/[slug]",
+    "/dygi-drive",
+    "/store",
+    "/store/[slug]",
+    "/app",
+    "/newsletter/[slug]",
+    "/events/[slug]",
+    "/donate",
+    "/privacy",
+    "/terms",
+    "/accessibility",
+    "/safeguarding",
+    "/contact-dygi/business",
+    "/contact-dygi/enroll",
+    "/book/success",
+    "/book/cancelled",
+    "/checkout/success",
+    "/checkout/cancelled"
+  ],
+
+  "external": {
+    "dygidrive.com": {
+      "status": "NXDOMAIN as of 2026-12-02",
+      "action": "No redirect is possible or required. Remove every reference to this domain from copy, emails, and social profiles. Re-register only if DYGI decides to hold the brand defensively."
+    },
+    "hubspot_payment_links": {
+      "status": "Three payments-na2.hubspot.com links live in the vendor app",
+      "action": "Retire after Stripe packages are seeded and tested. Do not delete until the Drive booking flow is live and QA'd, otherwise deposits stop working."
+    },
+    "hubspot_meetings_steven": {
+      "status": "meetings-na2.hubspot.com/steven-seley",
+      "action": "Keep for organisation sales calls only (FR-19). Not a Drive booking path."
+    }
+  },
+
+  "host": {
+    "canonical_host": "www.dygi.org",
+    "apex_behaviour": "dygi.org returns 307 -> https://www.dygi.org/ for every path",
+    "action": "Preserve exactly. NFR-08: do not break the apex 307 or the verified Search Console property."
+  }
+}

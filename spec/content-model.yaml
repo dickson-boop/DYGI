@@ -1,0 +1,234 @@
+# content-model.yaml — DYGI rebuild v2
+# Target: the existing Sanity project pz57gj4b (studio: dygi-studio.sanity.studio).
+# Types map 1:1 to Sanity schema files in schemaTypes/. Existing documents
+# (17 Post, 3 Event, images, team data) are reused — there is no content migration.
+# [NEW] marks types that must be created for the rebuild.
+
+SiteSettings:                        # singleton [NEW]
+  fields:
+    publicName: string               # "Disinvested Youth Gaming Initiative" (default #2)
+    legalName: string                # from the 501(c)(3) determination letter
+    metricsSectionToggle: boolean    # D-07 master switch
+    contactEmail: email
+    social: [url]
+    defaultSeo: SeoObject
+
+Page:
+  fields:
+    title: string
+    slug: slug
+    seo: SeoObject
+    sections: [SectionBlock]
+    status: enum[draft, published, archived]
+    publishedAt: datetime?
+
+SectionBlock:                        # flexible page builder block [NEW]
+  fields:
+    type: enum[hero, richText, cardGrid, metrics, cta, gallery, faq, quotingStyle]
+    heading: string?
+    body: rich_text?
+    image: image?
+    items: [object]                  # card / faq entries
+    variant: string?                 # presentation hint only
+
+Program:
+  fields:
+    name: string
+    slug: slug
+    type: enum[academy, bootcamp, tech_hub, drive]
+    summary: text
+    description: rich_text
+    ageRange: string
+    locations: [reference(Location)]
+    schedule: string
+    registrationUrl: url?
+    status: enum[active, coming_soon, archived]
+    heroImage: image?
+
+Location:
+  fields:
+    name: string
+    slug: slug
+    partner: string?
+    address: Address
+    hours: string?
+    programs: [reference(Program)]
+    mapUrl: url?
+    coordinates: geopoint?           # Mapbox (existing integration)
+    status: enum[active, coming_soon, archived]
+
+Event:
+  fields:
+    title: string
+    slug: slug
+    start: datetime
+    end: datetime                    # REQUIRED — see FR-08 / design.md §10
+    location: reference(Location)?
+    program: reference(Program)?
+    description: rich_text
+    registrationUrl: url?
+    status: derived[upcoming, past, cancelled]   # never stored as "upcoming"
+    heroImage: image?
+
+Post:
+  fields:
+    title: string
+    slug: slug
+    excerpt: text
+    body: rich_text
+    author: reference(TeamMember)
+    categories: [string]
+    publishedAt: datetime
+    heroImage: image?
+    seo: SeoObject
+
+TeamMember:
+  fields:
+    name: string
+    role: string                    # Hal Reynolds = President & CEO (per archive)
+    bio: rich_text
+    headshot: image
+    altText: string
+    photoPermission: enum[approved, pending, not_required, missing]   # [NEW]
+    order: integer
+    status: enum[current, former]
+
+Sponsor:
+  fields:
+    name: string
+    logo: image
+    tier: enum[executive, platinum, gold, community]
+    url: url?
+    status: enum[active, past]
+
+Metric:
+  fields:
+    label: string
+    value: string                   # never rendered when unset — FR-16
+    period: string                  # e.g. "in 12 months"
+    definition: string
+    source: string
+    verified: boolean               # must be true to render
+    display: boolean
+  notes: >
+    Renders only when SiteSettings.metricsSectionToggle is true AND verified is
+    true. If no metric qualifies, the whole section is omitted. This is the fix
+    for the live "0+" bug.
+
+Testimonial:
+  fields:
+    quote: text
+    name: string
+    role: string?
+    photo: image?
+    consentOnFile: boolean
+
+Form:
+  fields:
+    type: enum[business_inquiry, youth_signup, sponsor_inquiry, drive_inquiry]
+    fields: [FormField]
+    destinationMailbox: email
+    hubspotPipeline: string?
+    consentText: text
+    privacyUrl: url
+
+# ---------------------------------------------------------------------------
+# Booking types [NEW] — D-02, D-03, D-04, D-06
+# ---------------------------------------------------------------------------
+
+BookingPackage:
+  fields:
+    name: string
+    slug: slug
+    description: rich_text
+    price: money
+    depositAmount: money            # collected at booking (D-04)
+    durationMinutes: integer?
+    includes: [string]
+    locationPricing:                # D-03: price varies by location
+      - location: reference(Location)
+        price: money
+        depositAmount: money
+    status: enum[active, coming_soon, archived]
+    order: integer
+
+AvailabilityWindow:                 # staff-created in Sanity Studio (D-06)
+  fields:
+    location: reference(Location)
+    date: date
+    startTime: string               # "09:00"
+    endTime: string                 # "12:00"
+    capacity: integer               # default 1 party
+    packages: [reference(BookingPackage)]
+    notes: text?                    # internal only
+
+Booking:
+  fields:
+    reference: string               # short human-readable id (e.g. DYGI-2027-0001)
+    package: reference(BookingPackage)
+    packageSnapshot: object         # name/price/deposit captured at booking time
+    location: reference(Location)
+    window: reference(AvailabilityWindow)
+    date: date
+    startTime: string
+    endTime: string
+    guardian:
+      name: string
+      email: email
+      phone: string
+    youth:
+      - name: string
+        age: integer
+    notes: text?
+    consent:
+      accepted: boolean
+      version: string
+      acceptedAt: datetime
+    status: enum[pending_payment, confirmed, completed, cancelled, no_show, expired]
+    stripeSessionId: string?
+    stripePaymentIntentId: string?
+    depositPaid: money?
+    balanceDue: money?
+    hubspotDealId: string?
+    internalNotes: text?
+    holdExpiresAt: datetime?        # created + 15 minutes
+
+# ---------------------------------------------------------------------------
+# Shared types
+# ---------------------------------------------------------------------------
+
+SeoObject:
+  fields:
+    title: string
+    description: text
+    ogImage: image?
+    noindex: boolean
+
+Address:
+  fields:
+    line1: string
+    line2: string?
+    city: string
+    region: string
+    postalCode: string
+    country: string
+
+FormField:
+  fields:
+    name: string
+    label: string
+    type: enum[text, email, phone, textarea, select, checkbox, number, date]
+    required: boolean
+    options: [string]                # optional; only for select fields
+
+# ---------------------------------------------------------------------------
+# Notes
+# ---------------------------------------------------------------------------
+# 1. Existing data reused as-is: 17 Post (authors Hal Reynolds, Lenny
+#    Silbernagle, Dan White, David Le), 3 Event, images on cdn.sanity.io.
+# 2. Event.end is REQUIRED in the schema to prevent the malformed-date bug.
+# 3. BookingPackage locationPricing replaces the three live HubSpot payment
+#    links; seed the packages from those tiers before retiring the links.
+# 4. No type here stores a computed value (event status, booking capacity).
+#    Derived values are computed at read time, never persisted.
+

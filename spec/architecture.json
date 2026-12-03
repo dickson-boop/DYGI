@@ -1,0 +1,147 @@
+{
+  "_comment": "Technical architecture for the DYGI rebuild v2. Reflects what is already live (Sanity, HubSpot, Vercel, Cloudinary, Mapbox, GA4) and what the rebuild adds (Next.js, Stripe, Resend, Plausible).",
+  "_date": "2026-12-02",
+
+  "frontend": {
+    "framework": "Next.js (App Router), TypeScript",
+    "styling": "Tailwind CSS + design tokens",
+    "rendering": "SSG for marketing pages (Home, About, Team, Sponsors, Locations, Posts, Events); SSR + route handlers for forms, booking, commerce, and webhooks",
+    "hosting": "Vercel (existing account/domain; preserve apex 307 -> www.dygi.org)",
+    "images": "next/image; Sanity CDN (cdn.sanity.io) + existing Cloudinary (dynw7lxhc)",
+    "maps": "Mapbox GL (existing integration, reuse token)",
+    "video": "Mux or Cloudflare Stream, captions required; if no asset exists, render a designed placeholder (FR-05)",
+    "critical_css": "none required; keep marketing pages static"
+  },
+
+  "cms": {
+    "primary": "Sanity — EXISTING project pz57gj4b",
+    "studio": "https://dygi-studio.sanity.studio (existing)",
+    "schemas": "see content-model.yaml",
+    "roles": ["admin", "editor", "contributor"],
+    "workflow": "draft -> review -> publish",
+    "preview": "draft preview route per content type (required for FR-11)",
+    "backups": "daily export; Restore tested before launch (NFR-02)"
+  },
+
+  "commerce": {
+    "engine": "Stripe Checkout",
+    "decision": "D-01 — catalogue grid, per-product checkout session, NO cart, NO inventory in v1",
+    "tax": "Stripe Tax",
+    "receipts": "Stripe automatic receipts",
+    "notifications": "webhook -> Resend order notification to staff",
+    "card_data": "never touches DYGI infrastructure (hosted Checkout) — NFR-07"
+  },
+
+  "booking": {
+    "engine": "in-house (D-02), staff-gated availability (D-06)",
+    "availability_source": "Sanity AvailabilityWindow documents",
+    "pricing_source": "Sanity BookingPackage, with per-location overrides (D-03)",
+    "payment": "Stripe Checkout deposit at booking (D-04)",
+    "hold_policy": {
+      "status_on_create": "pending_payment",
+      "capacity_check": "atomic (transaction / conditional write)",
+      "expiry_minutes": 15,
+      "release": "scheduled sweep or lazy sweep on read"
+    },
+    "confirmation": "Stripe webhook (checkout.session.completed) -> Booking status confirmed",
+    "emails": ["guardian confirmation", "staff notification"],
+    "crm_sync": "best-effort HubSpot Contact + Deal; must never fail the booking",
+    "staff_actions": ["confirmed", "completed", "cancelled", "no_show"],
+    "refunds": "manual in the Stripe dashboard in v1",
+    "org_track": "inquiry form -> HubSpot Drive pipeline; Steven's meetings link retained for sales calls (FR-19)"
+  },
+
+  "crm": {
+    "provider": "HubSpot — EXISTING portal (na2)",
+    "pipelines": {
+      "business": "partnerships",
+      "youth": "program enrollment",
+      "drive": "Drive Bookings"
+    },
+    "existing_assets": {
+      "meetings": "https://meetings-na2.hubspot.com/steven-seley (org sales only)",
+      "payment_links": "3 payments-na2.hubspot.com links — retire after Stripe packages are seeded and QA'd"
+    },
+    "failure_mode": "log + email staff; the user-facing submission still succeeds"
+  },
+
+  "email": {
+    "transactional": "Resend",
+    "retiring": "EmailJS (currently used as the form fallback in the vendor app)",
+    "required_sends": ["form confirmation", "internal notification", "booking confirmation", "booking staff alert", "order notification", "inquiry confirmation"],
+    "consent_log": "stored per submission (version + timestamp), NFR-03"
+  },
+
+  "analytics": {
+    "product": "GA4 (existing gtag) + Plausible on youth-facing flows",
+    "consent": "banner gates all tracking; no tracking before consent",
+    "conversion_events": [
+      "store_purchase",
+      "drive_booking_click",
+      "drive_inquiry_submit",
+      "app_download_click",
+      "youth_signup_submit",
+      "business_inquiry_submit",
+      "donate_click",
+      "booking_confirmed (server-side)"
+    ]
+  },
+
+  "security": {
+    "headers": ["CSP", "HSTS", "X-Frame-Options", "Referrer-Policy"],
+    "forms": ["CSRF token", "rate limit", "honeypot", "Cloudflare Turnstile", "server-side validation"],
+    "webhooks": "Stripe signature verification; reject unsigned payloads",
+    "secrets": "Vercel environment variables only; never in the repo",
+    "youth_data": "minimisation + retention policy + consent log (NFR-03)"
+  },
+
+  "seo": {
+    "sitemap": "generated (replaces the current 1-URL sitemap with lastmod 2025-01-14)",
+    "robots": "generated (none exists today)",
+    "structured_data": ["NGO", "Event", "Product", "Article", "Person", "EducationalOccupationalProgram"],
+    "redirects": "next.config.js redirects() — see redirects.json",
+    "canonical_host": "www.dygi.org",
+    "search_console": "property already verified via meta tag; reuse for sitemap submission"
+  },
+
+  "hosting_and_dns": {
+    "platform": "Vercel",
+    "apex": "dygi.org 307 -> www.dygi.org (preserve)",
+    "rollback": "keep the vendor deployment addressable until 30 days after launch",
+    "environments": ["preview (per PR)", "staging", "production"]
+  },
+
+  "integrations_inventory": [
+    { "service": "Sanity", "state": "existing — project pz57gj4b", "action": "reuse; align schemas to content-model.yaml" },
+    { "service": "HubSpot", "state": "existing — na2 portal", "action": "reuse; add Drive Bookings pipeline and properties" },
+    { "service": "Vercel", "state": "existing — serves www.dygi.org", "action": "confirm owner of record (open item 5); create the new project/alias" },
+    { "service": "Cloudinary", "state": "existing — dynw7lxhc", "action": "reuse existing assets; no new uploads required" },
+    { "service": "Mapbox", "state": "existing token in bundle", "action": "reuse for /locations; restrict token by domain" },
+    { "service": "GA4", "state": "existing gtag", "action": "reuse; add conversion events + consent gating" },
+    { "service": "Search Console", "state": "existing verification meta tag", "action": "reuse for sitemap submission (T-22)" },
+    { "service": "Stripe", "state": "NEW", "action": "create account under DYGI; products/prices for store, packages, donations" },
+    { "service": "Resend", "state": "NEW", "action": "verify sending domain (dygi.org) with SPF/DKIM" },
+    { "service": "Plausible", "state": "NEW (optional)", "action": "youth-facing flows only; cookieless" },
+    { "service": "EmailJS", "state": "existing", "action": "retire at cutover" },
+    { "service": "HubSpot Payments", "state": "existing — 3 links", "action": "retire after Stripe packages QA'd" },
+    { "service": "dygidrive.com", "state": "NXDOMAIN", "action": "no action; remove all references" }
+  ],
+
+  "environment_variables": {
+    "sanity": ["NEXT_PUBLIC_SANITY_PROJECT_ID", "NEXT_PUBLIC_SANITY_DATASET", "SANITY_API_TOKEN", "SANITY_PREVIEW_SECRET"],
+    "stripe": ["STRIPE_SECRET_KEY", "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY", "STRIPE_WEBHOOK_SECRET"],
+    "hubspot": ["HUBSPOT_PRIVATE_APP_TOKEN"],
+    "email": ["RESEND_API_KEY", "STAFF_NOTIFICATION_EMAIL", "BUSINESS_INBOX", "PROGRAMS_INBOX"],
+    "maps": ["NEXT_PUBLIC_MAPBOX_TOKEN"],
+    "analytics": ["NEXT_PUBLIC_GA_ID", "NEXT_PUBLIC_PLAUSIBLE_DOMAIN"],
+    "antispam": ["TURNSTILE_SECRET_KEY", "NEXT_PUBLIC_TURNSTILE_SITE_KEY"],
+    "site": ["NEXT_PUBLIC_SITE_URL"]
+  },
+
+  "open_architecture_questions": [
+    "Store shipping: collect a shipping address via Stripe Checkout, or pickup-only at a Location? (affects Product.shippingProfile defaults)",
+    "Resend vs keeping EmailJS for v1 — Resend recommended, but it is a new account",
+    "Plausible account: self-hosted or cloud? Only needed if GA4 is deemed unsuitable on youth flows"
+  ]
+}
+

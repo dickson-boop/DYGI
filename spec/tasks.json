@@ -1,0 +1,285 @@
+{
+  "_meta": {
+    "project": "DYGI website rebuild v2",
+    "date": "2026-12-02",
+    "basis": "decisions.md (D-01..D-07), requirements.md, design.md",
+    "estimate_scale": "S = under 2h, M = 2-4h, L = 4-8h, XL = 1+ day",
+    "owners": {
+      "booking_ops": "Steven Seley",
+      "content": "Hal Reynolds",
+      "store_ops": "TBD",
+      "analytics": "TBD",
+      "repo_hosting": "TBD — GitHub org + Vercel owner of record"
+    }
+  },
+  "tasks": [
+    {
+      "id": "T-01",
+      "phase": "Day 0",
+      "title": "Confirm platform decisions",
+      "owner": "human",
+      "estimate": "done",
+      "status": "complete",
+      "acceptance": "decisions.md signed off. D-01..D-07 accepted with the metrics override (D-07)."
+    },
+    {
+      "id": "T-02",
+      "phase": "Day 0",
+      "title": "Access and accounts",
+      "owner": "human",
+      "estimate": "S",
+      "status": "blocking",
+      "acceptance": "GitHub org named; Vercel owner of record confirmed; DYGI holds access to Sanity pz57gj4b, HubSpot portal, Stripe (new), Resend (new), Cloudinary, Mapbox, GA4, Search Console. All secrets in DYGI's password manager. Blocks T-06.",
+      "note": "A deploy landed at 08:56 on 2026-12-02 while the site was being audited; ownership must be settled before scaffolding."
+    },
+    {
+      "id": "T-03",
+      "phase": "Day 0",
+      "title": "Verified metrics and legal brand name",
+      "owner": "human",
+      "estimate": "S",
+      "status": "blocking-content",
+      "acceptance": "Either three verified metric values with a stated 12-month period and source, or a written confirmation that the metrics section ships toggled off. Legal name taken from the 501(c)(3) determination letter / Form 990.",
+      "note": "Not build-blocking: D-07 makes the section absent when unverified."
+    },
+    {
+      "id": "T-04",
+      "phase": "Day 0",
+      "title": "Asset inventory and permissions",
+      "owner": "human",
+      "estimate": "M",
+      "status": "blocking-content",
+      "acceptance": "Asset folder with permission status per item: team headshots (photo permission), Drive interior/exterior photos, product photos, app promo video with captions, Google Play listing verified in Play Console. Every missing item explicitly marked 'not available' so a designed placeholder is chosen on Day 0, not discovered on Day 2."
+    },
+    {
+      "id": "T-05",
+      "phase": "Day 0",
+      "title": "Sign off IA and redirect matrix",
+      "owner": "human",
+      "estimate": "S",
+      "status": "blocking",
+      "acceptance": "design.md navigation and route map approved; redirects.json approved; confirmation that live slugs are kept."
+    },
+    {
+      "id": "T-06",
+      "phase": "Day 1",
+      "title": "Scaffold Next.js app, design tokens, layout shell",
+      "owner": "agent",
+      "estimate": "M",
+      "status": "ready-after-T-02",
+      "acceptance": "Repo builds and lints; preview deploys to Vercel; Tailwind tokens in place; header/footer/nav match design.md; apex-to-www 307 untouched on production.",
+      "depends_on": ["T-02"]
+    },
+    {
+      "id": "T-07",
+      "phase": "Day 1",
+      "title": "Sanity schemas and Studio",
+      "owner": "agent",
+      "estimate": "L",
+      "status": "pending",
+      "acceptance": "All types in content-model.yaml exist in project pz57gj4b; existing 17 posts and 3 events render unchanged; Event.end is required; SiteSettings.metricsSectionToggle exists; draft preview works.",
+      "depends_on": ["T-06"]
+    },
+    {
+      "id": "T-08",
+      "phase": "Day 1",
+      "title": "Core pages from CMS",
+      "owner": "agent",
+      "estimate": "L",
+      "status": "pending",
+      "acceptance": "Home, /about-dygi, /dygi-team, /get-involved, /locations, /newsletter (+detail), /events (+detail) render from Sanity. No metric renders unless verified. Past events excluded from Upcoming. The malformed Dec 23 event is corrected or blocked.",
+      "depends_on": ["T-07"]
+    },
+    {
+      "id": "T-09",
+      "phase": "Day 1",
+      "title": "Redirect matrix and 404 page",
+      "owner": "agent",
+      "estimate": "S",
+      "status": "pending",
+      "acceptance": "Every rule in redirects.json returns 301 (not 302). The 404 route is a real not-found page with search and top links — not the SPA homepage fallback.",
+      "depends_on": ["T-06"]
+    },
+    {
+      "id": "T-10",
+      "phase": "Day 1",
+      "title": "SEO baseline",
+      "owner": "agent",
+      "estimate": "M",
+      "status": "pending",
+      "acceptance": "Per-page title/description/canonical/Open Graph; generated sitemap.xml lists every public route with correct lastmod; robots.txt is a real text file; JSON-LD NGO, Person, Article, Event validate without errors.",
+      "depends_on": ["T-08"]
+    },
+    {
+      "id": "T-11",
+      "phase": "Day 2",
+      "title": "Drive page, packages, availability display",
+      "owner": "agent",
+      "estimate": "M",
+      "status": "pending",
+      "acceptance": "/dygi-drive is live with hero, package cards (per-location price applied), how-it-works, FAQ, photos, sponsor wall. Availability section lists only future windows with remaining capacity. With no windows open it shows the inquiry prompt. No 'Coming soon' copy anywhere.",
+      "depends_on": ["T-07", "T-08"]
+    },
+    {
+      "id": "T-12",
+      "phase": "Day 2",
+      "title": "Booking engine (critical path)",
+      "owner": "agent + human QA",
+      "estimate": "XL",
+      "status": "at-risk",
+      "acceptance": "Location/date/window/package selection; hold created with atomic capacity check before any Stripe session; 15-minute expiry releases capacity; Stripe Checkout deposit completes with a test card; webhook (signature verified) sets status confirmed; guardian confirmation + staff notification emails send; HubSpot Contact + Deal created (failure non-blocking); staff can move confirmed to completed/cancelled/no_show. Double-booking test: two simultaneous holds on the last slot must yield one success and one 409.",
+      "depends_on": ["T-11"],
+      "risk": "Largest single item in the plan. If it slips, cut T-15 and T-16 or move T-20 to post-launch — do not cut the expiry/concurrency logic."
+    },
+    {
+      "id": "T-13",
+      "phase": "Day 2",
+      "title": "Split contact forms and organisation inquiry",
+      "owner": "agent",
+      "estimate": "M",
+      "status": "pending",
+      "acceptance": "/contact-dygi/business and /contact-dygi/enroll route to separate mailboxes and separate HubSpot pipelines, with distinct consent text and confirmation emails. The Drive inquiry creates a Deal in the Drive Bookings pipeline. All three forms enforce honeypot, Turnstile, rate limiting, and server validation.",
+      "depends_on": ["T-07"]
+    },
+    {
+      "id": "T-14",
+      "phase": "Day 2",
+      "title": "Store: catalogue grid and Stripe Checkout",
+      "owner": "agent + human QA",
+      "estimate": "L",
+      "status": "pending",
+      "acceptance": "Grid and detail pages render active Products; Buy creates a Stripe Checkout session for that single product; a test purchase completes; receipt is issued by Stripe; the order-notification webhook emails staff; tax applies; shipping vs pickup behaviour matches the documented decision.",
+      "depends_on": ["T-07"]
+    },
+    {
+      "id": "T-15",
+      "phase": "Day 2",
+      "title": "App page",
+      "owner": "agent",
+      "estimate": "S",
+      "status": "pending",
+      "acceptance": "/app is live. Video plays on mobile with captions, or the designed placeholder renders if no asset exists. App Store link verified. Google Play link included only if T-04 verified the listing.",
+      "depends_on": ["T-06"]
+    },
+    {
+      "id": "T-16",
+      "phase": "Day 2",
+      "title": "Donate page",
+      "owner": "agent",
+      "estimate": "S",
+      "status": "pending",
+      "acceptance": "/donate completes a one-time Stripe Checkout donation with a receipt; donate_click fires after consent.",
+      "depends_on": ["T-06"]
+    },
+    {
+      "id": "T-17",
+      "phase": "Day 3",
+      "title": "Security hardening and form penetration test",
+      "owner": "agent + human",
+      "estimate": "M",
+      "status": "pending",
+      "acceptance": "CSRF, rate-limit, and Turnstile tests pass on every form; Stripe webhook rejects unsigned payloads; CSP, HSTS, X-Frame-Options, and Referrer-Policy present on production; no high findings.",
+      "depends_on": ["T-12", "T-13", "T-14"]
+    },
+    {
+      "id": "T-18",
+      "phase": "Day 3",
+      "title": "Accessibility audit and fixes",
+      "owner": "agent + human",
+      "estimate": "M",
+      "status": "pending",
+      "acceptance": "WCAG 2.2 AA checklist complete: keyboard traversal of the booking and contact flows, visible focus, form labels, contrast, alt text. Screen-reader smoke test passed.",
+      "depends_on": ["T-08", "T-11"]
+    },
+    {
+      "id": "T-19",
+      "phase": "Day 3",
+      "title": "Performance and mobile QA",
+      "owner": "agent + human",
+      "estimate": "M",
+      "status": "pending",
+      "acceptance": "LCP under 2.5s on throttled 4G mobile, CLS under 0.1, INP under 200ms, tested at 360/768/1024/1440. Issue log with screenshots.",
+      "depends_on": ["T-08", "T-11", "T-14"]
+    },
+    {
+      "id": "T-20",
+      "phase": "Day 3",
+      "title": "Trust and legal pages",
+      "owner": "agent draft + human approve",
+      "estimate": "M",
+      "status": "pending",
+      "acceptance": "/privacy, /terms (including the booking and refund policy), /accessibility, and /safeguarding published and linked in the footer. Refund wording matches what Stripe is actually configured to do.",
+      "depends_on": ["T-05"]
+    },
+    {
+      "id": "T-21",
+      "phase": "Day 3",
+      "title": "Analytics events and consent gating",
+      "owner": "agent",
+      "estimate": "M",
+      "status": "pending",
+      "acceptance": "All eight FR-10 events visible in GA4 debug; consent banner blocks every tag before acceptance; Plausible (cookieless) active on youth-facing flows; no analytics payload contains youth personal data.",
+      "depends_on": ["T-12", "T-13", "T-14", "T-16"]
+    },
+    {
+      "id": "T-22",
+      "phase": "Day 3",
+      "title": "Search Console cleanup and sitemap submission",
+      "owner": "human",
+      "estimate": "S",
+      "status": "pending",
+      "acceptance": "The legacy placeholder URL is removed from the index; the new sitemap is submitted and accepted; rich results validate for NGO, Event, Product, Article, and Person.",
+      "depends_on": ["T-10"]
+    },
+    {
+      "id": "T-23",
+      "phase": "Launch",
+      "title": "Launch review and rollback rehearsal",
+      "owner": "human",
+      "estimate": "S",
+      "status": "pending",
+      "acceptance": "Rollback rehearsed (restore the vendor deployment alias within 10 minutes); one named owner per integration (Sanity, HubSpot, Stripe, Resend, Vercel, Cloudinary, Mapbox, GA4); launch signed off against definition_of_done.",
+      "depends_on": ["T-17", "T-18", "T-19", "T-20", "T-21", "T-22"]
+    },
+    {
+      "id": "T-24",
+      "phase": "Post-launch",
+      "title": "30-day review",
+      "owner": "human",
+      "estimate": "S",
+      "status": "pending",
+      "acceptance": "Store, booking, and analytics owners confirmed in writing; conversion events reviewed against baseline; sitemap coverage and 404 report reviewed; booking no-show and refund rates reviewed."
+    }
+  ],
+  "timeline": {
+    "critical_path": ["T-11", "T-12"],
+    "day_2_load": "T-11 through T-16 is more than one day of work with T-12 at XL. Plan for T-12 to spill into Day 3 morning, and run T-17/T-18 in parallel once forms are stable.",
+    "cut_order_if_slipping": ["T-16 donate (ship Day 4)", "T-15 app page (ship Day 4)", "T-20 trust pages (ship within week, but before any marketing push)"],
+    "never_cut": ["booking concurrency and 15-minute expiry", "webhook signature verification", "form rate limiting", "redirects"],
+    "reality_note": "The v1 document's three-day plan was written before the booking engine and the store existed. Three days is achievable only if T-02 through T-05 close during Day 0 and T-12 does not grow scope. Treat four working days as the honest estimate, three as the stretch."
+  },
+  "definition_of_done": [
+    "Zero internal 404s; every legacy URL in redirects.json returns 301",
+    "No metric renders unverified; the About page cannot show 0+",
+    "Past events never appear under Upcoming; no event without an end time can publish",
+    "/dygi-drive live with working self-serve booking and inquiry fallback",
+    "One end-to-end test booking: deposit paid, webhook confirmed, emails sent, HubSpot deal created",
+    "One end-to-end test purchase: Stripe receipt, staff notification, tax applied",
+    "One end-to-end test donation",
+    "Split inquiry forms route to separate mailboxes and pipelines with confirmations",
+    "Both app store links verified (Play only if console-verified)",
+    "WCAG 2.2 AA smoke test passed",
+    "Performance budgets met at 360/768/1024/1440",
+    "sitemap.xml and robots.txt valid and submitted; structured data validates",
+    "Consent-gated analytics with eight conversion events firing",
+    "Trust pages published and linked",
+    "Rollback rehearsed and documented"
+  ],
+  "post_launch_owners": {
+    "content": "Hal Reynolds",
+    "booking_operations": "Steven Seley",
+    "store_operations": "TBD",
+    "analytics": "TBD",
+    "technical_maintenance": "TBD"
+  }
+}
