@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens — PLACEHOLDERS.
+ * Replace with the approved brand palette once assets land (T-04).
+ * Keeping them as CSS variables means the palette swaps without touching markup.
+ */
+:root {
+  --brand-ink: #0b1220;
+  --brand-accent: #4f46e5;
+  --brand-surface: #ffffff;
+  --brand-muted: #5b6472;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-surface text-ink antialiased;
+}
+
+/* WCAG 2.2 AA visible focus (FR-12) */
+:focus-visible {
+  outline: 3px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

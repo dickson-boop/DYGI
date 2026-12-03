@@ -21,8 +21,34 @@ Source of truth for the DYGI website rebuild (v2).
 ## Status
 
 - Spec package: **complete and validated**
-- Hard blocker: `T-02` — Vercel owner of record (GitHub repo now resolved)
-- Application code: **not yet scaffolded**
+- Application code: **scaffolded and building**
+  - Next.js 14 (App Router) + TypeScript + Tailwind
+  - 19 Sanity schema types mirroring `spec/content-model.yaml`
+  - Home page (CMS-driven with static fallback), real 404 with search,
+    generated `sitemap.xml` (19 URLs) and `robots.txt`
+  - 24 legacy redirects live in `next.config.js`
+- Outstanding blocker: `T-02` — **Vercel owner of record** (GitHub resolved)
+
+## Local development
+
+```bash
+npm install
+cp .env.example .env.local    # fill in as credentials arrive
+npm run dev                   # http://localhost:3000
+npm run build                 # verified: compiles + type-checks clean
+```
+
+The Home page renders static fallback copy while Sanity credentials are absent,
+so the app builds and deploys before any secrets exist. Metrics and events only
+appear when the CMS supplies verified data (FR-16 / FR-08).
+
+## Known environment note
+
+`npm install` on this machine is slow (registry latency) and long downloads can
+drop mid-stream (`ECONNRESET`). The SWC binary must be complete (135,864,320
+bytes); a truncated one fails with *"not a valid Win32 application"*. If that
+happens, re-extract `@next/swc-win32-x64-msvc@14.2.33` from a verified tarball.
+
 
 ## Repo conventions
 

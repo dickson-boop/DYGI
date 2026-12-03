@@ -82,6 +82,21 @@ Post:
     heroImage: image?
     seo: SeoObject
 
+Product:
+  fields:
+    name: string
+    slug: slug
+    description: rich_text
+    price: money
+    compareAtPrice: money?
+    images: [image]
+    shippingProfile: enum[standard, pickup_only, digital]
+    taxCode: string
+    status: enum[draft, active, archived]
+  notes: >
+    Deliberately omitted in v1 (D-01): variants and inventory. Stripe Checkout
+    has no stock counts, so the store ships without them.
+
 TeamMember:
   fields:
     name: string
