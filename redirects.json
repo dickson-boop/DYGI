@@ -1,0 +1,35 @@
+{
+  "_comment": "Single source of truth for legacy redirects. Consumed by middleware.ts, which emits literal 301s (Next's next.config redirects() only emits 308). Mirrors spec/redirects.json.",
+  "redirects": [
+    { "source": "/aboutdygi", "destination": "/about-dygi" },
+    { "source": "/aboutdygi/", "destination": "/about-dygi" },
+    { "source": "/about", "destination": "/about-dygi" },
+    { "source": "/about/", "destination": "/about-dygi" },
+    { "source": "/about/team", "destination": "/dygi-team" },
+    { "source": "/about/sponsors", "destination": "/get-involved" },
+    { "source": "/team", "destination": "/dygi-team" },
+    { "source": "/team/", "destination": "/dygi-team" },
+    { "source": "/sponsors", "destination": "/get-involved" },
+    { "source": "/sponsors/", "destination": "/get-involved" },
+    { "source": "/meet-the-team", "destination": "/dygi-team" },
+    { "source": "/invest", "destination": "/get-involved" },
+    { "source": "/contact", "destination": "/contact-dygi" },
+    { "source": "/contact/", "destination": "/contact-dygi" },
+    { "source": "/contact/business", "destination": "/contact-dygi/business" },
+    { "source": "/contact/enroll", "destination": "/contact-dygi/enroll" },
+    { "source": "/updates", "destination": "/newsletter" },
+    { "source": "/updates/news", "destination": "/newsletter" },
+    { "source": "/updates/events", "destination": "/events" },
+    { "source": "/newsletter/", "destination": "/newsletter" },
+    { "source": "/events/", "destination": "/events" },
+    {
+      "source": "/custom-built-blog-post-in-the-supertheme-phoenix",
+      "destination": "/newsletter"
+    },
+    {
+      "source": "/custom-built-blog-post-in-the-supertheme-phoenix/",
+      "destination": "/newsletter"
+    },
+    { "source": "/home", "destination": "/" }
+  ]
+}

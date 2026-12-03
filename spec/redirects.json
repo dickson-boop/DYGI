@@ -2,6 +2,7 @@
   "_comment": "Legacy -> new redirect matrix for the DYGI rebuild. Implement in next.config.js `redirects()` (or Vercel edge config). Every rule must be a 301.",
   "_generated": "2026-12-02",
   "_basis": "Live route audit of dygi.org (see audit-findings.md). Live slugs are kept; only legacy or obsolete paths redirect.",
+  "_implementation": "Repo root ./redirects.json mirrors this file and is consumed by middleware.ts, which returns a literal 301. Next's next.config redirects() was rejected because it emits 308 for permanent:true.",
 
   "normalization": {
     "trailingSlash": false,

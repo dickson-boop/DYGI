@@ -26,7 +26,7 @@ Source of truth for the DYGI website rebuild (v2).
   - 19 Sanity schema types mirroring `spec/content-model.yaml`
   - Home page (CMS-driven with static fallback), real 404 with search,
     generated `sitemap.xml` (19 URLs) and `robots.txt`
-  - 24 legacy redirects live in `next.config.js`
+  - 24 legacy redirects — **literal 301s** via `middleware.ts` + `redirects.json`
 - Outstanding blocker: `T-02` — **Vercel owner of record** (GitHub resolved)
 
 ## Local development

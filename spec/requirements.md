@@ -54,6 +54,8 @@ not accidental.
 
 **FR-09 — Redirects and 404.** Every legacy URL in `redirects.json` returns a
 **301**. The 404 page offers search and top links.
+*(Implementation note: served from `middleware.ts` because Next's config
+`redirects()` emits 308 for permanent rules; verified 301 in the built app.)*
 
 **FR-10 — Conversion analytics.** Track `store_purchase`, `drive_booking_click`,
 `drive_inquiry_submit`, `app_download_click`, `youth_signup_submit`,
