@@ -80,7 +80,7 @@ export default async function LocationsPage() {
                 {location.hours ? <p className="mt-1 text-sm text-muted">{location.hours}</p> : null}
                 <a
                   href={mapHref}
-                  className="mt-4 text-sm font-semibold text-orange-dark underline"
+                  className="mt-4 text-sm font-semibold text-link underline"
                   target="_blank"
                   rel="noreferrer"
                 >

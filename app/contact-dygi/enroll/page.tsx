@@ -27,7 +27,7 @@ export default function EnrollPage() {
           <p className="mt-1">
             We reply within two business days with the next start date and the closest location. We
             only collect what we need to answer you — see our{' '}
-            <Link href="/privacy" className="font-semibold text-orange-dark underline">
+            <Link href="/privacy" className="font-semibold text-link underline">
               privacy policy
             </Link>
             .
@@ -36,7 +36,7 @@ export default function EnrollPage() {
 
         <p className="mt-8 text-sm text-muted">
           Prefer email?{' '}
-          <a href="mailto:hello@dygi.org" className="font-semibold text-orange-dark underline">
+          <a href="mailto:hello@dygi.org" className="font-semibold text-link underline">
             hello@dygi.org
           </a>
         </p>

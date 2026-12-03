@@ -57,7 +57,7 @@ export default function PrivacyPage() {
       <h2>Your choices</h2>
       <p>
         You can ask us what we hold about you, request a correction, or ask us to delete it. Email{' '}
-        <a href="mailto:hello@dygi.org" className="font-semibold text-orange-dark underline">
+        <a href="mailto:hello@dygi.org" className="font-semibold text-link underline">
           hello@dygi.org
         </a>
         .
@@ -66,11 +66,11 @@ export default function PrivacyPage() {
       <h2>Contact</h2>
       <p>
         Questions about this policy go to{' '}
-        <a href="mailto:hello@dygi.org" className="font-semibold text-orange-dark underline">
+        <a href="mailto:hello@dygi.org" className="font-semibold text-link underline">
           hello@dygi.org
         </a>{' '}
         — or use our{' '}
-        <Link href="/contact-dygi" className="font-semibold text-orange-dark underline">
+        <Link href="/contact-dygi" className="font-semibold text-link underline">
           contact page
         </Link>
         .

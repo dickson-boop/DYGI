@@ -62,7 +62,7 @@ export default function PartnerPage() {
             <li key={path.title} className="rounded-xl border border-line p-6">
               <h3 className="font-display text-lg font-bold">{path.title}</h3>
               <p className="mt-2 text-sm text-muted">{path.body}</p>
-              <p className="mt-4 text-sm font-semibold text-orange-dark">{path.cta} →</p>
+              <p className="mt-4 text-sm font-semibold text-link">{path.cta} →</p>
             </li>
           ))}
         </ul>

@@ -29,7 +29,7 @@ export default function ContactPage() {
             <p className="mt-2 text-muted">
               Sponsorship, hosting a program, hiring graduates, or press.
             </p>
-            <p className="mt-4 text-sm font-semibold text-orange-dark">Start a conversation →</p>
+            <p className="mt-4 text-sm font-semibold text-link">Start a conversation →</p>
           </Link>
           <Link
             href="/contact-dygi/enroll"
@@ -39,17 +39,17 @@ export default function ContactPage() {
             <p className="mt-2 text-muted">
               Program signups, ages, locations, and questions from parents and guardians.
             </p>
-            <p className="mt-4 text-sm font-semibold text-orange-dark">Register interest →</p>
+            <p className="mt-4 text-sm font-semibold text-link">Register interest →</p>
           </Link>
         </div>
 
         <div className="mt-12 rounded-xl border border-line bg-line/20 p-6 text-sm text-muted">
           Prefer email? Reach us at{' '}
-          <a href="mailto:hello@dygi.org" className="font-semibold text-orange-dark underline">
+          <a href="mailto:hello@dygi.org" className="font-semibold text-link underline">
             hello@dygi.org
           </a>{' '}
           and we will route it to the right person. Our site is{' '}
-          <a href={siteUrl} className="font-semibold text-orange-dark underline">
+          <a href={siteUrl} className="font-semibold text-link underline">
             dygi.org
           </a>
           .

@@ -6,28 +6,27 @@
  * DYGI design tokens — brand palette from the audit P2 spec:
  * navy #073B4C · orange #F28C28 · white.
  *
+ * Values are RGB channel triplets so Tailwind can apply opacity
+ * (e.g. bg-line/60) while themes swap the variables.
+ *
  * Contrast rules (WCAG 2.2 AA):
- *   navy on white    = 12.0:1  AAA  → all body text
+ *   navy on white    = 12.0:1  AAA  → body text (light)
  *   navy on orange   =  4.9:1  AA   → text on orange fills
  *   orange on navy   =  4.9:1  AA   → accent on dark surfaces
- *   orange on white  =  2.45:1 FAIL → never orange text on white;
- *                                     use --brand-orange-dark (≈4.6:1)
- *
- * Mirrored in tailwind.config.ts so utilities support opacity modifiers.
- * Change both together.
+ *   orange on white  =  2.45:1 FAIL → light mode links use --link (#B45309)
  */
 :root {
-  --brand-navy: #073b4c;
-  --brand-orange: #f28c28;
-  --brand-orange-dark: #b45309;
-  --brand-white: #ffffff;
+  color-scheme: light;
 
-  --ink: var(--brand-navy);
-  --accent: var(--brand-orange);
-  --accent-dark: var(--brand-orange-dark);
-  --surface: var(--brand-white);
-  --muted: #4a5a66;
-  --line: #e1e7ef;
+  --navy: 7 59 76; /* #073B4C */
+  --accent: 242 140 40; /* #F28C28 */
+  --orange-dark: 180 83 9; /* #B45309 */
+
+  --ink: 7 59 76;
+  --surface: 255 255 255;
+  --muted: 74 90 102; /* #4A5A66 */
+  --line: 225 231 239; /* #E1E7EF */
+  --link: 180 83 9; /* #B45309 — 4.6:1 on white */
 
   /*
    * Font stacks. Intent: Space Grotesk (display) + Inter (body).
@@ -41,6 +40,20 @@
     sans-serif;
 }
 
+/*
+ * Dark theme. Surface is a shade darker than the brand navy so hero and footer
+ * sections stay distinguishable from the page.
+ */
+.dark {
+  color-scheme: dark;
+
+  --ink: 255 255 255;
+  --surface: 5 42 55; /* #052A37 */
+  --muted: 169 188 200; /* #A9BCC8 — ~7:1 on surface */
+  --line: 42 74 85; /* ~15% white over surface */
+  --link: 242 140 40; /* orange reads at ~6:1 on dark; B45309 does not */
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -51,13 +64,13 @@ body {
 
 /* Visible focus — navy on light (12:1), white on navy surfaces */
 :focus-visible {
-  outline: 3px solid var(--brand-navy);
+  outline: 3px solid rgb(var(--ink));
   outline-offset: 2px;
 }
 
 .bg-navy :focus-visible,
 .on-dark :focus-visible {
-  outline-color: var(--brand-white);
+  outline-color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -72,4 +85,5 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
 

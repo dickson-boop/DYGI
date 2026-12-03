@@ -110,7 +110,7 @@ export function ContactForm({ variant }: { variant: Variant }) {
         <input id="consent" name="consent" type="checkbox" required className="mt-1 h-4 w-4" />
         <label htmlFor="consent" className="text-sm text-muted">
           I agree to DYGI storing this information to respond to my enquiry. See our{' '}
-          <a href="/privacy" className="font-semibold text-orange-dark underline">
+          <a href="/privacy" className="font-semibold text-link underline">
             privacy policy
           </a>
           .

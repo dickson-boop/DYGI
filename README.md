@@ -24,6 +24,7 @@ Source of truth for the DYGI website rebuild (v2).
 - Application code: **scaffolded and building**
   - Next.js 14 (App Router) + TypeScript + Tailwind
   - **Design system:** navy `#073B4C` / orange `#F28C28` / white tokens, contrast rules,
+    **light + dark themes** (persisted, no flash of wrong theme),
     Space Grotesk + Inter variables (system fallback until fonts self-hosted)
   - **Navigation:** 5 groups + 2 buttons (Programs · DYGI Drive · Store · Get Involved · About
     + Contact/Donate), sticky header, mobile panel with 44px targets

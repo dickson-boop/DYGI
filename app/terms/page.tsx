@@ -49,7 +49,7 @@ export default function TermsPage() {
 
       <h2>Contact</h2>
       <p>
-        Questions about a booking: <a href="mailto:hello@dygi.org" className="font-semibold text-orange-dark underline">hello@dygi.org</a>.
+        Questions about a booking: <a href="mailto:hello@dygi.org" className="font-semibold text-link underline">hello@dygi.org</a>.
       </p>
     </LegalLayout>
   );

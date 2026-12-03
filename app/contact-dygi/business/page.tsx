@@ -26,7 +26,7 @@ export default function BusinessContactPage() {
           <p className="font-semibold text-ink">Prefer email?</p>
           <p className="mt-1">
             Write to{' '}
-            <a href="mailto:hello@dygi.org" className="font-semibold text-orange-dark underline">
+            <a href="mailto:hello@dygi.org" className="font-semibold text-link underline">
               hello@dygi.org
             </a>{' '}
             and we will route it to partnerships.
@@ -35,7 +35,7 @@ export default function BusinessContactPage() {
 
         <p className="mt-8 text-sm text-muted">
           Looking to book the gaming van instead?{' '}
-          <Link href="/dygi-drive" className="font-semibold text-orange-dark underline">
+          <Link href="/dygi-drive" className="font-semibold text-link underline">
             See DYGI Drive
           </Link>
           .

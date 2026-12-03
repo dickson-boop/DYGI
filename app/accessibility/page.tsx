@@ -43,7 +43,7 @@ export default function AccessibilityPage() {
         you need another way in the meantime.
       </p>
       <p>
-        Email <a href="mailto:hello@dygi.org" className="font-semibold text-orange-dark underline">hello@dygi.org</a>{' '}
+        Email <a href="mailto:hello@dygi.org" className="font-semibold text-link underline">hello@dygi.org</a>{' '}
         with the page and what happened. We aim to respond within two business days.
       </p>
     </LegalLayout>

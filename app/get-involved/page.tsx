@@ -121,7 +121,7 @@ export default async function SponsorsPage() {
                 {sponsor.url ? (
                   <a
                     href={sponsor.url}
-                    className="mt-2 inline-block text-sm font-semibold text-orange-dark underline"
+                    className="mt-2 inline-block text-sm font-semibold text-link underline"
                   >
                     Website
                   </a>
@@ -132,7 +132,7 @@ export default async function SponsorsPage() {
         ) : (
           <p className="mt-3 text-muted">
             Sponsor recognition is being updated. Interested in being listed here?{' '}
-            <Link href="/contact-dygi/business" className="font-semibold text-orange-dark underline">
+            <Link href="/contact-dygi/business" className="font-semibold text-link underline">
               Start a conversation
             </Link>
             .

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 /**
  * Primary navigation — spec/design.md §1: 5 groups + 2 buttons.
@@ -92,6 +93,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto hidden items-center gap-2 lg:flex">
+          <ThemeToggle />
           <Link
             href="/contact-dygi"
             className="rounded-lg border border-line px-4 py-2 text-sm font-semibold hover:bg-line/60"
@@ -148,7 +150,11 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 grid grid-cols-2 gap-2">
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <span className="text-sm font-semibold">Theme</span>
+              <ThemeToggle />
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-2">
               <Link
                 href="/contact-dygi"
                 onClick={() => setOpen(false)}

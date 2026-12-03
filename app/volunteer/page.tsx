@@ -60,7 +60,7 @@ export default function VolunteerPage() {
           </p>
           <p className="mt-3 text-sm text-muted">
             Reach us through the{' '}
-            <Link href="/contact-dygi" className="font-semibold text-orange-dark underline">
+            <Link href="/contact-dygi" className="font-semibold text-link underline">
               contact page
             </Link>
             .

@@ -34,7 +34,7 @@ export default function SafeguardingPage() {
       <h2>Reporting a concern</h2>
       <p>
         If you have a safeguarding concern about a DYGI session, contact us immediately at{' '}
-        <a href="mailto:hello@dygi.org" className="font-semibold text-orange-dark underline">
+        <a href="mailto:hello@dygi.org" className="font-semibold text-link underline">
           hello@dygi.org
         </a>
         . If someone is in immediate danger, contact emergency services first.

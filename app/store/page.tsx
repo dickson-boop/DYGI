@@ -41,7 +41,7 @@ export default async function StorePage() {
                 </p>
                 <p className="mt-4 text-sm text-muted">
                   Checkout opens at launch —{' '}
-                  <Link href="/contact-dygi/business" className="font-semibold text-orange-dark underline">
+                  <Link href="/contact-dygi/business" className="font-semibold text-link underline">
                     get in touch
                   </Link>{' '}
                   to order now.

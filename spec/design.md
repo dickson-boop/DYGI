@@ -369,3 +369,42 @@ linear path with a persistent summary of the chosen package, date, and deposit.
 └ CTA band
 ```
 
+---
+
+## 14. Theme — light and dark
+
+Theme is a first-class part of the design system, not an afterthought. It switches
+via a `dark` class on `<html>`; tokens swap underneath, so components never
+branch on theme.
+
+### Token values
+
+| Token | Light | Dark |
+|---|---|---|
+| `--surface` | `#FFFFFF` | `#052A37` (a shade darker than navy so heroes/footers still separate) |
+| `--ink` | `#073B4C` | `#FFFFFF` |
+| `--muted` | `#4A5A66` | `#A9BCC8` (≈7:1 on dark surface) |
+| `--line` | `#E1E7EF` | `rgb(42 74 85)` |
+| `--navy` | `#073B4C` | `#073B4C` (unchanged — hero/footer surfaces) |
+| `--accent` | `#F28C28` | `#F28C28` |
+| **`--link`** | `#B45309` (4.6:1 on white) | `#F28C28` (≈6:1 on dark) |
+
+`--link` is the only token that must change role: `#B45309` fails on a dark
+surface, and `#F28C28` fails on white. Every link uses the semantic `text-link`
+utility so this stays correct in both themes.
+
+### Behaviour
+
+- **No flash:** a small inline script in the document head applies the class
+  before first paint.
+- **Preference:** saved choice in `localStorage` (`theme`) wins; otherwise the
+  OS `prefers-color-scheme` decides.
+- **Toggle:** header control, `aria-pressed`, labelled "Switch to dark/light
+  mode", 44px target. Also exposed in the mobile panel.
+- **`color-scheme`** is set per theme so native form controls and scrollbars match.
+- Focus ring follows `--ink` (navy on light, white on dark), with an explicit
+  white override inside navy sections.
+
+Dark mode is verified by checking the compiled CSS carries the `.dark` block and
+by rendering both themes before launch (T-18).
+

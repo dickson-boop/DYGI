@@ -40,7 +40,7 @@ export default async function PostPage({ params }: Params) {
       */}
       <div className="mt-8 rounded-xl border border-line bg-line/20 p-6 text-sm text-muted">
         Full story text is being migrated into the new content model. Check back shortly, or{' '}
-        <Link href="/contact-dygi" className="font-semibold text-orange-dark underline">
+        <Link href="/contact-dygi" className="font-semibold text-link underline">
           get in touch
         </Link>{' '}
         for details.

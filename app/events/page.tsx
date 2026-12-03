@@ -63,7 +63,7 @@ export default async function EventsPage() {
             <p className="font-semibold">Nothing on the calendar right now</p>
             <p className="mt-2 max-w-xl text-muted">
               New events are announced here and in the news feed. Want us at your venue?{' '}
-              <Link href="/partner" className="font-semibold text-orange-dark underline">
+              <Link href="/partner" className="font-semibold text-link underline">
                 Partner with us
               </Link>
               .

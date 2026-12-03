@@ -38,13 +38,13 @@ export function ProgramList({
             {program.status === 'coming_soon' ? (
               <div>
                 <dt className="sr-only">Status</dt>
-                <dd className="font-semibold text-orange-dark">Coming soon</dd>
+                <dd className="font-semibold text-link">Coming soon</dd>
               </div>
             ) : null}
           </dl>
           <Link
             href="/contact-dygi/enroll"
-            className="mt-auto pt-4 text-sm font-semibold text-orange-dark underline"
+            className="mt-auto pt-4 text-sm font-semibold text-link underline"
           >
             Register interest
           </Link>
