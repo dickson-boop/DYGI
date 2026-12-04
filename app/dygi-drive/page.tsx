@@ -45,7 +45,7 @@ export default function DrivePage() {
       >
         <Link
           href="#organisations"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange-dark hover:text-white"
+          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
         >
           Check availability
         </Link>
@@ -70,7 +70,7 @@ export default function DrivePage() {
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
               href="/contact-dygi/business"
-              className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange-dark hover:text-white"
+              className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
             >
               Send an inquiry
             </Link>
@@ -114,7 +114,7 @@ export default function DrivePage() {
           </ul>
           <Link
             href="/contact-dygi/business"
-            className="mt-8 inline-block rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange-dark hover:text-white"
+            className="mt-8 inline-block rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
           >
             Request a quote
           </Link>

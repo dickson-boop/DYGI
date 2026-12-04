@@ -26,7 +26,7 @@ export default function DonatePage() {
       >
         <Link
           href="/contact-dygi"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange-dark hover:text-white"
+          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
         >
           Give now
         </Link>
@@ -59,7 +59,7 @@ export default function DonatePage() {
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
               href="/contact-dygi"
-              className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange-dark hover:text-white"
+              className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
             >
               Request a payment link
             </Link>

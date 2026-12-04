@@ -55,7 +55,7 @@ export default async function PostPage({ params }: Params) {
         </Link>
         <Link
           href="/donate"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange-dark hover:text-white"
+          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
         >
           Support DYGI
         </Link>

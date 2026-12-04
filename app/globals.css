@@ -3,55 +3,45 @@
 @tailwind utilities;
 
 /*
- * DYGI design tokens — brand palette from the audit P2 spec:
- * navy #073B4C · orange #F28C28 · white.
+ * DYGI design tokens v2 — official brand guide (build-kit, 2 Dec 2026)
+ *   Orange #FB8500 · Navy #023047 / #033047 · Base #0B0B0C · Off-white #F4F1EA
+ * Accents, sparingly: Sky #219EBC · Teal #3CBDB4 · Gold #FFB703 · Coral #F96656
  *
- * Values are RGB channel triplets so Tailwind can apply opacity
- * (e.g. bg-line/60) while themes swap the variables.
+ * Dark is the default (the comps are dark-first); `html.light` flips the palette.
+ * Values are RGB triplets so Tailwind opacity modifiers keep working.
  *
- * Contrast rules (WCAG 2.2 AA):
- *   navy on white    = 12.0:1  AAA  → body text (light)
- *   navy on orange   =  4.9:1  AA   → text on orange fills
- *   orange on navy   =  4.9:1  AA   → accent on dark surfaces
- *   orange on white  =  2.45:1 FAIL → light mode links use --link (#B45309)
+ * Contrast: black text on orange (never white). Orange on base #0B0B0C ≈ 7:1.
  */
 :root {
-  color-scheme: light;
-
-  --navy: 7 59 76; /* #073B4C */
-  --accent: 242 140 40; /* #F28C28 */
-  --orange-dark: 180 83 9; /* #B45309 */
-
-  --ink: 7 59 76;
-  --surface: 255 255 255;
-  --muted: 74 90 102; /* #4A5A66 */
-  --line: 225 231 239; /* #E1E7EF */
-  --link: 180 83 9; /* #B45309 — 4.6:1 on white */
-
-  /*
-   * Font stacks. Intent: Space Grotesk (display) + Inter (body).
-   * Google Fonts is unreachable from the current build environment, so these
-   * resolve to system stacks. Self-host the .woff2 files and switch to
-   * next/font/local keeping these variable names (T-04) — no component changes.
-   */
-  --font-inter: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
-    sans-serif;
-  --font-grotesk: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
-    sans-serif;
-}
-
-/*
- * Dark theme. Surface is a shade darker than the brand navy so hero and footer
- * sections stay distinguishable from the page.
- */
-.dark {
   color-scheme: dark;
 
-  --ink: 255 255 255;
-  --surface: 5 42 55; /* #052A37 */
-  --muted: 169 188 200; /* #A9BCC8 — ~7:1 on surface */
-  --line: 42 74 85; /* ~15% white over surface */
-  --link: 242 140 40; /* orange reads at ~6:1 on dark; B45309 does not */
+  --base: 11 11 12; /* #0B0B0C */
+  --panel: 3 48 71; /* #033047 */
+  --deep: 6 20 28; /* #06141C */
+  --ink: 244 241 234; /* #F4F1EA */
+  --muted: 184 178 167; /* #B8B2A7 */
+  --line: 30 42 51; /* #1E2A33 */
+  --navy: 2 48 71; /* #023047 */
+  --accent: 251 133 0; /* #FB8500 */
+  --accent-hover: 255 179 92; /* #FFB35C */
+  --cream: 244 241 234; /* #F4F1EA */
+  --link: 251 133 0;
+}
+
+html.light {
+  color-scheme: light;
+
+  --base: 244 241 234; /* #F4F1EA */
+  --panel: 255 255 255;
+  --deep: 236 231 221;
+  --ink: 11 11 12; /* #0B0B0C */
+  --muted: 74 90 99; /* #4A5A63 */
+  --line: 214 208 196; /* #D6D0C4 */
+  --navy: 2 48 71;
+  --accent: 251 133 0;
+  --accent-hover: 200 106 0;
+  --cream: 244 241 234;
+  --link: 168 84 0; /* orange fails on off-white; use a darker tone */
 }
 
 html {
@@ -59,18 +49,44 @@ html {
 }
 
 body {
-  @apply bg-surface text-ink antialiased;
+  @apply bg-canvas text-ink antialiased;
 }
 
-/* Visible focus — navy on light (12:1), white on navy surfaces */
+/* Logo swap: the inverted (white) lockup on dark, the standard one on light */
+html.light .logo-on-dark {
+  display: none;
+}
+html:not(.light) .logo-on-light {
+  display: none;
+}
+
+/* Angled "controller" corners — the build-kit's non-negotiable shape language */
+.cut {
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+.cut-sm {
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+}
+
+/* Focus ring uses --ink: cream on dark, near-black on light — always high contrast */
 :focus-visible {
   outline: 3px solid rgb(var(--ink));
-  outline-offset: 2px;
-}
-
-.bg-navy :focus-visible,
-.on-dark :focus-visible {
-  outline-color: #ffffff;
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -85,5 +101,6 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
 
 

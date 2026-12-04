@@ -120,7 +120,7 @@ export function ContactForm({ variant }: { variant: Variant }) {
       <button
         type="submit"
         disabled={state === 'sending'}
-        className="rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-navy hover:bg-orange-dark hover:text-white disabled:opacity-60"
+        className="rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-navy hover:bg-accent-hover disabled:opacity-60"
       >
         {state === 'sending' ? 'Sending…' : 'Send message'}
       </button>

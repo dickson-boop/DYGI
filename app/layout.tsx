@@ -2,16 +2,13 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { MobileActionBar } from '@/components/MobileActionBar';
 import { siteUrl } from '@/lib/site';
 
 /**
- * Fonts: the design intent is Space Grotesk (display) + Inter (body), but
- * `next/font/google` cannot fetch from this build environment (Google Fonts is
- * unreachable). Until the font files are self-hosted (T-04), the same CSS
- * variables resolve to system stacks in globals.css.
- *
- * To switch: add the .woff2 files, then use next/font/local and keep the same
- * --font-inter / --font-grotesk variable names. No component changes needed.
+ * Fonts load from Google Fonts via <link> exactly as the build-kit comps do
+ * (Anton / Tektur / Inter). Self-hosting the .woff2 files is a later step;
+ * swapping to next/font/local requires no component changes.
  */
 
 export const metadata: Metadata = {
@@ -39,14 +36,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Anton&family=Tektur:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
         {/*
-          Sets the theme before first paint so there is no flash of the wrong mode.
-          Saved choice wins; otherwise the OS preference decides.
+          Dark is the brand default; only an explicit "light" choice flips it.
+          Runs before paint so there is no flash.
         */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}})();",
+              "(function(){try{var t=localStorage.getItem('theme');document.documentElement.classList.toggle('light',t==='light');}catch(e){}})();",
           }}
         />
       </head>
@@ -62,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <MobileActionBar />
       </body>
     </html>
   );

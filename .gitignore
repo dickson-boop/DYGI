@@ -41,3 +41,6 @@ next-env.d.ts
 
 # sanity
 .sanity/
+
+# staging inbox for source assets (copied into public/ where used)
+public/assets-inbox/

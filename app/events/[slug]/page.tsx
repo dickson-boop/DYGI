@@ -52,7 +52,7 @@ export default async function EventPage({ params }: Params) {
         </Link>
         <Link
           href="/contact-dygi"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange-dark hover:text-white"
+          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
         >
           Ask about this event
         </Link>

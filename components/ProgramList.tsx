@@ -14,7 +14,7 @@ export function ProgramList({
         <p className="text-muted">{emptyMessage}</p>
         <Link
           href="/contact-dygi/enroll"
-          className="mt-4 inline-block rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange-dark hover:text-white"
+          className="mt-4 inline-block rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
         >
           Register interest
         </Link>

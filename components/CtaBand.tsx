@@ -27,7 +27,7 @@ export function CtaBand({
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href={primaryHref}
-            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-orange-dark hover:text-white"
+            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
           >
             {primaryLabel}
           </Link>

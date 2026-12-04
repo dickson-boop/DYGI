@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DYGI home, desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Tektur:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0C}
+a{color:#FB8500}a:hover{color:#FFB35C}
+.cut{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.swap .head{opacity:0;transition:opacity .35s, transform .35s;transform:scale(1.04)}
+.swap:hover .head,.swap:focus-within .head{opacity:1;transform:scale(1)}
+.swap:hover .full,.swap:focus-within .full{opacity:0}
+.full{transition:opacity .35s}
+@keyframes drift{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-26px) rotate(8deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(251,133,0,.55)}50%{box-shadow:0 0 0 18px rgba(251,133,0,0)}}
+.hex{animation:drift 9s ease-in-out infinite}
+.track{animation:slide 28s linear infinite}
+.wave{animation:wave 14s linear infinite}
+.play{animation:pulse 2.4s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.hex,.track,.wave,.play{animation:none}}
+</style>
+</helmet>
+<div style="background:#0B0B0C;color:#F4F1EA;font-family:Inter,system-ui,sans-serif;min-width:0">
+
+<header style="position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:18px clamp(20px,5vw,72px);background:rgba(11,11,12,.92);border-bottom:1px solid #1E2A33">
+<img src="/_blob/07f08e48c2792a206535f6b13bd1038c" alt="DYGI" style="height:34px;width:auto">
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:28px;margin-left:auto;font-family:Tektur,sans-serif;font-weight:500;font-size:15px;letter-spacing:.04em;text-transform:uppercase">
+<a href="#" style="color:#F4F1EA;text-decoration:none">Programs</a>
+<a href="#" style="color:#F4F1EA;text-decoration:none">DYGI Drive</a>
+<a href="#" style="color:#F4F1EA;text-decoration:none">Locations</a>
+<a href="#" style="color:#F4F1EA;text-decoration:none">About</a>
+<a href="#" style="color:#F4F1EA;text-decoration:none">Events</a>
+<a href="#" style="color:#F4F1EA;text-decoration:none">Donate</a>
+</nav>
+<a href="#contact" class="cut" style="background:#FB8500;color:#0B0B0C;font-family:Tektur,sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.06em;padding:13px 24px;text-decoration:none">Contact us</a>
+</header>
+
+<section style="position:relative;min-height:760px;display:flex;align-items:flex-end;overflow:hidden">
+<img src="/_blob/d7bef7d3b716b05d9d5f466c649fe41f" alt="A young gamer gripping a blue controller" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.94) 0%,rgba(11,11,12,.6) 48%,rgba(11,11,12,.1) 100%)"></div>
+<div style="position:relative;max-width:1296px;width:100%;margin:0 auto;padding:0 clamp(20px,5vw,72px) 96px;box-sizing:border-box">
+<p style="margin:0 0 18px;font-family:Tektur,sans-serif;font-size:15px;letter-spacing:.18em;color:#FB8500;text-transform:uppercase">Disinvested Youth Gaming Initiative</p>
+<h1 style="margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(56px,8vw,112px);line-height:.95;text-transform:uppercase;max-width:820px">Same game.<br><span style="color:#FB8500">Brighter futures.</span></h1>
+<p style="margin:28px 0 0;max-width:560px;font-size:20px;line-height:1.5;color:#D9D4CA">We turn the games young people already love into real skills in coding, game design, AI and technology.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:40px">
+<a href="#drive" class="cut" style="background:#FB8500;color:#0B0B0C;font-family:Tektur,sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.06em;padding:18px 32px;text-decoration:none">Book the DYGI Drive</a>
+<a href="#" class="cut" style="background:#033047;color:#F4F1EA;font-family:Tektur,sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.06em;padding:18px 32px;text-decoration:none;border:1px solid #2C5A73">Find a program</a>
+</div>
+<p style="margin:40px 0 0;font-family:Tektur,sans-serif;font-size:13px;color:#9C978E;letter-spacing:.08em">&#9654;&nbsp; INTRO VIDEO PLAYS FULL-SCREEN HERE: THE WIX SITE&#39;S &#8220;DYGI WINTER 2026 REEL&#8221;, AUTOPLAY, MUTED, LOOPING</p>
+</div>
+</section>
+
+<section aria-label="Who DYGI is for" style="max-width:1296px;margin:0 auto;padding:96px clamp(20px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0;border-bottom:1px solid #1E2A33">
+<a href="#" style="display:block;padding:8px 40px 8px 0;text-decoration:none;color:#F4F1EA;border-right:1px solid #1E2A33">
+<span style="font-family:Tektur,sans-serif;font-size:15px;color:#FB8500">01 / FAMILIES</span>
+<h2 style="margin:14px 0 12px;font-family:Anton,sans-serif;font-weight:400;font-size:40px;text-transform:uppercase;line-height:1">Find a program near you</h2>
+<p style="margin:0;color:#B8B2A7;font-size:16px;line-height:1.6">Mentorship, technology and gamified learning that leads somewhere real.</p></a>
+<a href="#" style="display:block;padding:8px 40px;text-decoration:none;color:#F4F1EA;border-right:1px solid #1E2A33">
+<span style="font-family:Tektur,sans-serif;font-size:15px;color:#FB8500">02 / STUDENTS</span>
+<h2 style="margin:14px 0 12px;font-family:Anton,sans-serif;font-weight:400;font-size:40px;text-transform:uppercase;line-height:1">Level up your skills</h2>
+<p style="margin:0;color:#B8B2A7;font-size:16px;line-height:1.6">Three free online programs in the DYGI app, plus academies at partner sites.</p></a>
+<a href="#" style="display:block;padding:8px 0 8px 40px;text-decoration:none;color:#F4F1EA">
+<span style="font-family:Tektur,sans-serif;font-size:15px;color:#FB8500">03 / PARTNERS &amp; DONORS</span>
+<h2 style="margin:14px 0 12px;font-family:Anton,sans-serif;font-weight:400;font-size:40px;text-transform:uppercase;line-height:1">Invest in what&#39;s next</h2>
+<p style="margin:0;color:#B8B2A7;font-size:16px;line-height:1.6">Sponsor the Drive, host an academy, or back the next generation of tech leaders.</p></a>
+</section>
+
+<section aria-label="Impact" style="max-width:1296px;margin:0 auto;padding:96px clamp(20px,5vw,72px);display:flex;flex-wrap:wrap;gap:48px;align-items:stretch">
+<div style="flex:1 1 420px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid #FB8500">
+<div style="padding:28px 20px 0 0"><p style="margin:0;font-family:Anton,sans-serif;font-size:72px;line-height:1;color:#FB8500">[#]</p><p style="margin:10px 0 0;font-size:15px;color:#D9D4CA">youth in DYGI programs</p></div>
+<div style="padding:28px 20px 0;border-left:1px solid #1E2A33"><p style="margin:0;font-family:Anton,sans-serif;font-size:72px;line-height:1;color:#FB8500">[#]</p><p style="margin:10px 0 0;font-size:15px;color:#D9D4CA">tech certifications earned</p></div>
+<div style="padding:28px 0 0 20px;border-left:1px solid #1E2A33"><p style="margin:0;font-family:Anton,sans-serif;font-size:72px;line-height:1;color:#FB8500">[#]</p><p style="margin:10px 0 0;font-size:15px;color:#D9D4CA">partner sites</p></div>
+<p style="grid-column:1 / -1;margin:24px 0 0;font-family:Tektur,sans-serif;font-size:12px;letter-spacing:.08em;color:#7FA3B8">SHOWN ONLY ONCE HAL VERIFIES EACH NUMBER</p>
+</div>
+<figure class="cut" style="flex:1 1 420px;min-width:0;margin:0;background:#033047;padding:36px 36px 32px;position:relative">
+<span aria-hidden="true" style="position:absolute;right:28px;top:8px;font-family:Anton,sans-serif;font-size:140px;line-height:1;color:#FB8500;opacity:.35">&#8221;</span>
+<blockquote style="margin:0;font-family:Anton,sans-serif;font-size:32px;line-height:1.15;text-transform:uppercase;max-width:460px">[A young person&#39;s own words about what DYGI changed for them.]</blockquote>
+<figcaption style="margin-top:20px;display:flex;align-items:center;gap:14px"><span style="width:48px;height:48px;border-radius:50%;background:#FB8500;flex:0 0 48px"></span><span><span style="display:block;font-weight:600">[First name], [age]</span><span style="font-size:14px;color:#B8C9D3">DYGI Academy, [site]</span></span></figcaption>
+<a href="#" style="display:inline-block;margin-top:22px;font-family:Tektur,sans-serif;font-size:15px">Watch their story &#8594;</a>
+</figure>
+</section>
+
+<section id="drive" style="background:#FB8500;color:#0B0B0C;padding:104px clamp(20px,5vw,72px)">
+<div style="max-width:1296px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 520px;min-width:0;position:relative">
+<img src="/_blob/a3d714673e07ced14d002e88fd46bf66" alt="The wrapped DYGI Drive box truck" class="cut" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">
+<img src="/_blob/a656763a6a02740900a6dfdc59ae52b9" alt="Inside the Drive: gaming chairs under hexagon lights" class="cut" style="position:absolute;right:-24px;bottom:-56px;width:38%;aspect-ratio:1;object-fit:cover;border:6px solid #FB8500">
+</div>
+<div style="flex:1 1 400px;min-width:0">
+<p style="margin:0;font-family:Tektur,sans-serif;font-weight:700;font-size:15px;letter-spacing:.18em">DYGI DRIVE</p>
+<h2 style="margin:14px 0 20px;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(48px,5vw,76px);line-height:.95;text-transform:uppercase">The gaming lab that comes to you</h2>
+<p style="margin:0;font-size:18px;line-height:1.6;max-width:520px">A fully fitted esports bus for schools, community events and celebrations. Pick a date, choose a package, and we bring the experience to your door.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:32px">
+<a href="#" class="cut" style="background:#0B0B0C;color:#FB8500;font-family:Tektur,sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.06em;padding:17px 28px;text-decoration:none">Check available dates</a>
+<a href="#" class="cut" style="background:transparent;color:#0B0B0C;font-family:Tektur,sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.06em;padding:15px 26px;text-decoration:none;border:2px solid #0B0B0C">Bring it to your school</a>
+</div>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="height:72px;overflow:hidden;background:#0B0B0C;position:relative">
+<svg class="wave" viewBox="0 0 2880 72" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:200%;height:72px"><path d="M0 0H2880V24C2640 72 2400 72 2160 36S1680 0 1440 24 960 72 720 36 240 0 0 24Z" fill="#FB8500"/></svg>
+</div>
+
+<section id="hub" style="position:relative;background:#0B0B0C;padding:88px clamp(20px,5vw,72px) 112px;overflow:hidden">
+<svg class="hex" aria-hidden="true" viewBox="0 0 100 100" style="position:absolute;left:4%;top:12%;width:140px;opacity:.5"><polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="none" stroke="#7FD4FF" stroke-width="2"/></svg>
+<svg class="hex" aria-hidden="true" viewBox="0 0 100 100" style="position:absolute;right:6%;top:6%;width:90px;opacity:.45;animation-delay:-3s"><polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="none" stroke="#FB8500" stroke-width="2.5"/></svg>
+<svg class="hex" aria-hidden="true" viewBox="0 0 100 100" style="position:absolute;right:12%;bottom:8%;width:180px;opacity:.3;animation-delay:-6s"><polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="none" stroke="#7FD4FF" stroke-width="1.5"/></svg>
+<div style="position:relative;max-width:1296px;margin:0 auto">
+<div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:40px">
+<div style="max-width:720px">
+<p style="margin:0;font-family:Tektur,sans-serif;font-size:15px;letter-spacing:.18em;color:#FB8500">DYGI HUB &#183; YWCA ST. PAUL &#183; WITH VELOCITY</p>
+<h2 style="margin:14px 0 16px;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(52px,6vw,88px);text-transform:uppercase;line-height:.95">Step inside the new <span style="color:#FB8500">Tech Hub</span></h2>
+<p style="margin:0;font-size:19px;line-height:1.55;color:#D9D4CA">A place to discover a new passion, build new skills and reinvent your future, with Velocity&#39;s wraparound support behind every step.</p>
+</div>
+<a href="#" class="cut" style="background:#FB8500;color:#0B0B0C;font-family:Tektur,sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.06em;padding:17px 28px;text-decoration:none">RSVP for the opening</a>
+</div>
+<a href="#" aria-label="Play YWCA Tour Walkthrough, 5 minutes 4 seconds" class="cut" style="position:relative;display:block;aspect-ratio:16/9;max-height:640px;width:100%;background:radial-gradient(120% 90% at 30% 20%,#1B5372 0%,#0B2433 55%,#06141C 100%);text-decoration:none;color:#F4F1EA;overflow:hidden;border:1px solid #1F4A62">
+<div style="position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:64px 64px"></div>
+<span class="play" style="position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:#FB8500;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0B0B0C"/></svg></span>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:28px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;background:linear-gradient(0deg,rgba(6,20,28,.95),rgba(6,20,28,0))">
+<p style="margin:0;font-family:Anton,sans-serif;font-size:34px;text-transform:uppercase">YWCA Tour Walkthrough</p>
+<p style="margin:0;font-family:Tektur,sans-serif;font-size:15px;color:#B8C9D3;align-self:flex-end">5:04 &#183; Game room &#183; Lounge &#183; Pods &#183; Simulation &#183; Trades</p>
+</div>
+</a>
+<p style="margin:16px 0 0;font-family:Tektur,sans-serif;font-size:12px;letter-spacing:.08em;color:#7FA3B8">THUMBNAIL FROM YOUTUBE; THE VIDEO LOADS ONLY WHEN PLAYED, SO THE PAGE STAYS FAST</p>
+</div>
+</section>
+
+<section aria-label="Watch DYGI" style="background:#06141C;padding:72px 0 80px;overflow:hidden">
+<div style="max-width:1296px;margin:0 auto 28px;padding:0 clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<h2 style="margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:48px;text-transform:uppercase;line-height:1">Watch DYGI in action</h2>
+<a href="#" style="font-family:Tektur,sans-serif;font-size:15px">All videos on YouTube &#8594;</a>
+</div>
+<div style="display:flex;gap:20px;padding:0 clamp(20px,5vw,72px);overflow-x:auto">
+<sc-for list="{{videos}}" as="v" hint-placeholder-count="5">
+<a href="#" class="cut" style="flex:0 0 300px;display:block;text-decoration:none;color:#F4F1EA;background:#0B2433">
+<div style="position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#173A4F,#0B0B0C)"><span style="position:absolute;left:16px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#FB8500;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0B0B0C"/></svg></span><span style="position:absolute;right:14px;bottom:16px;font-family:Tektur,sans-serif;font-size:13px;color:#D9D4CA">{{v.len}}</span></div>
+<p style="margin:0;padding:16px 18px 20px;font-weight:600;font-size:16px;line-height:1.35">{{v.title}}</p>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width:1296px;margin:0 auto;padding:112px clamp(20px,5vw,72px) 96px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px">
+<h2 style="margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:64px;text-transform:uppercase;line-height:1">Meet the team</h2>
+<p style="margin:0;font-family:Tektur,sans-serif;font-size:14px;color:#9C978E;letter-spacing:.06em">HOVER A CARD: FULL BODY &#8594; HEADSHOT</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+<sc-for list="{{team}}" as="p" hint-placeholder-count="4">
+<a href="#" class="swap cut" style="position:relative;display:block;aspect-ratio:3/4;background:#11202A;text-decoration:none;color:#F4F1EA;overflow:hidden">
+<div class="full" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#173A4F,#0E1A22)"><span style="font-family:Tektur,sans-serif;font-size:13px;color:#7FA3B8;letter-spacing:.08em">FULL-BODY PHOTO</span></div>
+<div class="head" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#FB8500,#B85F00)"><span style="font-family:Tektur,sans-serif;font-size:13px;color:#0B0B0C;letter-spacing:.08em">HEADSHOT</span></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:20px;background:linear-gradient(0deg,rgba(11,11,12,.95),rgba(11,11,12,0))">
+<p style="margin:0;font-family:Anton,sans-serif;font-size:28px;text-transform:uppercase;line-height:1">{{p.name}}</p>
+<p style="margin:6px 0 0;font-size:14px;color:#D9D4CA">{{p.role}}</p></div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="background:#033047;padding:104px clamp(20px,5vw,72px)">
+<div style="max-width:1296px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 360px;min-width:0">
+<p style="margin:0;font-family:Tektur,sans-serif;font-size:15px;letter-spacing:.18em;color:#FB8500">LOCATIONS</p>
+<h2 style="margin:14px 0 28px;font-family:Anton,sans-serif;font-weight:400;font-size:64px;text-transform:uppercase;line-height:1">Find DYGI near you</h2>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{places}}" as="l" hint-placeholder-count="3">
+<div class="cut" style="background:#0B2433;padding:20px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center;border-left:4px solid #FB8500">
+<div><p style="margin:0;font-weight:600;font-size:18px">{{l.name}}</p><p style="margin:4px 0 0;font-size:14px;color:#B8C9D3">{{l.addr}}</p><p style="margin:6px 0 0;font-family:Tektur,sans-serif;font-size:12px;letter-spacing:.08em;color:#FB8500">{{l.tag}}</p></div>
+<a href="#" style="font-family:Tektur,sans-serif;font-size:14px;white-space:nowrap">Directions &#8594;</a></div>
+</sc-for>
+</div>
+</div>
+<div class="cut" style="flex:1.3 1 480px;min-width:0;min-height:460px;position:relative;background:#0E2C3D;background-image:linear-gradient(#16384C 1px,transparent 1px),linear-gradient(90deg,#16384C 1px,transparent 1px);background-size:48px 48px">
+<span style="position:absolute;left:34%;top:38%;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#FB8500;border:3px solid #0B0B0C"></span>
+<span style="position:absolute;left:46%;top:56%;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#FB8500;border:3px solid #0B0B0C"></span>
+<span style="position:absolute;left:63%;top:47%;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#FB8500;border:3px solid #0B0B0C"></span>
+<p style="position:absolute;left:20px;bottom:16px;margin:0;font-family:Tektur,sans-serif;font-size:12px;color:#7FA3B8;letter-spacing:.08em">INTERACTIVE MAP: PIN AND CARD HIGHLIGHT EACH OTHER</p>
+</div>
+</div>
+</section>
+
+<section aria-label="Partners" style="max-width:1296px;margin:0 auto;padding:72px clamp(20px,5vw,72px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px">
+<p style="margin:0;font-family:Tektur,sans-serif;font-size:14px;letter-spacing:.18em;color:#9C978E">PARTNER SITES</p>
+<img src="/_blob/de0e235c820b82eeb8b15139387d7684" alt="Jerry Gamble Boys and Girls Club" style="height:64px;width:auto">
+<img src="/_blob/b022cf7b40aed14e3690949fb2fc16d4" alt="Phillis Wheatley" style="height:72px;width:auto">
+<img src="/_blob/dcf74d5afa76ad4a31613b225f7def07" alt="Sanneh Foundation" style="height:56px;width:auto">
+<img src="/_blob/29f715157917e84002a23e3c01b6d6b3" alt="JK Movement" style="height:64px;width:auto">
+</section>
+
+<section aria-label="Sponsors" style="background:#F4F1EA;color:#0B0B0C;padding:88px 0 96px;overflow:hidden">
+<div style="max-width:1296px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">
+<p style="margin:0;font-family:Tektur,sans-serif;font-weight:700;font-size:15px;letter-spacing:.18em;color:#033047">OUR SPONSORS</p>
+<h2 style="margin:12px 0 0;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(44px,5vw,72px);text-transform:uppercase;line-height:1">Powered by people who believe in them</h2>
+</div>
+<div style="margin:48px 0;border-top:1px solid #D6D0C4;border-bottom:1px solid #D6D0C4;padding:28px 0;overflow:hidden">
+<div class="track" style="display:flex;gap:72px;width:max-content;font-family:Anton,sans-serif;font-size:34px;text-transform:uppercase;color:#4A5A63;white-space:nowrap">
+<span>Delta Dental</span><span>Land O&#39;Lakes</span><span>Minneapolis Foundation</span><span>Minnesota Twins</span><span>Comcast</span><span>NBA Foundation</span><span>Greater Twin Cities United Way</span><span>Mortenson</span>
+<span aria-hidden="true">Delta Dental</span><span aria-hidden="true">Land O&#39;Lakes</span><span aria-hidden="true">Minneapolis Foundation</span><span aria-hidden="true">Minnesota Twins</span><span aria-hidden="true">Comcast</span><span aria-hidden="true">NBA Foundation</span><span aria-hidden="true">Greater Twin Cities United Way</span><span aria-hidden="true">Mortenson</span>
+</div>
+</div>
+<div style="max-width:1296px;margin:0 auto;padding:0 clamp(20px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<sc-for list="{{tiers}}" as="t" hint-placeholder-count="4">
+<div class="cut" style="background:{{t.bg}};color:{{t.fg}};padding:26px 24px">
+<p style="margin:0;font-family:Tektur,sans-serif;font-weight:700;font-size:14px;letter-spacing:.1em">{{t.name}}</p>
+<p style="margin:10px 0 0;font-family:Anton,sans-serif;font-size:44px;line-height:1">{{t.price}}</p>
+</div>
+</sc-for>
+</div>
+<div style="max-width:1296px;margin:28px auto 0;padding:0 clamp(20px,5vw,72px)">
+<a href="#" class="cut" style="display:inline-block;background:#0B0B0C;color:#FB8500;font-family:Tektur,sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.06em;padding:17px 28px;text-decoration:none">Become a sponsor</a>
+<span style="margin-left:16px;font-family:Tektur,sans-serif;font-size:12px;color:#5E6B72;letter-spacing:.06em">SPONSOR NAMES SHOWN UNTIL LOGO FILES ARRIVE</span>
+</div>
+</section>
+
+<section id="contact" style="position:relative;background:#0B0B0C;border-top:1px solid #1E2A33;padding:104px clamp(20px,5vw,72px);overflow:hidden">
+<img src="/_blob/a4ad1da285a2aaf1fcd9aa006ec1ba91" alt="" aria-hidden="true" style="position:absolute;right:0;top:0;height:100%;width:42%;object-fit:cover;opacity:.35">
+<div style="position:relative;max-width:1296px;margin:0 auto">
+<h2 style="margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(64px,8vw,120px);text-transform:uppercase;line-height:.92">Let&#39;s <span style="color:#FB8500">talk.</span></h2>
+<p style="margin:24px 0 0;font-size:20px;color:#D9D4CA;max-width:520px;line-height:1.5">Tell us who you are and we&#39;ll get you to the right person.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:36px">
+<a href="#" class="cut" style="background:#FB8500;color:#0B0B0C;font-family:Tektur,sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;padding:18px 30px;text-decoration:none">I&#39;m a parent or student</a>
+<a href="#" class="cut" style="background:#F4F1EA;color:#0B0B0C;font-family:Tektur,sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;padding:18px 30px;text-decoration:none">I&#39;m an organisation</a>
+</div>
+<p style="margin:36px 0 0;font-size:18px">Or call our assistant any time: <a href="tel:+16512406366" style="font-family:Tektur,sans-serif;font-weight:700;font-size:22px">651-240-6366</a></p>
+</div>
+</section>
+
+<footer style="background:#06141C;padding:56px clamp(20px,5vw,72px) 40px">
+<div style="max-width:1296px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-start">
+<img src="/_blob/4036a74d54f55b4f4530dd9535b614a7" alt="DYGI" style="width:96px;height:auto">
+<nav aria-label="Footer" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 48px;font-size:15px">
+<a href="#" style="color:#D9D4CA;text-decoration:none">Programs</a><a href="#" style="color:#D9D4CA;text-decoration:none">Team</a><a href="#" style="color:#D9D4CA;text-decoration:none">Privacy</a>
+<a href="#" style="color:#D9D4CA;text-decoration:none">DYGI Drive</a><a href="#" style="color:#D9D4CA;text-decoration:none">News</a><a href="#" style="color:#D9D4CA;text-decoration:none">Terms</a>
+<a href="#" style="color:#D9D4CA;text-decoration:none">Locations</a><a href="#" style="color:#D9D4CA;text-decoration:none">DYGI App</a><a href="#" style="color:#D9D4CA;text-decoration:none">Safeguarding</a>
+</nav>
+</div>
+<p style="max-width:1296px;margin:40px auto 0;font-size:13px;color:#8E9AA2">&#169; 2026 Disinvested Youth Gaming Initiative</p>
+</footer>
+
+<div aria-label="Chat with DYGI" class="cut" style="position:fixed;right:28px;bottom:28px;z-index:6;width:300px;background:#F4F1EA;color:#0B0B0C;padding:18px 20px;box-shadow:0 12px 32px rgba(0,0,0,.45)">
+<p style="margin:0;font-family:Tektur,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;color:#033047">DYGI ASSISTANT</p>
+<p style="margin:8px 0 14px;font-size:15px;line-height:1.45">Hi there! Ask me about programs, the Drive, or how to get involved.</p>
+<button type="button" style="width:100%;min-height:44px;border:0;background:#FB8500;color:#0B0B0C;font-family:Tektur,sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;cursor:pointer">Start a chat</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+team: [
+{ name: 'Hal Reynolds', role: 'Founder & CEO' },
+{ name: 'Lauren Reynolds', role: 'Sr. VP Partnerships & Employer Services' },
+{ name: 'Dan White', role: 'Co-Founder & Board of Advisors' },
+{ name: 'Rayna Taylor', role: 'Director of Marketing & Digital Content' }
+],
+videos: [
+{ title: 'DYGI, Introducing Us', len: '2:29' },
+{ title: 'DYGI Mobile App', len: '1:24' },
+{ title: 'DYGI Fair Video', len: '1:04' },
+{ title: 'North Community YMCA DYGI Event 2026', len: '1:31' },
+{ title: 'Phyllis Wheatley Event 2026', len: '1:23' }
+],
+tiers: [
+{ name: 'POWER-UP', price: '$2,500', bg: '#FFFFFF', fg: '#0B0B0C' },
+{ name: 'SKILL BUILDER', price: '$5,000', bg: '#FFFFFF', fg: '#0B0B0C' },
+{ name: 'INNOVATION', price: '$7,500', bg: '#033047', fg: '#F4F1EA' },
+{ name: 'TITLE', price: '$10,000', bg: '#FB8500', fg: '#0B0B0C' }
+],
+places: [
+{ name: 'Little Earth Boys & Girls Club', addr: '2495 18th Ave S, Minneapolis', tag: 'DYGI ACADEMY' },
+{ name: 'Jerry Gamble Boys & Girls Club', addr: '[ADDRESS TO CONFIRM]', tag: 'DYGI ACADEMY' },
+{ name: 'YWCA St. Paul', addr: '375 Selby Ave, St Paul', tag: 'DYGI HUB, COMING SOON' }
+]
+};
+}
+}
+</script>
+</body>
+</html>
