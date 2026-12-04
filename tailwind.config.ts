@@ -21,6 +21,10 @@ const config: Config = {
         accent: {
           DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
           hover: 'rgb(var(--accent-hover) / <alpha-value>)',
+          ink: 'rgb(var(--accent-ink) / <alpha-value>)',
+        },
+        on: {
+          dark: 'rgb(var(--on-dark) / <alpha-value>)',
         },
         navy: 'rgb(var(--navy) / <alpha-value>)',
         cream: 'rgb(var(--cream) / <alpha-value>)',

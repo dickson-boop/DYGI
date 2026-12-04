@@ -31,7 +31,7 @@ export default function OnlineProgramsPage() {
     <>
       <section className="bg-panel px-5 pb-16 pt-20 lg:px-[clamp(20px,5vw,72px)] lg:pb-20 lg:pt-24">
         <div className="mx-auto max-w-[1296px]">
-          <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent">Programs</p>
+          <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent-ink">Programs</p>
           <h1 className="mt-4 max-w-[820px] font-display text-[48px] uppercase leading-[0.95] lg:text-[clamp(52px,6vw,88px)]">
             Three free programs, in your pocket
           </h1>
@@ -60,7 +60,7 @@ export default function OnlineProgramsPage() {
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {courses.map((course) => (
             <li key={course.name} className="cut border border-line bg-panel p-6">
-              <p className="font-label text-xs uppercase tracking-[0.08em] text-accent">
+              <p className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink">
                 {course.tag}
               </p>
               <h2 className="mt-3 font-display text-2xl uppercase leading-none">{course.name}</h2>

@@ -44,7 +44,7 @@ export function SiteFooter() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="block text-ink/80 transition-colors hover:text-accent"
+                  className="block text-ink/80 transition-colors hover:text-accent-ink"
                 >
                   {link.label}
                 </Link>

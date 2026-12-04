@@ -33,7 +33,7 @@ export function ProgramList({
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {programs.map((program) => (
         <li key={program._id} className="cut flex flex-col border border-line bg-panel p-6">
-          <p className="font-label text-xs uppercase tracking-[0.08em] text-accent">
+          <p className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink">
             {typeLabel[program.type ?? ''] ?? 'Program'}
           </p>
           <h3 className="mt-2 font-display text-2xl uppercase leading-none">{program.name}</h3>
@@ -50,7 +50,7 @@ export function ProgramList({
             {program.status === 'coming_soon' ? (
               <div>
                 <dt className="sr-only">Status</dt>
-                <dd className="font-label text-xs uppercase tracking-[0.08em] text-accent">
+                <dd className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink">
                   Coming soon
                 </dd>
               </div>
@@ -58,7 +58,7 @@ export function ProgramList({
           </dl>
           <Link
             href="/contact-dygi/enroll"
-            className="mt-auto pt-5 font-label text-sm uppercase tracking-[0.06em] text-accent hover:text-accent-hover"
+            className="mt-auto pt-5 font-label text-sm uppercase tracking-[0.06em] text-accent-ink hover:text-accent-hover"
           >
             Register interest →
           </Link>

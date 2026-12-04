@@ -106,7 +106,7 @@ export default async function HomePage() {
   return (
     <>
       {/* HERO — full-screen intro reel, muted loop, poster first */}
-      <section className="relative flex min-h-[620px] items-end overflow-hidden lg:min-h-[760px]">
+      <section className="relative flex min-h-[620px] items-end overflow-hidden text-on-dark lg:min-h-[760px]">
         <video
           className="absolute inset-0 h-full w-full object-cover"
           autoPlay
@@ -132,7 +132,7 @@ export default async function HomePage() {
             <br />
             <span className="text-accent">Brighter futures.</span>
           </h1>
-          <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-ink/80 lg:text-xl">
+          <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-on-dark/80 lg:text-xl">
             We turn the games young people already love into real skills in coding, game design, AI
             and technology.
           </p>
@@ -168,7 +168,7 @@ export default async function HomePage() {
               index === audiences.length - 1 ? 'sm:pr-0' : ''
             }`}
           >
-            <span className="font-label text-[15px] uppercase tracking-[0.08em] text-accent">
+            <span className="font-label text-[15px] uppercase tracking-[0.08em] text-accent-ink">
               {a.n} / {a.label}
             </span>
             <h2 className="mt-3 font-display text-3xl uppercase leading-none lg:text-[40px]">
@@ -198,7 +198,7 @@ export default async function HomePage() {
                 key={m.key}
                 className={`pt-7 ${index > 0 ? 'border-l border-line pl-5' : 'pr-5'}`}
               >
-                <p className="font-display text-5xl leading-none text-accent lg:text-[72px]">
+                <p className="font-display text-5xl leading-none text-accent-ink lg:text-[72px]">
                   {m.value}
                 </p>
                 <p className="mt-2 text-[15px] leading-snug text-ink/80">{m.label}</p>
@@ -206,7 +206,7 @@ export default async function HomePage() {
             ))}
           </div>
           {showMetrics ? null : (
-            <p className="mt-6 font-label text-xs uppercase tracking-[0.08em] text-[#7FA3B8]">
+            <p className="mt-6 font-label text-xs uppercase tracking-[0.08em] text-muted">
               Shown only once Hal verifies each number
             </p>
           )}
@@ -320,7 +320,7 @@ export default async function HomePage() {
         <div className="relative mx-auto max-w-[1296px]">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[720px]">
-              <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent">
+              <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent-ink">
                 DYGI Hub · YWCA St. Paul · with Velocity
               </p>
               <h2 className="mt-3 font-display text-[44px] uppercase leading-[0.95] lg:text-[clamp(52px,6vw,88px)]">
@@ -346,7 +346,7 @@ export default async function HomePage() {
               meta="5:04 · Game room · Lounge · Pods · Simulation · Trades"
             />
           </div>
-          <p className="mt-4 font-label text-xs uppercase tracking-[0.08em] text-[#7FA3B8]">
+          <p className="mt-4 font-label text-xs uppercase tracking-[0.08em] text-muted">
             Thumbnail first; the video loads only when played, so the page stays fast
           </p>
         </div>
@@ -362,7 +362,7 @@ export default async function HomePage() {
             href="https://www.youtube.com/@dygi"
             target="_blank"
             rel="noreferrer"
-            className="font-label text-[15px] text-accent hover:text-accent-hover"
+            className="font-label text-[15px] text-accent-ink hover:text-accent-hover"
           >
             All videos on YouTube →
           </a>
@@ -407,16 +407,16 @@ export default async function HomePage() {
                 alt={`${person.name} — ${person.role}`}
                 className="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-within:scale-100 group-focus-within:opacity-100"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0B0C] via-[#0B0B0C]/70 to-transparent p-4">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0B0C] via-[#0B0B0C]/70 to-transparent p-4 text-on-dark">
                 <h3 className="font-display text-xl uppercase leading-none lg:text-[26px]">
                   {person.name}
                 </h3>
-                <p className="mt-1 text-sm text-ink/75">{person.role}</p>
+                <p className="mt-1 text-sm text-on-dark/75">{person.role}</p>
               </div>
             </article>
           ))}
         </div>
-        <Link href="/dygi-team" className="mt-8 inline-block font-label text-[15px] text-accent hover:text-accent-hover">
+        <Link href="/dygi-team" className="mt-8 inline-block font-label text-[15px] text-accent-ink hover:text-accent-hover">
           Meet the whole team →
         </Link>
       </section>
@@ -425,7 +425,7 @@ export default async function HomePage() {
       <section className="bg-panel px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-28">
         <div className="mx-auto flex max-w-[1296px] flex-wrap gap-12">
           <div className="min-w-0 flex-1 basis-[360px]">
-            <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent">Locations</p>
+            <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent-ink">Locations</p>
             <h2 className="mt-3 font-display text-[44px] uppercase leading-none lg:text-[64px]">
               Find DYGI near you
             </h2>
@@ -433,12 +433,12 @@ export default async function HomePage() {
               {places.map((place) => (
                 <div
                   key={place.name}
-                  className="cut flex items-center justify-between gap-4 border-l-4 border-accent bg-[#0B2433] px-5 py-4"
+                  className="cut flex items-center justify-between gap-4 border-l-4 border-accent bg-[#0B2433] px-5 py-4 text-on-dark"
                 >
                   <div>
                     <p className="text-lg font-semibold">{place.name}</p>
-                    <p className="mt-1 text-sm text-ink/70">{place.addr}</p>
-                    <p className="mt-1 font-label text-xs uppercase tracking-[0.08em] text-accent">
+                    <p className="mt-1 text-sm text-on-dark/70">{place.addr}</p>
+                    <p className="mt-1 font-label text-xs uppercase tracking-[0.08em] text-accent-ink">
                       {place.tag}
                     </p>
                   </div>
@@ -466,7 +466,7 @@ export default async function HomePage() {
               aria-hidden="true"
               className="absolute left-[63%] top-[47%] h-[22px] w-[22px] rotate-[-45deg] rounded-[50%_50%_50%_0] border-[3px] border-[#0B0B0C] bg-accent"
             />
-            <p className="absolute bottom-4 left-5 font-label text-xs uppercase tracking-[0.08em] text-[#7FA3B8]">
+            <p className="absolute bottom-4 left-5 font-label text-xs uppercase tracking-[0.08em] text-on-dark/70">
               Interactive map: pin and card highlight each other
             </p>
           </div>
@@ -569,7 +569,7 @@ export default async function HomePage() {
           </div>
           <p className="mt-8 text-lg">
             Or call our assistant any time:{' '}
-            <a href="tel:+16512406366" className="font-label text-2xl font-bold text-accent">
+            <a href="tel:+16512406366" className="font-label text-2xl font-bold text-accent-ink">
               651-240-6366
             </a>
           </p>

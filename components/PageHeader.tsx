@@ -16,7 +16,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="border-b border-line bg-[linear-gradient(120deg,#0B2433_0%,#0B0B0C_70%)]">
+    <section className="border-b border-line bg-[linear-gradient(120deg,#0B2433_0%,#0B0B0C_70%)] text-on-dark">
       <div className="mx-auto max-w-[1296px] px-5 pb-16 pt-20 lg:px-[clamp(20px,5vw,72px)] lg:pb-20 lg:pt-24">
         {eyebrow ? (
           <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent">{eyebrow}</p>
@@ -25,7 +25,7 @@ export function PageHeader({
           {title}
         </h1>
         {intro ? (
-          <p className="mt-6 max-w-[640px] text-lg leading-relaxed text-ink/80">{intro}</p>
+          <p className="mt-6 max-w-[640px] text-lg leading-relaxed text-on-dark/80">{intro}</p>
         ) : null}
         {children ? <div className="mt-8 flex flex-wrap gap-4">{children}</div> : null}
       </div>

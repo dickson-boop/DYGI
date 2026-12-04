@@ -72,7 +72,7 @@ export default function HubPage() {
                 alt={`${room.name} at the DYGI Tech Hub`}
                 className="h-full w-full object-cover"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0B0C] to-transparent p-4 font-display text-xl uppercase">
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0B0C] to-transparent p-4 font-display text-xl uppercase text-on-dark">
                 {room.name}
               </span>
             </li>

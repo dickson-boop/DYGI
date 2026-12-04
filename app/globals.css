@@ -24,6 +24,8 @@
   --navy: 2 48 71; /* #023047 */
   --accent: 251 133 0; /* #FB8500 */
   --accent-hover: 255 179 92; /* #FFB35C */
+  --accent-ink: 251 133 0; /* orange as TEXT on theme-varying surfaces */
+  --on-dark: 244 241 234; /* text on always-dark surfaces — theme-invariant */
   --cream: 244 241 234; /* #F4F1EA */
   --link: 251 133 0;
 }
@@ -40,6 +42,7 @@ html.light {
   --navy: 2 48 71;
   --accent: 251 133 0;
   --accent-hover: 200 106 0;
+  --accent-ink: 168 84 0; /* ≈5.5:1 on off-white — orange text fails at #FB8500 */
   --cream: 244 241 234;
   --link: 168 84 0; /* orange fails on off-white; use a darker tone */
 }

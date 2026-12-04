@@ -68,7 +68,7 @@ export function ThemeToggle() {
       aria-pressed={isLight}
       aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
       title={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
-      className="flex h-11 w-11 shrink-0 items-center justify-center border border-line text-ink hover:text-accent"
+      className="flex h-11 w-11 shrink-0 items-center justify-center border border-line text-ink hover:text-accent-ink"
     >
       {ready ? isLight ? <MoonIcon /> : <SunIcon /> : null}
     </button>
