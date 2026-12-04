@@ -85,7 +85,7 @@ export default async function TeamPage() {
         </ul>
 
         <div className="mt-16">
-          <h2 className="font-display text-2xl font-bold">Board of advisors</h2>
+          <h2 className="font-display text-2xl uppercase">Board of advisors</h2>
           <ul className="mt-4 space-y-2 text-muted">
             {advisors.map((advisor) => (
               <li key={advisor}>{advisor}</li>

@@ -40,7 +40,7 @@ export default async function AboutPage() {
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid gap-10 md:grid-cols-2">
           <div>
-            <h2 className="font-display text-2xl font-bold">The case for change</h2>
+            <h2 className="font-display text-2xl uppercase">The case for change</h2>
             <p className="mt-3 text-muted">
               Talented young people are kept out of tech by obstacles that have nothing to do with
               ability — access to equipment, mentorship, and industry connections. DYGI closes that
@@ -53,7 +53,7 @@ export default async function AboutPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-2xl font-bold">How we work</h2>
+            <h2 className="font-display text-2xl uppercase">How we work</h2>
             <ul className="mt-3 space-y-3 text-muted">
               <li>
                 <strong className="text-ink">Gamified learning.</strong> We turn technical skills into
@@ -82,7 +82,7 @@ export default async function AboutPage() {
             <dl className="mt-6 grid gap-8 sm:grid-cols-3">
               {metrics.map((metric) => (
                 <div key={metric._id}>
-                  <dd className="font-display text-4xl font-bold">{metric.value}</dd>
+                  <dd className="font-display text-4xl uppercase">{metric.value}</dd>
                   <dt className="mt-1 text-sm text-muted">
                     {metric.label}
                     {metric.period ? <span> {metric.period}</span> : null}

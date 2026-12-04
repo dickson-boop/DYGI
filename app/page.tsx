@@ -198,7 +198,7 @@ export default async function HomePage() {
                 key={m.key}
                 className={`pt-7 ${index > 0 ? 'border-l border-line pl-5' : 'pr-5'}`}
               >
-                <p className="font-display text-5xl leading-none text-accent-ink lg:text-[72px]">
+                <p className="font-display text-5xl leading-none text-accent-ink lg:text-[72px] uppercase">
                   {m.value}
                 </p>
                 <p className="mt-2 text-[15px] leading-snug text-ink/80">{m.label}</p>
@@ -215,7 +215,7 @@ export default async function HomePage() {
         <figure className="cut min-w-0 flex-1 basis-[420px] bg-panel p-9">
           <span
             aria-hidden="true"
-            className="float-right font-display text-[120px] leading-[0.6] text-accent/35"
+            className="float-right font-display text-[120px] leading-[0.6] text-accent/35 uppercase"
           >
             ”
           </span>
@@ -516,7 +516,7 @@ export default async function HomePage() {
             {tiers.map((tier) => (
               <div key={tier.name} className={`cut p-6 ${tier.style}`}>
                 <p className="font-label text-sm font-bold uppercase tracking-[0.1em]">{tier.name}</p>
-                <p className="mt-2 font-display text-[44px] leading-none">{tier.price}</p>
+                <p className="mt-2 font-display text-[44px] leading-none uppercase">{tier.price}</p>
               </div>
             ))}
           </div>

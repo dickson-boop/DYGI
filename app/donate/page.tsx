@@ -39,18 +39,18 @@ export default function DonatePage() {
       </PageHeader>
 
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="font-display text-2xl font-bold">What your gift does</h2>
+        <h2 className="font-display text-2xl uppercase">What your gift does</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {amounts.map((item) => (
             <li key={item.amount} className="rounded-xl border border-line p-6">
-              <p className="font-display text-2xl font-bold text-navy">{item.amount}</p>
+              <p className="font-display text-2xl text-navy uppercase">{item.amount}</p>
               <p className="mt-1 text-sm text-muted">{item.impact}</p>
             </li>
           ))}
         </ul>
 
         <div className="mt-10 rounded-xl border border-line bg-line/20 p-6">
-          <h2 className="font-display text-lg font-bold">Checkout opens at launch</h2>
+          <h2 className="font-display text-lg uppercase">Checkout opens at launch</h2>
           <p className="mt-2 max-w-2xl text-muted">
             Secure card donations go live with the launch. To give today, contact us and we will send
             a secure payment link. DYGI is a 501(c)(3) nonprofit, and gifts are tax-deductible

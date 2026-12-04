@@ -64,7 +64,7 @@ export default async function SponsorsPage() {
       </PageHeader>
 
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="font-display text-2xl font-bold">Sponsor benefits</h2>
+        <h2 className="font-display text-2xl uppercase">Sponsor benefits</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
           {benefits.map((benefit) => (
             <li key={benefit.title} className="rounded-xl border border-line p-6">
@@ -77,7 +77,7 @@ export default async function SponsorsPage() {
 
       <section className="border-y border-line bg-line/20">
         <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 className="font-display text-2xl font-bold">Sponsorship tiers</h2>
+          <h2 className="font-display text-2xl uppercase">Sponsorship tiers</h2>
           <p className="mt-2 max-w-2xl text-muted">
             Each tier builds on the one before it, giving you increasing visibility, engagement, and
             community impact.
@@ -111,7 +111,7 @@ export default async function SponsorsPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="font-display text-2xl font-bold">Current sponsors</h2>
+        <h2 className="font-display text-2xl uppercase">Current sponsors</h2>
         {sponsors.length > 0 ? (
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {sponsors.map((sponsor) => (

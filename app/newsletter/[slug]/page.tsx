@@ -26,7 +26,7 @@ export default async function PostPage({ params }: Params) {
   return (
     <article className="mx-auto max-w-3xl px-4 py-16">
       <p className="text-sm font-semibold uppercase tracking-wide text-muted">News</p>
-      <h1 className="mt-2 font-display text-4xl font-bold tracking-tight">{post.title}</h1>
+      <h1 className="mt-2 font-display text-4xl tracking-tight uppercase">{post.title}</h1>
       <p className="mt-3 text-sm text-muted">
         {post.authorName ? <span>{post.authorName} · </span> : null}
         <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>

@@ -21,7 +21,7 @@ function EventList({ events, past }: { events: EventItem[]; past?: boolean }) {
         <li key={event._id} className="py-5">
           <article className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <div>
-              <h3 className="font-display text-lg font-bold">
+              <h3 className="font-display text-lg uppercase">
                 <Link href={`/events/${event.slug}`} className="hover:underline">
                   {event.title}
                 </Link>
@@ -53,7 +53,7 @@ export default async function EventsPage() {
       />
 
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="font-display text-2xl font-bold">Upcoming</h2>
+        <h2 className="font-display text-2xl uppercase">Upcoming</h2>
         {upcoming.length > 0 ? (
           <div className="mt-4">
             <EventList events={upcoming} />
@@ -73,7 +73,7 @@ export default async function EventsPage() {
 
         {past.length > 0 ? (
           <div className="mt-14">
-            <h2 className="font-display text-2xl font-bold">Past events</h2>
+            <h2 className="font-display text-2xl uppercase">Past events</h2>
             <div className="mt-4">
               <EventList events={past} past />
             </div>

@@ -28,7 +28,7 @@ export default async function StorePage() {
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
               <li key={product._id} className="flex flex-col rounded-xl border border-line p-6">
-                <h2 className="font-display text-lg font-bold">{product.name}</h2>
+                <h2 className="font-display text-lg uppercase">{product.name}</h2>
                 <p className="mt-2 text-sm text-muted">
                   {product.shippingProfile === 'digital'
                     ? 'Digital delivery'
@@ -36,7 +36,7 @@ export default async function StorePage() {
                       ? 'Pickup only'
                       : 'Ships within the US'}
                 </p>
-                <p className="mt-4 font-display text-xl font-bold">
+                <p className="mt-4 font-display text-xl uppercase">
                   ${product.price.toFixed(2)}
                 </p>
                 <p className="mt-4 text-sm text-muted">
@@ -51,7 +51,7 @@ export default async function StorePage() {
           </ul>
         ) : (
           <div className="rounded-xl border border-line p-8">
-            <h2 className="font-display text-xl font-bold">Merch is on the way</h2>
+            <h2 className="font-display text-xl uppercase">Merch is on the way</h2>
             <p className="mt-2 max-w-xl text-muted">
               Our store opens with the launch. Want to be told first? Send a note and we will let you
               know the moment it is live.

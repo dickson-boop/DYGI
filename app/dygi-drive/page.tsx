@@ -75,7 +75,7 @@ export default function DrivePage() {
       </section>
 
       <section aria-labelledby="availability" className="mx-auto max-w-6xl px-4 py-16">
-        <h2 id="availability" className="font-display text-2xl font-bold">
+        <h2 id="availability" className="font-display text-2xl uppercase">
           Packages & availability
         </h2>
         <div className="mt-6 rounded-xl border border-line p-8">
@@ -103,7 +103,7 @@ export default function DrivePage() {
         <div className="mt-12 grid gap-6 sm:grid-cols-3">
           {steps.map((step) => (
             <div key={step.title} className="rounded-xl border border-line p-6">
-              <h3 className="font-display text-lg font-bold">{step.title}</h3>
+              <h3 className="font-display text-lg uppercase">{step.title}</h3>
               <p className="mt-2 text-sm text-muted">{step.body}</p>
             </div>
           ))}
@@ -116,7 +116,7 @@ export default function DrivePage() {
         className="border-y border-line bg-line/20"
       >
         <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 id="organisations-heading" className="font-display text-2xl font-bold">
+          <h2 id="organisations-heading" className="font-display text-2xl uppercase">
             For schools & organisations
           </h2>
           <p className="mt-2 max-w-2xl text-muted">
@@ -139,7 +139,7 @@ export default function DrivePage() {
       </section>
 
       <section aria-labelledby="faq" className="mx-auto max-w-6xl px-4 py-16">
-        <h2 id="faq" className="font-display text-2xl font-bold">
+        <h2 id="faq" className="font-display text-2xl uppercase">
           Frequently asked questions
         </h2>
         <div className="mt-6 divide-y divide-line border-y border-line">

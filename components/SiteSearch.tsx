@@ -31,20 +31,20 @@ export function SiteSearch() {
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Search the site…"
-        className="w-full rounded border border-black/20 px-3 py-2 text-sm"
+        className="w-full border border-line bg-canvas px-3 py-2.5 text-sm text-ink focus:border-accent focus:outline-none"
       />
       {query.trim() ? (
-        <ul className="mt-2 divide-y divide-black/5 rounded border border-black/10 text-sm">
+        <ul className="mt-2 divide-y divide-line border border-line text-sm">
           {results.length > 0 ? (
             results.map((route) => (
               <li key={route.href}>
-                <Link href={route.href} className="block px-3 py-2 hover:underline">
+                <Link href={route.href} className="block px-3 py-2.5 hover:bg-panel">
                   {route.label}
                 </Link>
               </li>
             ))
           ) : (
-            <li className="px-3 py-2 text-muted">
+            <li className="px-3 py-2.5 text-muted">
               No matches. Try “Drive”, “Store”, or “Contact”.
             </li>
           )}

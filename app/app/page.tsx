@@ -33,14 +33,14 @@ export default function AppPage() {
             <YouTubeFacade id="zEWTglRQLQw" title="DYGI Mobile App" meta="1:24" />
           </div>
           <div>
-            <h2 className="font-display text-2xl font-bold">What it does</h2>
+            <h2 className="font-display text-2xl uppercase">What it does</h2>
             <ul className="mt-3 space-y-2 text-muted">
               <li>• Session schedules and reminders</li>
               <li>• Challenges and progress between workshops</li>
               <li>• Community updates and event announcements</li>
             </ul>
 
-            <h2 className="mt-8 font-display text-2xl font-bold">Get the app</h2>
+            <h2 className="mt-8 font-display text-2xl uppercase">Get the app</h2>
             <p className="mt-2 text-muted">
               Store links are published only once verified — no dead buttons. Until then, ask us and
               we will send the current link.

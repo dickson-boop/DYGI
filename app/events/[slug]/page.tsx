@@ -26,7 +26,7 @@ export default async function EventPage({ params }: Params) {
   return (
     <article className="mx-auto max-w-3xl px-4 py-16">
       <p className="text-sm font-semibold uppercase tracking-wide text-muted">Event</p>
-      <h1 className="mt-2 font-display text-4xl font-bold tracking-tight">{event.title}</h1>
+      <h1 className="mt-2 font-display text-4xl tracking-tight uppercase">{event.title}</h1>
 
       <dl className="mt-6 space-y-2 text-muted">
         <div>
