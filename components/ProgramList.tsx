@@ -1,6 +1,13 @@
 import Link from 'next/link';
 import type { ProgramItem } from '@/lib/sanity/content';
 
+const typeLabel: Record<string, string> = {
+  academy: 'Academy',
+  bootcamp: 'Bootcamp',
+  tech_hub: 'Tech Hub',
+  drive: 'DYGI Drive',
+};
+
 export function ProgramList({
   programs,
   emptyMessage,
@@ -10,11 +17,11 @@ export function ProgramList({
 }) {
   if (programs.length === 0) {
     return (
-      <div className="rounded-xl border border-line p-8">
-        <p className="text-muted">{emptyMessage}</p>
+      <div className="cut border border-line bg-panel p-8">
+        <p className="text-ink/75">{emptyMessage}</p>
         <Link
           href="/contact-dygi/enroll"
-          className="mt-4 inline-block rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+          className="cut mt-5 inline-block bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
         >
           Register interest
         </Link>
@@ -23,12 +30,17 @@ export function ProgramList({
   }
 
   return (
-    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {programs.map((program) => (
-        <li key={program._id} className="flex flex-col rounded-xl border border-line p-6">
-          <h3 className="font-display text-lg font-bold">{program.name}</h3>
-          {program.summary ? <p className="mt-2 text-sm text-muted">{program.summary}</p> : null}
-          <dl className="mt-3 space-y-1 text-sm text-muted">
+        <li key={program._id} className="cut flex flex-col border border-line bg-panel p-6">
+          <p className="font-label text-xs uppercase tracking-[0.08em] text-accent">
+            {typeLabel[program.type ?? ''] ?? 'Program'}
+          </p>
+          <h3 className="mt-2 font-display text-2xl uppercase leading-none">{program.name}</h3>
+          {program.summary ? (
+            <p className="mt-3 text-base leading-relaxed text-ink/75">{program.summary}</p>
+          ) : null}
+          <dl className="mt-3 space-y-1 text-sm text-ink/70">
             {program.ageRange ? (
               <div>
                 <dt className="sr-only">Ages</dt>
@@ -38,18 +50,21 @@ export function ProgramList({
             {program.status === 'coming_soon' ? (
               <div>
                 <dt className="sr-only">Status</dt>
-                <dd className="font-semibold text-link">Coming soon</dd>
+                <dd className="font-label text-xs uppercase tracking-[0.08em] text-accent">
+                  Coming soon
+                </dd>
               </div>
             ) : null}
           </dl>
           <Link
             href="/contact-dygi/enroll"
-            className="mt-auto pt-4 text-sm font-semibold text-link underline"
+            className="mt-auto pt-5 font-label text-sm uppercase tracking-[0.06em] text-accent hover:text-accent-hover"
           >
-            Register interest
+            Register interest →
           </Link>
         </li>
       ))}
     </ul>
   );
 }
+

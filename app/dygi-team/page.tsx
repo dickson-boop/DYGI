@@ -12,15 +12,32 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
-/** Public roster, used only when Sanity has no team documents yet. */
-const fallbackTeam: TeamMember[] = [
-  { _id: 'f1', name: 'Hal Reynolds', role: 'Founder & CEO' },
-  { _id: 'f2', name: 'Dan White', role: 'Co-Founder & Board of Advisors' },
-  { _id: 'f3', name: 'Lauren Reynolds', role: 'Sr. VP Partnerships & Employer Services' },
-  { _id: 'f4', name: 'Rayna Taylor', role: 'Director of Marketing & Digital Content Design' },
-  { _id: 'f5', name: 'David Le', role: 'Events Director' },
-  { _id: 'f6', name: 'Brandon Lutz', role: 'Operations Manager' },
-  { _id: 'f7', name: 'Lenny Silbernagle', role: 'Deployment Manager' },
+/** Public roster with headshots from the build-kit; used until Sanity has team docs. */
+type TeamCard = TeamMember & { photo?: string };
+
+const fallbackTeam: TeamCard[] = [
+  { _id: 'f1', name: 'Hal Reynolds', role: 'Founder & CEO', photo: '/team/hal-head.jpg' },
+  { _id: 'f2', name: 'Dan White', role: 'Co-Founder & Board of Advisors', photo: '/team/dan-head.jpg' },
+  {
+    _id: 'f3',
+    name: 'Lauren Reynolds',
+    role: 'Sr. VP Partnerships & Employer Services',
+    photo: '/team/lauren-head.jpg',
+  },
+  {
+    _id: 'f4',
+    name: 'Rayna Taylor',
+    role: 'Director of Marketing & Digital Content Design',
+    photo: '/team/rayna-head.jpg',
+  },
+  { _id: 'f5', name: 'David Le', role: 'Events Director', photo: '/team/david-head.jpg' },
+  { _id: 'f6', name: 'Brandon Lutz', role: 'Operations Manager', photo: '/team/brandon-head.jpg' },
+  {
+    _id: 'f7',
+    name: 'Lenny Silbernagle',
+    role: 'Deployment Manager',
+    photo: '/team/lenny-head.jpg',
+  },
 ];
 
 /** Public advisors, shown as a secondary group. */
@@ -34,7 +51,7 @@ const advisors = [
 
 export default async function TeamPage() {
   const fromCms = await getTeam();
-  const team = fromCms.length > 0 ? fromCms : fallbackTeam;
+  const team: TeamCard[] = fromCms.length > 0 ? (fromCms as TeamCard[]) : fallbackTeam;
 
   return (
     <>
@@ -46,21 +63,23 @@ export default async function TeamPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="sr-only">Staff</h2>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {team.map((member) => (
-            <li key={member._id} className="rounded-xl border border-line p-6 shadow-card">
-              <div
-                aria-hidden="true"
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-navy font-display text-lg font-bold text-orange"
-              >
-                {member.name
-                  .split(' ')
-                  .map((part) => part.charAt(0))
-                  .slice(0, 2)
-                  .join('')}
+            <li key={member._id} className="cut overflow-hidden border border-line bg-panel">
+              {member.photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={member.photo}
+                  alt={`${member.name}${member.role ? ` — ${member.role}` : ''}`}
+                  className="aspect-[3/4] w-full object-cover"
+                />
+              ) : (
+                <div className="aspect-[3/4] w-full bg-[#173A4F]" aria-hidden="true" />
+              )}
+              <div className="p-5">
+                <h3 className="font-display text-xl uppercase leading-none">{member.name}</h3>
+                {member.role ? <p className="mt-1 text-sm text-ink/70">{member.role}</p> : null}
               </div>
-              <h3 className="mt-4 font-display text-lg font-bold">{member.name}</h3>
-              {member.role ? <p className="mt-1 text-sm text-muted">{member.role}</p> : null}
             </li>
           ))}
         </ul>

@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 export const revalidate = 300;
 
 const tiers = [
-  { name: 'Community', detail: 'Logo on the website and event materials.' },
-  { name: 'Gold', detail: 'Logo placement, event recognition, and social features.' },
-  { name: 'Platinum', detail: 'Front-of-site recognition and program co-branding.' },
-  { name: 'Executive', detail: 'Naming opportunities and annual recognition ceremony.' },
+  { name: 'Power-Up — $2,500', detail: 'Logo on the website and event materials.' },
+  { name: 'Skill Builder — $5,000', detail: 'Logo placement, event recognition, and social features.' },
+  { name: 'Innovation — $7,500', detail: 'Front-of-site recognition and program co-branding.' },
+  { name: 'Title — $10,000', detail: 'Naming opportunities and the annual recognition ceremony.' },
 ];
 
 const benefits = [

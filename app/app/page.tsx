@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHeader } from '@/components/PageHeader';
 import { CtaBand } from '@/components/CtaBand';
+import { YouTubeFacade } from '@/components/YouTubeFacade';
 
 export const metadata: Metadata = {
   title: 'DYGI App',
@@ -28,13 +29,8 @@ export default function AppPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid gap-10 md:grid-cols-2">
-          <div className="flex aspect-video items-center justify-center rounded-xl border border-line bg-line/30">
-            {/* Video renders here once a captioned asset exists (FR-05). Never a broken embed. */}
-            <p className="px-6 text-center text-sm text-muted">
-              Promo video coming soon
-              <br />
-              A captioned walkthrough will live here.
-            </p>
+          <div className="cut overflow-hidden border border-line">
+            <YouTubeFacade id="zEWTglRQLQw" title="DYGI Mobile App" meta="1:24" />
           </div>
           <div>
             <h2 className="font-display text-2xl font-bold">What it does</h2>

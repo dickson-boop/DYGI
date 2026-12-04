@@ -5,7 +5,8 @@ import { useState, type FormEvent } from 'react';
 type Variant = 'business' | 'enroll';
 
 const inputClass =
-  'mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm focus:border-navy focus:outline-none';
+  'mt-1 w-full border border-line bg-canvas px-3 py-2.5 text-sm text-ink focus:border-accent focus:outline-none';
+const labelClass = 'font-label text-xs uppercase tracking-[0.08em] text-ink/80';
 
 export function ContactForm({ variant }: { variant: Variant }) {
   const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle');
@@ -44,13 +45,13 @@ export function ContactForm({ variant }: { variant: Variant }) {
     <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="text-sm font-semibold">
+          <label htmlFor="name" className={labelClass}>
             {isBusiness ? 'Your name' : 'Parent / guardian name'}
           </label>
           <input id="name" name="name" type="text" autoComplete="name" required className={inputClass} />
         </div>
         <div>
-          <label htmlFor="email" className="text-sm font-semibold">
+          <label htmlFor="email" className={labelClass}>
             Email
           </label>
           <input
@@ -63,14 +64,14 @@ export function ContactForm({ variant }: { variant: Variant }) {
           />
         </div>
         <div>
-          <label htmlFor="phone" className="text-sm font-semibold">
-            Phone <span className="font-normal text-muted">(optional)</span>
+          <label htmlFor="phone" className={labelClass}>
+            Phone <span className="normal-case tracking-normal text-ink/50">(optional)</span>
           </label>
           <input id="phone" name="phone" type="tel" autoComplete="tel" className={inputClass} />
         </div>
         {isBusiness ? (
           <div>
-            <label htmlFor="organization" className="text-sm font-semibold">
+            <label htmlFor="organization" className={labelClass}>
               Organisation
             </label>
             <input
@@ -84,13 +85,13 @@ export function ContactForm({ variant }: { variant: Variant }) {
         ) : (
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="youthName" className="text-sm font-semibold">
+              <label htmlFor="youthName" className={labelClass}>
                 Youth first name
               </label>
               <input id="youthName" name="youthName" type="text" className={inputClass} />
             </div>
             <div>
-              <label htmlFor="youthAge" className="text-sm font-semibold">
+              <label htmlFor="youthAge" className={labelClass}>
                 Age
               </label>
               <input id="youthAge" name="youthAge" type="number" min="5" max="19" className={inputClass} />
@@ -100,7 +101,7 @@ export function ContactForm({ variant }: { variant: Variant }) {
       </div>
 
       <div>
-        <label htmlFor="message" className="text-sm font-semibold">
+        <label htmlFor="message" className={labelClass}>
           Message
         </label>
         <textarea id="message" name="message" rows={5} required className={inputClass} />
@@ -108,7 +109,7 @@ export function ContactForm({ variant }: { variant: Variant }) {
 
       <div className="flex items-start gap-3">
         <input id="consent" name="consent" type="checkbox" required className="mt-1 h-4 w-4" />
-        <label htmlFor="consent" className="text-sm text-muted">
+        <label htmlFor="consent" className="text-sm text-ink/70">
           I agree to DYGI storing this information to respond to my enquiry. See our{' '}
           <a href="/privacy" className="font-semibold text-link underline">
             privacy policy
@@ -120,16 +121,17 @@ export function ContactForm({ variant }: { variant: Variant }) {
       <button
         type="submit"
         disabled={state === 'sending'}
-        className="rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-navy hover:bg-accent-hover disabled:opacity-60"
+        className="cut bg-accent px-7 py-4 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover disabled:opacity-60"
       >
         {state === 'sending' ? 'Sending…' : 'Send message'}
       </button>
 
       {state === 'error' ? (
-        <p role="alert" className="rounded-lg border border-orange-dark bg-line/30 p-4 text-sm">
+        <p role="alert" className="cut border border-accent bg-panel p-4 text-sm">
           {message}
         </p>
       ) : null}
     </form>
   );
 }
+

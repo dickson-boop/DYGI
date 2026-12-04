@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
 /**
- * Page header — navy surface with white text (12:1) and an orange eyebrow
- * (4.9:1 on navy, AA). Used on every interior page for a consistent entry point.
+ * Interior page header — build-kit language: navy gradient panel, Tektur
+ * eyebrow, Anton uppercase title, cream body, cut-corner CTAs.
  */
 export function PageHeader({
   eyebrow,
@@ -16,15 +16,20 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="bg-navy text-white">
-      <div className="mx-auto max-w-6xl px-4 py-16">
+    <section className="border-b border-line bg-[linear-gradient(120deg,#0B2433_0%,#0B0B0C_70%)]">
+      <div className="mx-auto max-w-[1296px] px-5 pb-16 pt-20 lg:px-[clamp(20px,5vw,72px)] lg:pb-20 lg:pt-24">
         {eyebrow ? (
-          <p className="text-sm font-semibold uppercase tracking-wide text-orange">{eyebrow}</p>
+          <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent">{eyebrow}</p>
         ) : null}
-        <h1 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
-        {intro ? <p className="mt-4 max-w-2xl text-lg text-white/80">{intro}</p> : null}
-        {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
+        <h1 className="mt-4 max-w-[820px] font-display text-[44px] uppercase leading-[0.95] lg:text-[clamp(52px,6vw,88px)]">
+          {title}
+        </h1>
+        {intro ? (
+          <p className="mt-6 max-w-[640px] text-lg leading-relaxed text-ink/80">{intro}</p>
+        ) : null}
+        {children ? <div className="mt-8 flex flex-wrap gap-4">{children}</div> : null}
       </div>
     </section>
   );
 }
+

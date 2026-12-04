@@ -12,32 +12,37 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
-/** Public locations, used only when Sanity has no location documents yet. */
+/** Public locations from the build-kit (addresses pending Hal's confirmation). */
 const fallbackLocations: LocationItem[] = [
   {
     _id: 'l1',
-    name: 'Jerry Gamble Boys & Girls Club',
-    address: { line1: '2410 N Irving Ave', city: 'Minneapolis', region: 'MN', postalCode: '55411' },
+    name: 'Little Earth Boys & Girls Club',
+    partner: 'DYGI Academy',
+    address: { line1: '2495 18th Ave S', city: 'Minneapolis', region: 'MN', postalCode: '55404' },
   },
   {
     _id: 'l2',
-    name: 'Phyllis Wheatley Community Center',
-    address: { line1: '1301 N. 10th Avenue', city: 'Minneapolis', region: 'MN', postalCode: '55411' },
+    name: 'YWCA St. Paul',
+    partner: 'DYGI Hub · coming soon',
+    address: { line1: '375 Selby Ave', city: 'St. Paul', region: 'MN', postalCode: '55102' },
   },
   {
     _id: 'l3',
-    name: 'Smart North',
-    address: { line1: '310 E 38th St', city: 'Minneapolis', region: 'MN', postalCode: '55409' },
+    name: 'Jerry Gamble Boys & Girls Club',
+    partner: 'DYGI Academy',
+    address: { line1: 'Address to confirm', city: 'Minneapolis', region: 'MN', postalCode: '' },
   },
   {
     _id: 'l4',
-    name: 'The JK Movement',
-    address: { line1: '1063 Iglehart Ave', city: 'Saint Paul', region: 'MN', postalCode: '55104' },
+    name: 'Phyllis Wheatley Community Center',
+    partner: 'Programme to confirm',
+    address: { line1: '1301 N. 10th Ave', city: 'Minneapolis', region: 'MN', postalCode: '55411' },
   },
   {
     _id: 'l5',
     name: 'The Sanneh Foundation',
-    address: { line1: '2090 Conway St', city: 'Saint Paul', region: 'MN', postalCode: '55119' },
+    partner: 'Programme to confirm',
+    address: { line1: '2090 Conway St', city: 'St. Paul', region: 'MN', postalCode: '55119' },
   },
 ];
 

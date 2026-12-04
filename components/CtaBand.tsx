@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
 /**
- * Closing call-to-action band. One primary action, one secondary — the
- * "one primary action per screen" rule from spec/design.md §12.
+ * Closing CTA band — build-kit language: panel surface, Anton heading,
+ * cut-corner buttons. One primary action, one optional secondary.
  */
 export function CtaBand({
   title,
@@ -20,21 +20,21 @@ export function CtaBand({
   secondaryLabel?: string;
 }) {
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-20">
-      <div className="rounded-xl border border-line bg-line/30 p-8">
-        <h2 className="font-display text-2xl font-bold">{title}</h2>
-        <p className="mt-2 max-w-2xl text-muted">{body}</p>
-        <div className="mt-6 flex flex-wrap gap-3">
+    <section className="mx-auto max-w-[1296px] px-5 pb-20 lg:px-[clamp(20px,5vw,72px)]">
+      <div className="cut bg-panel p-8">
+        <h2 className="font-display text-3xl uppercase leading-none">{title}</h2>
+        <p className="mt-3 max-w-2xl text-ink/75">{body}</p>
+        <div className="mt-7 flex flex-wrap gap-3">
           <Link
             href={primaryHref}
-            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+            className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
           >
             {primaryLabel}
           </Link>
           {secondaryHref && secondaryLabel ? (
             <Link
               href={secondaryHref}
-              className="rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-semibold hover:bg-line/60"
+              className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
             >
               {secondaryLabel}
             </Link>
@@ -44,3 +44,4 @@ export function CtaBand({
     </section>
   );
 }
+

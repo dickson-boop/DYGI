@@ -57,6 +57,23 @@ export default function DrivePage() {
         </Link>
       </PageHeader>
 
+      <section className="mx-auto max-w-[1296px] px-5 pt-12 lg:px-[clamp(20px,5vw,72px)]">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/drive/drive-01.jpg"
+            alt="The wrapped DYGI Drive truck"
+            className="cut aspect-video w-full object-cover"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/drive/drive-02.jpg"
+            alt="Inside the Drive: gaming chairs under hexagon lights"
+            className="cut aspect-video w-full object-cover"
+          />
+        </div>
+      </section>
+
       <section aria-labelledby="availability" className="mx-auto max-w-6xl px-4 py-16">
         <h2 id="availability" className="font-display text-2xl font-bold">
           Packages & availability
