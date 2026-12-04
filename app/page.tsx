@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { YouTubeFacade } from '@/components/YouTubeFacade';
 import { getHomeData } from '@/lib/sanity/queries';
@@ -236,16 +237,20 @@ export default async function HomePage() {
       <section id="drive" className="bg-accent px-5 py-20 text-[#0B0B0C] lg:px-[clamp(20px,5vw,72px)] lg:py-24">
         <div className="mx-auto flex max-w-[1296px] flex-wrap items-center gap-14">
           <div className="relative min-w-0 flex-1 basis-[520px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/drive/drive-01.jpg" loading="lazy" decoding="async"
-              alt="The wrapped DYGI Drive box truck"
+            <Image
+              src="/drive/drive-01.jpg"
+              alt="Students playing at the gaming stations inside the DYGI Drive"
+              width={2400}
+              height={1783}
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="cut block aspect-video w-full object-cover"
             />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/drive/drive-02.jpg" loading="lazy" decoding="async"
+            <Image
+              src="/drive/drive-02.jpg"
               alt="Inside the Drive: gaming chairs under hexagon lights"
+              width={2400}
+              height={1783}
+              sizes="(max-width: 1024px) 38vw, 19vw"
               className="cut absolute -bottom-12 -right-4 hidden w-[38%] border-4 border-accent object-cover lg:block"
             />
           </div>
@@ -394,18 +399,20 @@ export default async function HomePage() {
               key={person.name}
               className="group cut relative aspect-[3/4] overflow-hidden bg-[#11202A]"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={person.full} loading="lazy" decoding="async"
+              <Image
+                src={person.full}
                 alt=""
                 aria-hidden="true"
-                className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0"
+                fill
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                className="object-cover transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0"
               />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={person.head} loading="lazy" decoding="async"
+              <Image
+                src={person.head}
                 alt={`${person.name} — ${person.role}`}
-                className="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-within:scale-100 group-focus-within:opacity-100"
+                fill
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                className="object-cover scale-105 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-within:scale-100 group-focus-within:opacity-100"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0B0C] via-[#0B0B0C]/70 to-transparent p-4 text-on-dark">
                 <h3 className="font-display text-xl uppercase leading-none lg:text-[26px]">
@@ -539,13 +546,15 @@ export default async function HomePage() {
         id="contact"
         className="reveal relative overflow-hidden border-t border-line bg-canvas px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/team/group/team-photo-1.jpg" loading="lazy" decoding="async"
-          alt=""
-          aria-hidden="true"
-          className="absolute right-0 top-0 hidden h-full w-[42%] object-cover opacity-35 lg:block"
-        />
+        <div aria-hidden="true" className="absolute right-0 top-0 hidden h-full w-[42%] lg:block">
+          <Image
+            src="/team/group/team-photo-1.jpg"
+            alt=""
+            fill
+            sizes="42vw"
+            className="object-cover opacity-35"
+          />
+        </div>
         <div className="relative mx-auto max-w-[1296px]">
           <h2 className="font-display text-[56px] uppercase leading-[0.92] lg:text-[clamp(64px,8vw,120px)]">
             Let’s <span className="text-accent">talk.</span>

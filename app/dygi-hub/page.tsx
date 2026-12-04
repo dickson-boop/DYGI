@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { YouTubeFacade } from '@/components/YouTubeFacade';
 
@@ -66,11 +67,12 @@ export default function HubPage() {
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rooms.map((room) => (
             <li key={room.name} className="cut relative aspect-[4/3] overflow-hidden bg-panel">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={room.img} loading="lazy" decoding="async"
+              <Image
+                src={room.img}
                 alt={`${room.name} at the DYGI Tech Hub`}
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover"
               />
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0B0C] to-transparent p-4 font-display text-xl uppercase text-on-dark">
                 {room.name}

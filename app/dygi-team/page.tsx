@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { PageHeader } from '@/components/PageHeader';
 import { CtaBand } from '@/components/CtaBand';
 import { getTeam, type TeamMember } from '@/lib/sanity/content';
@@ -67,10 +68,12 @@ export default async function TeamPage() {
           {team.map((member) => (
             <li key={member._id} className="cut overflow-hidden border border-line bg-panel">
               {member.photo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={member.photo} loading="lazy" decoding="async"
+                <Image
+                  src={member.photo}
                   alt={`${member.name}${member.role ? ` — ${member.role}` : ''}`}
+                  width={1024}
+                  height={1535}
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 380px"
                   className="aspect-[3/4] w-full object-cover"
                 />
               ) : (

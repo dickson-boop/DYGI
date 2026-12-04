@@ -43,7 +43,7 @@ export default function DonatePage() {
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {amounts.map((item) => (
             <li key={item.amount} className="cut border border-line p-6">
-              <p className="font-display text-2xl text-navy uppercase">{item.amount}</p>
+              <p className="font-display text-2xl text-link uppercase">{item.amount}</p>
               <p className="mt-1 text-sm text-muted">{item.impact}</p>
             </li>
           ))}

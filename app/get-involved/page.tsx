@@ -98,7 +98,7 @@ export default async function SponsorsPage() {
               <tbody>
                 {tiers.map((tier) => (
                   <tr key={tier.name} className="border-b border-line">
-                    <th scope="row" className="py-3 pr-4 font-semibold text-navy">
+                    <th scope="row" className="py-3 pr-4 font-semibold text-link">
                       {tier.name}
                     </th>
                     <td className="py-3 text-muted">{tier.detail}</td>
