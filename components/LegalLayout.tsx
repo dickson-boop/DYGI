@@ -11,8 +11,8 @@ export function LegalLayout({
 }) {
   return (
     <article className="mx-auto max-w-3xl px-4 py-16">
-      <p className="text-sm font-semibold uppercase tracking-wide text-muted">Legal</p>
-      <h1 className="mt-2 font-display text-4xl tracking-tight uppercase">{title}</h1>
+      <p className="font-label text-xs uppercase tracking-[0.08em] text-muted">Legal</p>
+      <h1 className="mt-2 font-display text-4xl uppercase">{title}</h1>
       <p className="mt-2 text-sm text-muted">
         Last updated {updated} · Draft pending legal review
       </p>

@@ -25,8 +25,8 @@ export default async function EventPage({ params }: Params) {
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-16">
-      <p className="text-sm font-semibold uppercase tracking-wide text-muted">Event</p>
-      <h1 className="mt-2 font-display text-4xl tracking-tight uppercase">{event.title}</h1>
+      <p className="font-label text-xs uppercase tracking-[0.08em] text-muted">Event</p>
+      <h1 className="mt-2 font-display text-4xl uppercase">{event.title}</h1>
 
       <dl className="mt-6 space-y-2 text-muted">
         <div>
@@ -46,13 +46,13 @@ export default async function EventPage({ params }: Params) {
       <div className="mt-10 flex flex-wrap gap-3">
         <Link
           href="/events"
-          className="rounded-lg border border-line px-5 py-2.5 text-sm font-semibold hover:bg-line/60"
+          className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
         >
           ← All events
         </Link>
         <Link
           href="/contact-dygi"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
         >
           Ask about this event
         </Link>

@@ -23,7 +23,7 @@ export default function ContactPage() {
         <div className="grid gap-6 sm:grid-cols-2">
           <Link
             href="/contact-dygi/business"
-            className="rounded-xl border border-line p-8 transition hover:shadow-card"
+            className="cut border border-line bg-panel p-8 transition hover:shadow-card"
           >
             <h2 className="font-display text-xl uppercase">Business & partnerships</h2>
             <p className="mt-2 text-muted">
@@ -33,7 +33,7 @@ export default function ContactPage() {
           </Link>
           <Link
             href="/contact-dygi/enroll"
-            className="rounded-xl border border-line p-8 transition hover:shadow-card"
+            className="cut border border-line bg-panel p-8 transition hover:shadow-card"
           >
             <h2 className="font-display text-xl uppercase">Youth & families</h2>
             <p className="mt-2 text-muted">
@@ -43,7 +43,7 @@ export default function ContactPage() {
           </Link>
         </div>
 
-        <div className="mt-12 rounded-xl border border-line bg-line/20 p-6 text-sm text-muted">
+        <div className="mt-12 cut border border-line bg-line/20 p-6 text-sm text-muted">
           Prefer email? Reach us at{' '}
           <a href="mailto:hello@dygi.org" className="font-semibold text-link underline">
             hello@dygi.org

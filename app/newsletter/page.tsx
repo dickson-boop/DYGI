@@ -46,7 +46,7 @@ export default async function NewsPage() {
             ))}
           </ul>
         ) : (
-          <div className="rounded-xl border border-line p-8">
+          <div className="cut border border-line p-8">
             <h2 className="font-display text-xl uppercase">Stories are on their way</h2>
             <p className="mt-2 max-w-xl text-muted">
               We are migrating our archive. In the meantime, follow along on social or get in touch —
@@ -55,13 +55,13 @@ export default async function NewsPage() {
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 href="/contact-dygi"
-                className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+                className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
               >
                 Contact us
               </Link>
               <Link
                 href="/events"
-                className="rounded-lg border border-line px-5 py-2.5 text-sm font-semibold hover:bg-line/60"
+                className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
               >
                 See events
               </Link>

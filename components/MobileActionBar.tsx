@@ -12,19 +12,19 @@ export function MobileActionBar() {
     >
       <a
         href="tel:+16512406366"
-        className="flex min-h-16 items-center justify-center font-label text-[13px] font-bold uppercase tracking-wide text-ink"
+        className="flex min-h-16 items-center justify-center font-label text-[13px] font-bold uppercase tracking-[0.06em] text-ink"
       >
         Call
       </a>
       <Link
         href="/contact-dygi"
-        className="flex min-h-16 items-center justify-center border-l border-line font-label text-[13px] font-bold uppercase tracking-wide text-ink"
+        className="flex min-h-16 items-center justify-center border-l border-line font-label text-[13px] font-bold uppercase tracking-[0.06em] text-ink"
       >
         Chat
       </Link>
       <Link
         href="/dygi-drive"
-        className="flex min-h-16 items-center justify-center bg-accent font-label text-[13px] font-bold uppercase tracking-wide text-[#0B0B0C]"
+        className="flex min-h-16 items-center justify-center bg-accent font-label text-[13px] font-bold uppercase tracking-[0.06em] text-[#0B0B0C]"
       >
         Book Drive
       </Link>

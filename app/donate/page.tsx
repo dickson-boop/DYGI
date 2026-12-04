@@ -26,13 +26,13 @@ export default function DonatePage() {
       >
         <Link
           href="/contact-dygi"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
         >
           Give now
         </Link>
         <Link
           href="/get-involved"
-          className="rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+          className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
         >
           Sponsor instead
         </Link>
@@ -42,14 +42,14 @@ export default function DonatePage() {
         <h2 className="font-display text-2xl uppercase">What your gift does</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {amounts.map((item) => (
-            <li key={item.amount} className="rounded-xl border border-line p-6">
+            <li key={item.amount} className="cut border border-line p-6">
               <p className="font-display text-2xl text-navy uppercase">{item.amount}</p>
               <p className="mt-1 text-sm text-muted">{item.impact}</p>
             </li>
           ))}
         </ul>
 
-        <div className="mt-10 rounded-xl border border-line bg-line/20 p-6">
+        <div className="mt-10 cut border border-line bg-line/20 p-6">
           <h2 className="font-display text-lg uppercase">Checkout opens at launch</h2>
           <p className="mt-2 max-w-2xl text-muted">
             Secure card donations go live with the launch. To give today, contact us and we will send
@@ -59,13 +59,13 @@ export default function DonatePage() {
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
               href="/contact-dygi"
-              className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+              className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
             >
               Request a payment link
             </Link>
             <a
               href="mailto:hello@dygi.org"
-              className="rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-semibold hover:bg-line/60"
+              className="cut border border-[#2C5A73] bg-panel px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
             >
               Email us
             </a>

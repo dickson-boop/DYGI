@@ -22,7 +22,7 @@ export default function BusinessContactPage() {
       <section className="mx-auto max-w-3xl px-4 py-16">
         <ContactForm variant="business" />
 
-        <div className="mt-10 rounded-xl border border-line bg-line/20 p-6 text-sm text-muted">
+        <div className="mt-10 cut border border-line bg-line/20 p-6 text-sm text-muted">
           <p className="font-semibold text-ink">Prefer email?</p>
           <p className="mt-1">
             Write to{' '}

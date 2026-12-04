@@ -26,13 +26,13 @@ export default async function ProgramsPage() {
       >
         <Link
           href="/contact-dygi/enroll"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
         >
           Register interest
         </Link>
         <Link
           href="/locations"
-          className="rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+          className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
         >
           Find a location
         </Link>
@@ -50,7 +50,7 @@ export default async function ProgramsPage() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2">
           <Link
             href="/programs/academies"
-            className="rounded-xl border border-line p-6 transition hover:shadow-card"
+            className="cut border border-line p-6 transition hover:shadow-card"
           >
             <h3 className="font-display text-lg uppercase">Academies</h3>
             <p className="mt-2 text-sm text-muted">
@@ -59,7 +59,7 @@ export default async function ProgramsPage() {
           </Link>
           <Link
             href="/programs/bootcamps"
-            className="rounded-xl border border-line p-6 transition hover:shadow-card"
+            className="cut border border-line p-6 transition hover:shadow-card"
           >
             <h3 className="font-display text-lg uppercase">Bootcamps</h3>
             <p className="mt-2 text-sm text-muted">

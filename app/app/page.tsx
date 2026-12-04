@@ -21,7 +21,7 @@ export default function AppPage() {
       >
         <Link
           href="/contact-dygi"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
         >
           Ask about the app
         </Link>
@@ -46,10 +46,10 @@ export default function AppPage() {
               we will send the current link.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <span className="rounded-lg border border-line px-5 py-2.5 text-sm font-semibold text-muted">
+              <span className="cut border border-line px-4 py-2.5 font-label text-xs uppercase tracking-[0.06em] text-muted">
                 App Store — coming soon
               </span>
-              <span className="rounded-lg border border-line px-5 py-2.5 text-sm font-semibold text-muted">
+              <span className="cut border border-line px-4 py-2.5 font-label text-xs uppercase tracking-[0.06em] text-muted">
                 Google Play — coming soon
               </span>
             </div>

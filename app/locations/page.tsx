@@ -76,7 +76,7 @@ export default async function LocationsPage() {
               )}`;
 
             return (
-              <li key={location._id} className="flex flex-col rounded-xl border border-line p-6">
+              <li key={location._id} className="flex flex-col cut border border-line p-6">
                 <h3 className="font-display text-lg uppercase">{location.name}</h3>
                 {location.partner ? (
                   <p className="mt-1 text-sm text-muted">With {location.partner}</p>

@@ -43,13 +43,13 @@ export default function PartnerPage() {
       >
         <Link
           href="/contact-dygi/business"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
         >
           Start a conversation
         </Link>
         <Link
           href="/dygi-drive"
-          className="rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+          className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
         >
           Book the Drive
         </Link>
@@ -59,7 +59,7 @@ export default function PartnerPage() {
         <h2 className="font-display text-2xl uppercase">Ways to partner</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
           {paths.map((path) => (
-            <li key={path.title} className="rounded-xl border border-line p-6">
+            <li key={path.title} className="cut border border-line p-6">
               <h3 className="font-display text-lg uppercase">{path.title}</h3>
               <p className="mt-2 text-sm text-muted">{path.body}</p>
               <p className="mt-4 text-sm font-semibold text-link">{path.cta} →</p>

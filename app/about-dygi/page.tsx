@@ -25,13 +25,13 @@ export default async function AboutPage() {
       >
         <Link
           href="/programs"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
         >
           Explore programs
         </Link>
         <Link
           href="/donate"
-          className="rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+          className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
         >
           Support our work
         </Link>
@@ -76,7 +76,7 @@ export default async function AboutPage() {
       {showMetrics ? (
         <section aria-labelledby="impact" className="border-y border-line bg-line/20">
           <div className="mx-auto max-w-6xl px-4 py-16">
-            <h2 id="impact" className="text-sm font-semibold uppercase tracking-wide text-muted">
+            <h2 id="impact" className="font-label text-xs uppercase tracking-[0.08em] text-muted">
               Our impact
             </h2>
             <dl className="mt-6 grid gap-8 sm:grid-cols-3">

@@ -59,7 +59,7 @@ export default async function EventsPage() {
             <EventList events={upcoming} />
           </div>
         ) : (
-          <div className="mt-4 rounded-xl border border-line p-8">
+          <div className="mt-4 cut border border-line p-8">
             <p className="font-semibold">Nothing on the calendar right now</p>
             <p className="mt-2 max-w-xl text-muted">
               New events are announced here and in the news feed. Want us at your venue?{' '}

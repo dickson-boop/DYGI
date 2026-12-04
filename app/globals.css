@@ -53,6 +53,8 @@ html {
 
 body {
   @apply bg-canvas text-ink antialiased;
+  /* Brand body norm (1.6) so paragraphs without an explicit leading class match */
+  line-height: 1.6;
 }
 
 /* Logo swap: the inverted (white) lockup on dark, the standard one on light */

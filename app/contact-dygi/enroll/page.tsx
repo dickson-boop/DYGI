@@ -22,7 +22,7 @@ export default function EnrollPage() {
       <section className="mx-auto max-w-3xl px-4 py-16">
         <ContactForm variant="enroll" />
 
-        <div className="mt-10 rounded-xl border border-line bg-line/20 p-6 text-sm text-muted">
+        <div className="mt-10 cut border border-line bg-line/20 p-6 text-sm text-muted">
           <p className="font-semibold text-ink">What happens next</p>
           <p className="mt-1">
             We reply within two business days with the next start date and the closest location. We

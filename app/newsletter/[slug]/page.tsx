@@ -25,8 +25,8 @@ export default async function PostPage({ params }: Params) {
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-16">
-      <p className="text-sm font-semibold uppercase tracking-wide text-muted">News</p>
-      <h1 className="mt-2 font-display text-4xl tracking-tight uppercase">{post.title}</h1>
+      <p className="font-label text-xs uppercase tracking-[0.08em] text-muted">News</p>
+      <h1 className="mt-2 font-display text-4xl uppercase">{post.title}</h1>
       <p className="mt-3 text-sm text-muted">
         {post.authorName ? <span>{post.authorName} · </span> : null}
         <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
@@ -38,7 +38,7 @@ export default async function PostPage({ params }: Params) {
         Rich-text body rendering arrives with @portabletext/react in the next pass.
         Until then the detail page shows the excerpt rather than a broken layout.
       */}
-      <div className="mt-8 rounded-xl border border-line bg-line/20 p-6 text-sm text-muted">
+      <div className="mt-8 cut border border-line bg-line/20 p-6 text-sm text-muted">
         Full story text is being migrated into the new content model. Check back shortly, or{' '}
         <Link href="/contact-dygi" className="font-semibold text-link underline">
           get in touch
@@ -49,13 +49,13 @@ export default async function PostPage({ params }: Params) {
       <div className="mt-10 flex flex-wrap gap-3">
         <Link
           href="/newsletter"
-          className="rounded-lg border border-line px-5 py-2.5 text-sm font-semibold hover:bg-line/60"
+          className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
         >
           ← All news
         </Link>
         <Link
           href="/donate"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
         >
           Support DYGI
         </Link>

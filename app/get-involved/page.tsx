@@ -51,13 +51,13 @@ export default async function SponsorsPage() {
       >
         <Link
           href="/contact-dygi/business"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
         >
           Sponsor inquiry
         </Link>
         <Link
           href="/donate"
-          className="rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+          className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
         >
           Donate instead
         </Link>
@@ -67,7 +67,7 @@ export default async function SponsorsPage() {
         <h2 className="font-display text-2xl uppercase">Sponsor benefits</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
           {benefits.map((benefit) => (
-            <li key={benefit.title} className="rounded-xl border border-line p-6">
+            <li key={benefit.title} className="cut border border-line p-6">
               <h3 className="font-semibold">{benefit.title}</h3>
               <p className="mt-2 text-sm text-muted">{benefit.body}</p>
             </li>
@@ -115,7 +115,7 @@ export default async function SponsorsPage() {
         {sponsors.length > 0 ? (
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {sponsors.map((sponsor) => (
-              <li key={sponsor._id} className="rounded-xl border border-line p-5">
+              <li key={sponsor._id} className="cut border border-line p-5">
                 <p className="font-semibold">{sponsor.name}</p>
                 {sponsor.tier ? <p className="text-sm text-muted">{sponsor.tier}</p> : null}
                 {sponsor.url ? (

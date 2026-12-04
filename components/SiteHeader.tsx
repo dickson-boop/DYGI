@@ -96,7 +96,7 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block min-h-11 px-1 py-3 font-display text-2xl uppercase tracking-wide text-ink"
+                    className="block min-h-11 px-1 py-3 font-display text-2xl uppercase text-ink"
                   >
                     {item.label}
                   </Link>

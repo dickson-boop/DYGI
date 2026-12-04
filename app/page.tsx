@@ -201,7 +201,7 @@ export default async function HomePage() {
                 <p className="font-display text-5xl leading-none text-accent-ink lg:text-[72px] uppercase">
                   {m.value}
                 </p>
-                <p className="mt-2 text-[15px] leading-snug text-ink/80">{m.label}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink/80">{m.label}</p>
               </div>
             ))}
           </div>
@@ -219,7 +219,7 @@ export default async function HomePage() {
           >
             ”
           </span>
-          <blockquote className="font-display text-2xl uppercase leading-tight lg:text-[32px]">
+          <blockquote className="font-display text-2xl uppercase leading-[1.15] lg:text-[32px]">
             A young person’s own words about what DYGI changed for them.
           </blockquote>
           <figcaption className="mt-6 flex items-center gap-4">
@@ -584,7 +584,7 @@ export default async function HomePage() {
         <p className="font-label text-[13px] font-bold uppercase tracking-[0.08em] text-[#033047]">
           DYGI Assistant
         </p>
-        <p className="mt-2 text-[15px] leading-snug">
+        <p className="mt-2 text-[15px] leading-relaxed">
           Hi there! Ask me about programs, the Drive, or how to get involved.
         </p>
         <Link

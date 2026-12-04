@@ -29,13 +29,13 @@ export default function VolunteerPage() {
       >
         <Link
           href="/contact-dygi"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
         >
           Apply to volunteer
         </Link>
         <Link
           href="/dygi-team"
-          className="rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+          className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
         >
           Meet the team
         </Link>
@@ -45,14 +45,14 @@ export default function VolunteerPage() {
         <h2 className="font-display text-2xl uppercase">Where we need help</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {roles.map((role) => (
-            <li key={role.title} className="rounded-xl border border-line p-6">
+            <li key={role.title} className="cut border border-line p-6">
               <h3 className="font-semibold">{role.title}</h3>
               <p className="mt-2 text-sm text-muted">{role.body}</p>
             </li>
           ))}
         </ul>
 
-        <div className="mt-10 rounded-xl border border-line bg-line/20 p-6">
+        <div className="mt-10 cut border border-line bg-line/20 p-6">
           <h2 className="font-display text-lg uppercase">How to apply</h2>
           <p className="mt-2 max-w-2xl text-muted">
             Applications open at launch. Until the form is live, email us with the role you are

@@ -45,13 +45,13 @@ export default function DrivePage() {
       >
         <Link
           href="#organisations"
-          className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
         >
           Check availability
         </Link>
         <Link
           href="#organisations"
-          className="rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+          className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
         >
           For schools & organisations
         </Link>
@@ -78,7 +78,7 @@ export default function DrivePage() {
         <h2 id="availability" className="font-display text-2xl uppercase">
           Packages & availability
         </h2>
-        <div className="mt-6 rounded-xl border border-line p-8">
+        <div className="mt-6 cut border border-line p-8">
           <p className="font-semibold">Dates are being opened for this season</p>
           <p className="mt-2 max-w-2xl text-muted">
             Self-serve booking goes live with the launch. Send an inquiry now and we will hold a
@@ -87,13 +87,13 @@ export default function DrivePage() {
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
               href="/contact-dygi/business"
-              className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+              className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
             >
               Send an inquiry
             </Link>
             <Link
               href="/events"
-              className="rounded-lg border border-line px-5 py-2.5 text-sm font-semibold hover:bg-line/60"
+              className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
             >
               See where we will be
             </Link>
@@ -102,7 +102,7 @@ export default function DrivePage() {
 
         <div className="mt-12 grid gap-6 sm:grid-cols-3">
           {steps.map((step) => (
-            <div key={step.title} className="rounded-xl border border-line p-6">
+            <div key={step.title} className="cut border border-line p-6">
               <h3 className="font-display text-lg uppercase">{step.title}</h3>
               <p className="mt-2 text-sm text-muted">{step.body}</p>
             </div>
@@ -131,7 +131,7 @@ export default function DrivePage() {
           </ul>
           <Link
             href="/contact-dygi/business"
-            className="mt-8 inline-block rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-navy hover:bg-accent-hover"
+            className="mt-8 inline-block cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
           >
             Request a quote
           </Link>
