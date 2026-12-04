@@ -41,9 +41,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ['Anton', 'Impact', 'sans-serif'],
-        label: ['Tektur', 'ui-monospace', 'monospace'],
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['var(--font-anton)', 'Impact', 'sans-serif'],
+        label: ['var(--font-tektur)', 'ui-monospace', 'monospace'],
+        sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       keyframes: {
         drift: {

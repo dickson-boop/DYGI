@@ -9,7 +9,7 @@ const inputClass =
 const labelClass = 'font-label text-xs uppercase tracking-[0.08em] text-ink/80';
 
 export function ContactForm({ variant }: { variant: Variant }) {
-  const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle');
+  const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
   const isBusiness = variant === 'business';
@@ -28,7 +28,17 @@ export function ContactForm({ variant }: { variant: Variant }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...payload, variant }),
       });
-      const data = (await response.json()) as { ok?: boolean; message?: string };
+      const data = (await response.json()) as {
+        ok?: boolean;
+        delivered?: boolean;
+        message?: string;
+      };
+
+      if (data.delivered) {
+        setState('ok');
+        setMessage(data.message ?? 'Thanks — we will reply within two business days.');
+        return;
+      }
 
       setState('error');
       setMessage(
@@ -39,6 +49,24 @@ export function ContactForm({ variant }: { variant: Variant }) {
       setState('error');
       setMessage('Network error. Please email hello@dygi.org and we will reply.');
     }
+  }
+
+  if (state === 'ok') {
+    return (
+      <div className="cut border border-accent bg-panel p-8">
+        <p className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink">
+          Message sent
+        </p>
+        <h2 className="mt-3 font-display text-2xl uppercase leading-none">Thanks — we have it</h2>
+        <p className="mt-3 text-ink/75">{message}</p>
+        <a
+          href="mailto:hello@dygi.org"
+          className="mt-5 inline-block font-label text-sm uppercase tracking-[0.06em] text-accent-ink hover:text-accent-hover"
+        >
+          Need to add something? Email us →
+        </a>
+      </div>
+    );
   }
 
   return (

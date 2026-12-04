@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -6,10 +7,37 @@ import { MobileActionBar } from '@/components/MobileActionBar';
 import { siteUrl } from '@/lib/site';
 
 /**
- * Fonts load from Google Fonts via <link> exactly as the build-kit comps do
- * (Anton / Tektur / Inter). Self-hosting the .woff2 files is a later step;
- * swapping to next/font/local requires no component changes.
+ * Self-hosted fonts (build-kit): Anton (display), Tektur (labels, variable
+ * 500–700), Inter (body, variable 400–600). No third-party requests, no FOUT
+ * from a remote stylesheet, and Inter gets a metric-adjusted Arial fallback so
+ * the swap does not shift layout.
  */
+const anton = localFont({
+  src: './fonts/anton-400.woff2',
+  weight: '400',
+  style: 'normal',
+  variable: '--font-anton',
+  display: 'swap',
+  adjustFontFallback: false,
+});
+
+const tektur = localFont({
+  src: './fonts/tektur-variable.woff2',
+  weight: '500 700',
+  style: 'normal',
+  variable: '--font-tektur',
+  display: 'swap',
+  adjustFontFallback: false,
+});
+
+const inter = localFont({
+  src: './fonts/inter-variable.woff2',
+  weight: '400 600',
+  style: 'normal',
+  variable: '--font-inter',
+  display: 'swap',
+  adjustFontFallback: 'Arial',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,14 +62,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${anton.variable} ${tektur.variable} ${inter.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Anton&family=Tektur:wght@500;700&family=Inter:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
         {/*
           Dark is the brand default; only an explicit "light" choice flips it.
           Runs before paint so there is no flash.
