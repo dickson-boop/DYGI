@@ -156,7 +156,7 @@ export default async function HomePage() {
       {/* WHO IT'S FOR — 01 / 02 / 03 */}
       <section
         aria-label="Who DYGI is for"
-        className="mx-auto grid max-w-[1296px] border-b border-line px-5 py-14 sm:grid-cols-3 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
+        className="reveal mx-auto grid max-w-[1296px] border-b border-line px-5 py-14 sm:grid-cols-3 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
       >
         {audiences.map((a, index) => (
           <Link
@@ -182,7 +182,7 @@ export default async function HomePage() {
       {/* IMPACT — numbers render only when verified (FR-16) */}
       <section
         aria-label="Impact"
-        className="mx-auto flex max-w-[1296px] flex-wrap items-stretch gap-12 px-5 py-16 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
+        className="reveal mx-auto flex max-w-[1296px] flex-wrap items-stretch gap-12 px-5 py-16 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
       >
         <div className="min-w-0 flex-1 basis-[420px] border-t-2 border-accent">
           <div className="grid grid-cols-3">
@@ -238,13 +238,13 @@ export default async function HomePage() {
           <div className="relative min-w-0 flex-1 basis-[520px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/drive/drive-01.jpg"
+              src="/drive/drive-01.jpg" loading="lazy" decoding="async"
               alt="The wrapped DYGI Drive box truck"
               className="cut block aspect-video w-full object-cover"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/drive/drive-02.jpg"
+              src="/drive/drive-02.jpg" loading="lazy" decoding="async"
               alt="Inside the Drive: gaming chairs under hexagon lights"
               className="cut absolute -bottom-12 -right-4 hidden w-[38%] border-4 border-accent object-cover lg:block"
             />
@@ -293,7 +293,7 @@ export default async function HomePage() {
       {/* DYGI HUB — YWCA St. Paul + Velocity, drifting hexagons */}
       <section
         id="hub"
-        className="relative overflow-hidden bg-canvas px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-28"
+        className="reveal relative overflow-hidden bg-canvas px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-28"
       >
         <svg
           aria-hidden="true"
@@ -353,7 +353,7 @@ export default async function HomePage() {
       </section>
 
       {/* WATCH DYGI — horizontal row of facades */}
-      <section aria-label="Watch DYGI" className="overflow-hidden bg-deep py-16 lg:py-20">
+      <section aria-label="Watch DYGI" className="reveal overflow-hidden bg-deep py-16 lg:py-20">
         <div className="mx-auto mb-7 flex max-w-[1296px] flex-wrap items-end justify-between gap-4 px-5 lg:px-[clamp(20px,5vw,72px)]">
           <h2 className="font-display text-4xl uppercase leading-none lg:text-[48px]">
             Watch DYGI in action
@@ -379,7 +379,7 @@ export default async function HomePage() {
       </section>
 
       {/* TEAM — hover/focus swaps full body → headshot */}
-      <section className="mx-auto max-w-[1296px] px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-28">
+      <section className="reveal mx-auto max-w-[1296px] px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-28">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <h2 className="font-display text-[44px] uppercase leading-none lg:text-[64px]">
             Meet the team
@@ -396,14 +396,14 @@ export default async function HomePage() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={person.full}
+                src={person.full} loading="lazy" decoding="async"
                 alt=""
                 aria-hidden="true"
                 className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0"
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={person.head}
+                src={person.head} loading="lazy" decoding="async"
                 alt={`${person.name} — ${person.role}`}
                 className="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-within:scale-100 group-focus-within:opacity-100"
               />
@@ -422,7 +422,7 @@ export default async function HomePage() {
       </section>
 
       {/* LOCATIONS — cards + map panel */}
-      <section className="bg-panel px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-28">
+      <section className="reveal bg-panel px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-28">
         <div className="mx-auto flex max-w-[1296px] flex-wrap gap-12">
           <div className="min-w-0 flex-1 basis-[360px]">
             <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent-ink">Locations</p>
@@ -476,14 +476,14 @@ export default async function HomePage() {
       {/* PARTNER SITES */}
       <section
         aria-label="Partner sites"
-        className="mx-auto flex max-w-[1296px] flex-wrap items-center justify-between gap-10 px-5 py-14 lg:px-[clamp(20px,5vw,72px)]"
+        className="reveal mx-auto flex max-w-[1296px] flex-wrap items-center justify-between gap-10 px-5 py-14 lg:px-[clamp(20px,5vw,72px)]"
       >
         <p className="font-label text-sm uppercase tracking-[0.18em] text-muted">Partner sites</p>
         {partners.map((partner) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             key={partner.src}
-            src={partner.src}
+            src={partner.src} loading="lazy" decoding="async"
             alt={partner.alt}
             className="h-14 w-auto max-w-[200px] object-contain opacity-90 lg:h-16"
           />
@@ -491,7 +491,7 @@ export default async function HomePage() {
       </section>
 
       {/* SPONSORS — cream band with marquee + tiers */}
-      <section aria-label="Sponsors" className="overflow-hidden bg-cream py-20 text-[#0B0B0C] lg:py-24">
+      <section aria-label="Sponsors" className="reveal overflow-hidden bg-cream py-20 text-[#0B0B0C] lg:py-24">
         <div className="mx-auto max-w-[1296px] px-5 lg:px-[clamp(20px,5vw,72px)]">
           <p className="font-label text-[15px] font-bold uppercase tracking-[0.18em] text-[#033047]">
             Our sponsors
@@ -537,11 +537,11 @@ export default async function HomePage() {
       {/* LET'S TALK */}
       <section
         id="contact"
-        className="relative overflow-hidden border-t border-line bg-canvas px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
+        className="reveal relative overflow-hidden border-t border-line bg-canvas px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/team/group/team-photo-1.jpg"
+          src="/team/group/team-photo-1.jpg" loading="lazy" decoding="async"
           alt=""
           aria-hidden="true"
           className="absolute right-0 top-0 hidden h-full w-[42%] object-cover opacity-35 lg:block"

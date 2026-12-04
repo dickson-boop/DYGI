@@ -69,7 +69,7 @@ export default async function TeamPage() {
               {member.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={member.photo}
+                  src={member.photo} loading="lazy" decoding="async"
                   alt={`${member.name}${member.role ? ` — ${member.role}` : ''}`}
                   className="aspect-[3/4] w-full object-cover"
                 />

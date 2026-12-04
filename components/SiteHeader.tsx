@@ -52,7 +52,7 @@ export function SiteHeader() {
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
-              className="text-ink transition-colors hover:text-accent aria-[current=page]:text-accent-ink"
+              className="inline-flex min-h-11 items-center px-0.5 text-ink transition-colors hover:text-accent-ink aria-[current=page]:text-accent-ink"
             >
               {item.label}
             </Link>

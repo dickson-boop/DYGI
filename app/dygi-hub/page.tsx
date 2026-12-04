@@ -68,7 +68,7 @@ export default function HubPage() {
             <li key={room.name} className="cut relative aspect-[4/3] overflow-hidden bg-panel">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={room.img}
+                src={room.img} loading="lazy" decoding="async"
                 alt={`${room.name} at the DYGI Tech Hub`}
                 className="h-full w-full object-cover"
               />
