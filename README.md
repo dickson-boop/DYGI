@@ -59,8 +59,11 @@ happens, re-extract `@next/swc-win32-x64-msvc@14.2.33` from a verified tarball.
 
 - **Never commit secrets.** Use `.env.local` (gitignored); variable names live in
   [`spec/snippets/env.example`](./spec/snippets/env.example).
-- **Redirect rules** live in `next.config.js`, generated from and 1:1 with
-  [`spec/redirects.json`](./spec/redirects.json).
+- **Redirect rules** live in `middleware.ts` (fed by `./redirects.json`, 1:1 with
+  [`spec/redirects.json`](./spec/redirects.json)) so every legacy URL is a **literal 301**.
+  `next.config.js` sets `skipTrailingSlashRedirect` so slash variants like `/about/`
+  reach the 301 rules; middleware re-implements the 308 slash-normalisation for
+  every other path.
 - **Canonical URL** comes from `NEXT_PUBLIC_SITE_URL` — never hardcode a domain
   in source, so the future `.com` migration is a config change.
 - This repository is **public**. Treat it as such: no client data, no youth data,

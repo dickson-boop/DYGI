@@ -12,6 +12,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: false,
+  // Next's built-in trailing-slash redirect (308) runs before middleware, which
+  // would stop legacy URLs like "/about/" from ever reaching the 301 rules in
+  // middleware.ts. Skipping it lets middleware answer those with a literal 301;
+  // middleware.ts re-implements the 308 normalisation for every other path.
+  skipTrailingSlashRedirect: true,
   poweredByHeader: false,
   images: {
     // Serve AVIF/WebP where supported; sharp powers the optimizer in production.
