@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { socialLinks } from '@/lib/social';
+import { SocialLinks } from '@/components/SocialLinks';
 
 /**
  * Footer per build-kit comp: deep-navy surface, mark logo, three-column link
@@ -69,20 +69,7 @@ export function SiteFooter() {
           <p className="text-[13px] text-muted">
             © {new Date().getFullYear()} Disinvested Youth Gaming Initiative
           </p>
-          <nav aria-label="Social" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                className="font-label text-[12px] uppercase tracking-[0.08em] text-ink/70 transition-colors hover:text-accent-ink"
-                aria-label={`DYGI on ${social.label}`}
-              >
-                {social.label}
-              </a>
-            ))}
-          </nav>
+          <SocialLinks />
         </div>
       </div>
     </footer>

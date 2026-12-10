@@ -46,7 +46,7 @@ IA and the build-kit visual system. No public copy changes until owners confirm.
 | Service area | Twin Cities / Minnesota; rural and Indigenous expansion | `current` | Site copy and GoFundMe | Confirm official wording |
 | Phone | 651-240-6366 | `pending` | 2025 fundraiser lists 612-518-1050 | Confirm which is public |
 | Email | hello@dygi.org | `pending` | 2025 fundraiser lists halreynolds@dygi.org | Confirm public inbox(es) |
-| Social accounts | Instagram `@dygigamers`; Facebook “DYGI”; LinkedIn; YouTube channel `UCyLDeRyWQdC2r68xsJ9figg` | `verified` 2026-12-10 | Live dygi.org bundle + URL checks; `@dygi` YouTube is an unrelated channel | Use official links in footer/contact |
+| Social accounts | Instagram `@dygigamers`; Facebook “DYGI”; LinkedIn; YouTube `@OfficialDYGI` | `verified` 2026-12-11 | Live bundle + embedded-video author metadata; `@dygi` is an unrelated channel | Use official links in footer/contact |
 | Mailing address | None published | `pending` | — | Decide whether to publish |
 
 ## Programs and ages
@@ -165,8 +165,8 @@ Status: `legacy` — do not publish without permission and a current relationshi
 
 | Fact | Value | Status |
 |---|---|---|
-| iOS | https://apps.apple.com/us/app/dygi/id6755815673 | `verified` 2026-12-10 |
-| Android | https://play.google.com/store/apps/details?id=com.dygi | `verified` 2026-12-10 |
+| iOS | https://apps.apple.com/us/app/dygi/id6755815673 | `verified` 2026-12-11 |
+| Android | https://play.google.com/store/apps/details?id=com.dygi | `verified` 2026-12-11 |
 | Description | Learning platform: achievements, courses, mentors, portfolio, certifications, event announcements | `verified` |
 | Price | Free; no in-app purchases shown | `verified` |
 | Android installs | 10+ | `verified` |

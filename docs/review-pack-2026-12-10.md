@@ -108,9 +108,9 @@ Official accounts verified 2026-12-10 and now linked in the footer and contact p
 - Instagram: `@dygigamers`
 - Facebook: DYGI page
 - LinkedIn: DYGI page
-- YouTube: official channel `UCyLDeRyWQdC2r68xsJ9figg`
+- YouTube: [@OfficialDYGI](https://www.youtube.com/@OfficialDYGI)
 
-The old `youtube.com/@dygi` link pointed at an unrelated channel and has been corrected.
+The old `youtube.com/@dygi` link pointed at an unrelated channel. The official channel is @OfficialDYGI, confirmed by the author metadata on every embedded video.
 
 ## Open items after the review
 

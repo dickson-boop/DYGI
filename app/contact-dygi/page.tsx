@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHeader } from '@/components/PageHeader';
-import { socialLinks } from '@/lib/social';
+import { SocialLinks } from '@/components/SocialLinks';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -56,21 +56,10 @@ export default function ContactPage() {
           .
         </div>
 
-        <nav aria-label="Social" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="mt-6 flex flex-wrap items-center gap-4">
           <span className="font-label text-xs uppercase tracking-[0.08em] text-muted">Follow</span>
-          {socialLinks.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`DYGI on ${social.label}`}
-              className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink underline decoration-transparent underline-offset-4 transition-colors hover:text-accent-hover hover:decoration-current"
-            >
-              {social.label}
-            </a>
-          ))}
-        </nav>
+          <SocialLinks showLabels />
+        </div>
       </section>
     </>
   );
