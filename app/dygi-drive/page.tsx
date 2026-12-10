@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { DriveRoad } from '@/components/DriveRoad';
 import { DriveQuoteForm } from '@/components/DriveQuoteForm';
 
 export const metadata: Metadata = {
@@ -140,8 +141,8 @@ export default function DrivePage() {
       </section>
 
       {/* STATS */}
-      <section aria-label="What is on the truck" className="border-b border-[#2C2622]">
-        <div className={`${container} grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4`}>
+      <section aria-label="What is on the truck" className="relative overflow-hidden border-b border-[#2C2622]">
+        <div className={`${container} grid gap-8 pb-4 pt-10 sm:grid-cols-2 lg:grid-cols-4`}>
           {stats.map((stat) => (
             <div key={stat.label}>
               <p className="font-sans text-3xl font-bold tracking-[-0.03em]">{stat.value}</p>
@@ -149,6 +150,7 @@ export default function DrivePage() {
             </div>
           ))}
         </div>
+        <DriveRoad />
       </section>
 
       {/* BOOK A PARTY */}

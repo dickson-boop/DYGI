@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { HeroMedia } from '@/components/HeroMedia';
+import { DriveRoad } from '@/components/DriveRoad';
 import { YouTubeFacade } from '@/components/YouTubeFacade';
 import { youtubeChannelUrl } from '@/lib/social';
 import { getHomeData } from '@/lib/sanity/queries';
@@ -37,6 +38,13 @@ const audiences = [
     body: 'Sponsor the Drive, host an academy, or back the next generation of tech leaders.',
     href: '/get-involved',
   },
+];
+
+const driveFacts = [
+  { value: '8', label: 'gaming PCs, keyboards and mice' },
+  { value: '2', label: 'DYGI staff at every party' },
+  { value: 'Starlink', label: 'internet on board' },
+  { value: 'Heated', label: 'and cooled, all year' },
 ];
 
 const videos = [
@@ -167,6 +175,19 @@ export default async function HomePage() {
             </p>
           </div>
         </div>
+      </section>
+
+      {/* THE DYGI ROAD — signature feature under the hero */}
+      <section aria-label="Inside the DYGI Drive" className="relative overflow-hidden border-b border-line bg-[#12100F]">
+        <div className="mx-auto grid max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] grid-cols-2 gap-6 px-5 pb-4 pt-8 sm:grid-cols-4 lg:px-[clamp(20px,5vw,72px)]">
+          {driveFacts.map((fact) => (
+            <div key={fact.label}>
+              <p className="font-display text-3xl normal-case leading-none">{fact.value}</p>
+              <p className="mt-1 text-sm text-muted">{fact.label}</p>
+            </div>
+          ))}
+        </div>
+        <DriveRoad />
       </section>
 
       {/* WHO IT'S FOR — 01 / 02 / 03 */}

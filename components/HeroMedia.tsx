@@ -48,7 +48,10 @@ export function HeroMedia({
   return (
     <div className="absolute inset-0 overflow-hidden">
       {/* Mobile/tablet: full-bleed poster. The video never mounts below lg. */}
-      <div className="absolute inset-0 lg:hidden">
+      <div
+        className="absolute inset-0 lg:hidden"
+        style={{ backgroundImage: `url(${poster})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+      >
         <Image
           src={poster}
           alt=""
@@ -60,7 +63,10 @@ export function HeroMedia({
       </div>
 
       {/* Desktop: media lives in the visible right panel, not behind the copy. */}
-      <div className="absolute inset-y-0 right-0 hidden w-[34%] lg:block xl:w-[42%]">
+      <div
+        className="absolute inset-y-0 right-0 hidden w-[34%] lg:block xl:w-[42%]"
+        style={{ backgroundImage: `url(${poster})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+      >
         <Image
           src={poster}
           alt=""
@@ -85,6 +91,7 @@ export function HeroMedia({
               aria-hidden="true"
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
+              onError={() => setShowVideo(false)}
             >
               {/* MP4 first for compatibility; both cuts are well under 400 KB. */}
               <source src={mp4} type="video/mp4" />

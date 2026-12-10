@@ -90,6 +90,26 @@ html:not(.light) .logo-on-light {
   border-radius: 12px;
 }
 
+/* Pixel truck crossing the DYGI road. Parks under reduced motion. */
+@keyframes driveTruck {
+  from {
+    transform: translateX(-160px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+.drive-truck {
+  animation: driveTruck 24s linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drive-truck {
+    animation: none;
+    transform: translateX(38vw);
+  }
+}
+
 /*
  * Scroll reveal — CSS scroll-driven animation (build-kit "scroll reveals").
  * Uses animation-timeline: view() where supported (Chrome 115+); elsewhere the

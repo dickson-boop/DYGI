@@ -197,6 +197,7 @@ site-wide system, carrying the DYGI logo and orange.
 - **Manrope** 400–800 for display, headings and labels; **Inter** 400–600 for body.
 - Headings are sentence case; the old all-caps Anton/Tektur treatment is retired.
 - Cards and buttons use 16px / 12px rounded surfaces; the hard cut-corner clip is retired.
+- Pixel truck/road signature under the home hero and on the Drive page; static under reduced motion.
 - The Drive page keeps the `drive.dygi.org` offer summary and pricing while the
   booking itself hands off to the product site.
 - Pricing on the Drive page is copied from the live product site and remains
