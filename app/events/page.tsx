@@ -17,7 +17,7 @@ export const revalidate = 300;
 
 function EventList({ events, past }: { events: EventItem[]; past?: boolean }) {
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul className="cut surface-card divide-y divide-line border border-line px-5">
       {events.map((event) => (
         <li key={event._id} className="py-5">
           <article className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
@@ -60,7 +60,7 @@ export default async function EventsPage() {
             <EventList events={upcoming} />
           </div>
         ) : (
-          <div className="mt-4 cut border border-line p-8">
+          <div className="mt-4 cut surface-card border border-line p-8">
             <p className="font-semibold">Nothing on the calendar right now</p>
             <p className="mt-2 max-w-xl text-muted">
               New events are announced here and in the news feed. Want us at your venue?{' '}

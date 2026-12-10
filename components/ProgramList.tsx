@@ -17,7 +17,7 @@ export function ProgramList({
 }) {
   if (programs.length === 0) {
     return (
-      <div className="cut border border-line bg-panel p-8">
+      <div className="cut surface-card border border-line p-8">
         <p className="text-ink/75">{emptyMessage}</p>
         <Link
           href="/contact-dygi/enroll"
@@ -32,7 +32,7 @@ export function ProgramList({
   return (
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {programs.map((program) => (
-        <li key={program._id} className="cut flex flex-col border border-line bg-panel p-6">
+        <li key={program._id} className="cut surface-card flex flex-col border border-line p-6 transition-colors hover:border-accent/60">
           <p className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink">
             {typeLabel[program.type ?? ''] ?? 'Program'}
           </p>

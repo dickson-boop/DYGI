@@ -50,7 +50,7 @@ export default async function ProgramsPage() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2">
           <Link
             href="/programs/academies"
-            className="cut border border-line p-6 transition hover:shadow-card"
+            className="cut surface-card border border-line p-6 transition hover:border-accent/60 hover:shadow-card"
           >
             <h3 className="font-label text-lg font-semibold uppercase">Academies</h3>
             <p className="mt-2 text-sm text-muted">
@@ -59,7 +59,7 @@ export default async function ProgramsPage() {
           </Link>
           <Link
             href="/programs/bootcamps"
-            className="cut border border-line p-6 transition hover:shadow-card"
+            className="cut surface-card border border-line p-6 transition hover:border-accent/60 hover:shadow-card"
           >
             <h3 className="font-label text-lg font-semibold uppercase">Bootcamps</h3>
             <p className="mt-2 text-sm text-muted">

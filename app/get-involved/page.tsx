@@ -80,7 +80,7 @@ export default async function SponsorsPage() {
         <h2 className="font-label text-2xl font-semibold uppercase">Sponsor benefits</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
           {benefits.map((benefit) => (
-            <li key={benefit.title} className="cut border border-line p-6">
+            <li key={benefit.title} className="cut surface-card border border-line p-6">
               <h3 className="font-semibold">{benefit.title}</h3>
               <p className="mt-2 text-sm text-muted">{benefit.body}</p>
             </li>
@@ -97,7 +97,7 @@ export default async function SponsorsPage() {
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {tracks.map((track) => (
-              <div key={track.name} className="cut border border-line bg-panel p-6">
+              <div key={track.name} className="cut surface-card border border-line p-6">
                 <h3 className="font-label text-xl font-semibold uppercase leading-none">{track.name}</h3>
                 <p className="mt-2 text-sm text-muted">{track.detail}</p>
               </div>
@@ -125,7 +125,7 @@ export default async function SponsorsPage() {
         {sponsors.length > 0 ? (
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {sponsors.map((sponsor) => (
-              <li key={sponsor._id} className="cut border border-line p-5">
+              <li key={sponsor._id} className="cut surface-card border border-line p-5">
                 <p className="font-semibold">{sponsor.name}</p>
                 {sponsor.tier ? <p className="text-sm text-muted">{sponsor.tier}</p> : null}
                 {sponsor.url ? (

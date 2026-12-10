@@ -66,7 +66,7 @@ export default async function TeamPage() {
         <h2 className="sr-only">Staff</h2>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {team.map((member) => (
-            <li key={member._id} className="cut overflow-hidden border border-line bg-panel">
+            <li key={member._id} className="cut surface-card overflow-hidden border border-line transition-colors hover:border-accent/60">
               {member.photo ? (
                 <Image
                   src={member.photo}
