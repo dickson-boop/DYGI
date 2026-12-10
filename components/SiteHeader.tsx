@@ -6,8 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
 /**
- * Header nav per build-kit comp (Main.dc.html): flat uppercase nav in Tektur
- * plus an orange "Contact us" cut button. Dark-first.
+ * Header nav: flat sentence-case nav in Manrope, with a rounded primary CTA.
  */
 const nav = [
   { label: 'Programs', href: '/programs' },
@@ -45,7 +44,7 @@ export function SiteHeader() {
 
         <nav
           aria-label="Main"
-          className="hidden flex-1 items-center justify-center gap-4 font-label text-[15px] font-medium uppercase tracking-[0.04em] lg:flex xl:gap-7 2xl:text-[16px]"
+          className="hidden flex-1 items-center justify-center gap-4 font-label text-[15px] font-medium normal-case tracking-[0.04em] lg:flex xl:gap-7 2xl:text-[16px]"
         >
           {nav.map((item) => (
             <Link
@@ -63,13 +62,13 @@ export function SiteHeader() {
           <ThemeToggle />
           <Link
             href="/contact-dygi"
-            className="hidden font-label text-[13px] uppercase tracking-[0.06em] text-ink/70 transition-colors hover:text-accent-ink xl:inline-flex"
+            className="hidden font-label text-[13px] normal-case tracking-[0.06em] text-ink/70 transition-colors hover:text-accent-ink xl:inline-flex"
           >
             Contact
           </Link>
           <Link
             href="/dygi-drive"
-            className="cut bg-accent px-6 py-3 font-label text-[15px] font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
+            className="cut bg-accent px-6 py-3 font-label text-[15px] font-bold normal-case tracking-[0.06em] text-[#12100F] transition-colors hover:bg-accent-hover"
           >
             Book the Drive
           </Link>
@@ -102,7 +101,7 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block min-h-11 px-1 py-3 font-label text-2xl font-semibold uppercase text-ink"
+                    className="block min-h-11 px-1 py-3 font-label text-2xl font-semibold normal-case text-ink"
                   >
                     {item.label}
                   </Link>
@@ -110,20 +109,20 @@ export function SiteHeader() {
               ))}
             </ul>
             <div className="mt-4 flex items-center justify-between gap-3">
-              <span className="font-label text-xs uppercase tracking-[0.08em] text-muted">Theme</span>
+              <span className="font-label text-xs normal-case tracking-[0.08em] text-muted">Theme</span>
               <ThemeToggle />
             </div>
             <Link
               href="/dygi-drive"
               onClick={() => setOpen(false)}
-              className="cut mt-3 flex min-h-12 items-center justify-center bg-accent px-6 py-3 font-label text-sm font-bold uppercase tracking-[0.06em] text-[#0B0B0C]"
+              className="cut mt-3 flex min-h-12 items-center justify-center bg-accent px-6 py-3 font-label text-sm font-bold normal-case tracking-[0.06em] text-[#12100F]"
             >
               Book the Drive
             </Link>
             <Link
               href="/contact-dygi"
               onClick={() => setOpen(false)}
-              className="mt-2 flex min-h-11 items-center justify-center border border-line px-6 py-3 font-label text-sm font-bold uppercase tracking-[0.06em] text-ink"
+              className="mt-2 flex min-h-11 items-center justify-center border border-line px-6 py-3 font-label text-sm font-bold normal-case tracking-[0.06em] text-ink"
             >
               Contact us
             </Link>

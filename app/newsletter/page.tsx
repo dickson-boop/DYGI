@@ -31,7 +31,7 @@ export default async function NewsPage() {
             {posts.map((post) => (
               <li key={post._id} className="py-6">
                 <article>
-                  <h2 className="font-label text-xl font-semibold uppercase">
+                  <h2 className="font-label text-xl font-semibold normal-case">
                     <Link href={`/newsletter/${post.slug}`} className="hover:underline">
                       {post.title}
                     </Link>
@@ -47,7 +47,7 @@ export default async function NewsPage() {
           </ul>
         ) : (
           <div className="cut border border-line p-8">
-            <h2 className="font-label text-xl font-semibold uppercase">Stories are on their way</h2>
+            <h2 className="font-label text-xl font-semibold normal-case">Stories are on their way</h2>
             <p className="mt-2 max-w-xl text-muted">
               We are migrating our archive. In the meantime, follow along on social or get in touch —
               we are happy to share what we are working on.
@@ -55,13 +55,13 @@ export default async function NewsPage() {
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 href="/contact-dygi"
-                className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
+                className="cut bg-accent px-6 py-3.5 font-label text-base font-bold normal-case tracking-[0.06em] text-[#12100F] transition-colors hover:bg-accent-hover"
               >
                 Contact us
               </Link>
               <Link
                 href="/events"
-                className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
+                className="cut border border-[#3A322B] px-6 py-3.5 font-label text-base font-bold normal-case tracking-[0.06em] text-ink transition-colors hover:border-accent"
               >
                 See events
               </Link>

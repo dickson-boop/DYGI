@@ -28,7 +28,7 @@ export default async function StorePage() {
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
               <li key={product._id} className="flex flex-col cut border border-line p-6">
-                <h2 className="font-label text-lg font-semibold uppercase">{product.name}</h2>
+                <h2 className="font-label text-lg font-semibold normal-case">{product.name}</h2>
                 <p className="mt-2 text-sm text-muted">
                   {product.shippingProfile === 'digital'
                     ? 'Digital delivery'
@@ -36,7 +36,7 @@ export default async function StorePage() {
                       ? 'Pickup only'
                       : 'Ships within the US'}
                 </p>
-                <p className="mt-4 font-label text-xl font-semibold uppercase">
+                <p className="mt-4 font-label text-xl font-semibold normal-case">
                   ${product.price.toFixed(2)}
                 </p>
                 <p className="mt-4 text-sm text-muted">
@@ -51,7 +51,7 @@ export default async function StorePage() {
           </ul>
         ) : (
           <div className="cut border border-line p-8">
-            <h2 className="font-label text-xl font-semibold uppercase">Merch is on the way</h2>
+            <h2 className="font-label text-xl font-semibold normal-case">Merch is on the way</h2>
             <p className="mt-2 max-w-xl text-muted">
               Our store opens with the launch. Want to be told first? Send a note and we will let you
               know the moment it is live.
@@ -59,13 +59,13 @@ export default async function StorePage() {
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 href="/contact-dygi/business"
-                className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
+                className="cut bg-accent px-6 py-3.5 font-label text-base font-bold normal-case tracking-[0.06em] text-[#12100F] transition-colors hover:bg-accent-hover"
               >
                 Notify me
               </Link>
               <Link
                 href="/donate"
-                className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
+                className="cut border border-[#3A322B] px-6 py-3.5 font-label text-base font-bold normal-case tracking-[0.06em] text-ink transition-colors hover:border-accent"
               >
                 Donate instead
               </Link>

@@ -3,8 +3,8 @@
 import { useState, type FormEvent } from 'react';
 
 const inputClass =
-  'mt-1 w-full border border-line bg-canvas px-3 py-2.5 text-sm text-ink focus:border-accent focus:outline-none';
-const labelClass = 'font-label text-xs uppercase tracking-[0.08em] text-ink/80';
+  'mt-1 w-full rounded-xl border border-[#3A322B] bg-[#12100F] px-4 py-3 text-sm text-[#F4F1EA] placeholder:text-[#8F877D] focus:border-[#FB8500] focus:outline-none';
+const labelClass = 'font-sans text-sm font-medium text-[#D8D0C5]';
 
 export function DriveQuoteForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
@@ -70,15 +70,15 @@ export function DriveQuoteForm() {
 
   if (state === 'ok') {
     return (
-      <div className="cut border border-accent bg-panel p-8">
-        <p className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink">
+      <div className="rounded-2xl border border-[#FB8500] bg-[#1A1715] p-8">
+        <p className="font-sans text-sm font-semibold text-[#FB8500]">
           Request received
         </p>
-        <h3 className="mt-3 font-label text-2xl font-semibold uppercase leading-none">We have your request</h3>
-        <p className="mt-3 text-ink/75">{message}</p>
+        <h3 className="mt-3 font-sans text-2xl font-bold">We have your request</h3>
+        <p className="mt-3 text-[#C9C2B8]">{message}</p>
         <a
           href="mailto:hello@dygi.org"
-          className="mt-5 inline-block font-label text-sm uppercase tracking-[0.06em] text-accent-ink hover:text-accent-hover"
+          className="mt-5 inline-block font-sans text-sm font-semibold text-[#FB8500] hover:text-[#FFA23A]"
         >
           Add something? Email us →
         </a>
@@ -129,7 +129,7 @@ export function DriveQuoteForm() {
         </div>
         <div>
           <label htmlFor="drive-phone" className={labelClass}>
-            Phone <span className="normal-case tracking-normal text-ink/50">(optional)</span>
+            Phone <span className="normal-case tracking-normal text-[#8F877D]">(optional)</span>
           </label>
           <input
             id="drive-phone"
@@ -202,9 +202,9 @@ export function DriveQuoteForm() {
 
       <div className="flex items-start gap-3">
         <input id="drive-consent" name="consent" type="checkbox" required className="mt-1 h-4 w-4" />
-        <label htmlFor="drive-consent" className="text-sm text-ink/70">
+        <label htmlFor="drive-consent" className="text-sm text-[#C9C2B8]">
           I agree to DYGI storing this information to respond to my request. See our{' '}
-          <a href="/privacy" className="font-semibold text-link underline">
+          <a href="/privacy" className="font-semibold text-[#FB8500] underline">
             privacy policy
           </a>
           .
@@ -214,13 +214,13 @@ export function DriveQuoteForm() {
       <button
         type="submit"
         disabled={state === 'sending'}
-        className="cut bg-accent px-7 py-4 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover disabled:opacity-60"
+        className="rounded-full bg-[#FB8500] px-7 py-4 font-sans text-base font-bold text-[#12100F] transition-colors hover:bg-[#FFA23A] disabled:opacity-60"
       >
         {state === 'sending' ? 'Sending…' : 'Request a quote'}
       </button>
 
       {state === 'error' ? (
-        <p role="alert" className="cut border border-accent bg-panel p-4 text-sm">
+        <p role="alert" className="rounded-xl border border-[#FB8500] bg-[#1A1715] p-4 text-sm text-[#F4F1EA]">
           {message}
         </p>
       ) : null}

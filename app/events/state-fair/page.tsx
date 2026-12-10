@@ -22,13 +22,13 @@ export default function StateFairPage() {
       >
         <Link
           href="#volunteer"
-          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
+          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold normal-case tracking-[0.06em] text-[#12100F] transition-colors hover:bg-accent-hover"
         >
           Join the volunteer list
         </Link>
         <Link
           href="/get-involved#sponsor"
-          className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
+          className="cut border border-[#3A322B] px-6 py-3.5 font-label text-base font-bold normal-case tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
         >
           Sponsor the activation
         </Link>
@@ -47,10 +47,10 @@ export default function StateFairPage() {
             />
           </div>
           <div>
-            <p className="font-label text-xs uppercase tracking-[0.12em] text-accent-ink">
+            <p className="font-label text-xs normal-case tracking-[0.12em] text-accent-ink">
               2026 recap
             </p>
-            <h2 className="mt-2 font-label text-2xl font-semibold uppercase leading-none lg:text-3xl">
+            <h2 className="mt-2 font-label text-2xl font-semibold normal-case leading-none lg:text-3xl">
               Gaming, learning and a lot of first conversations
             </h2>
             <p className="mt-4 text-muted">
@@ -74,10 +74,10 @@ export default function StateFairPage() {
       <section id="volunteer" className="border-y border-line bg-line/20">
         <div className="mx-auto grid max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] gap-10 px-5 py-16 lg:px-[clamp(20px,5vw,72px)] md:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="font-label text-xs uppercase tracking-[0.12em] text-accent-ink">
+            <p className="font-label text-xs normal-case tracking-[0.12em] text-accent-ink">
               Volunteers
             </p>
-            <h2 className="mt-2 font-label text-2xl font-semibold uppercase leading-none lg:text-3xl">
+            <h2 className="mt-2 font-label text-2xl font-semibold normal-case leading-none lg:text-3xl">
               Next year starts here
             </h2>
             <p className="mt-4 text-muted">

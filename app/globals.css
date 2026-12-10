@@ -4,26 +4,26 @@
 
 /*
  * DYGI design tokens v2 — official brand guide (build-kit, 2 Dec 2026)
- *   Orange #FB8500 · Navy #023047 / #033047 · Base #0B0B0C · Off-white #F4F1EA
+ *   Orange #FB8500 · Navy #1A1715 / #1A1715 · Base #12100F · Off-white #F4F1EA
  * Accents, sparingly: Sky #219EBC · Teal #3CBDB4 · Gold #FFB703 · Coral #F96656
  *
  * Dark is the default (the comps are dark-first); `html.light` flips the palette.
  * Values are RGB triplets so Tailwind opacity modifiers keep working.
  *
- * Contrast: black text on orange (never white). Orange on base #0B0B0C ≈ 7:1.
+ * Contrast: black text on orange (never white). Orange on base #12100F ≈ 7:1.
  */
 :root {
   color-scheme: dark;
 
-  --base: 11 11 12; /* #0B0B0C */
-  --panel: 3 48 71; /* #033047 */
-  --deep: 6 20 28; /* #06141C */
+  --base: 18 16 15; /* #12100F */
+  --panel: 26 23 21; /* #1A1715 */
+  --deep: 14 12 11; /* #0E0C0B */
   --ink: 244 241 234; /* #F4F1EA */
   --muted: 184 178 167; /* #B8B2A7 */
-  --line: 30 42 51; /* #1E2A33 */
-  --navy: 2 48 71; /* #023047 */
+  --line: 44 38 33; /* #2C2622 */
+  --navy: 26 23 21; /* #1A1715 (warm neutral) */
   --accent: 251 133 0; /* #FB8500 */
-  --accent-hover: 255 179 92; /* #FFB35C */
+  --accent-hover: 255 162 58; /* #FFA23A */
   --accent-ink: 251 133 0; /* orange as TEXT on theme-varying surfaces */
   --on-dark: 244 241 234; /* text on always-dark surfaces — theme-invariant */
   --cream: 244 241 234; /* #F4F1EA */
@@ -33,13 +33,13 @@
 html.light {
   color-scheme: light;
 
-  --base: 244 241 234; /* #F4F1EA */
+  --base: 246 242 235; /* #F6F2EB */
   --panel: 255 255 255;
   --deep: 236 231 221;
-  --ink: 11 11 12; /* #0B0B0C */
-  --muted: 74 90 99; /* #4A5A63 */
+  --ink: 11 11 12; /* #12100F */
+  --muted: 74 66 58; /* #B8B2A7 */
   --line: 214 208 196; /* #D6D0C4 */
-  --navy: 2 48 71;
+  --navy: 26 23 21;
   --accent: 251 133 0;
   --accent-hover: 200 106 0;
   --accent-ink: 168 84 0; /* ≈5.5:1 on off-white — orange text fails at #FB8500 */
@@ -67,34 +67,27 @@ html:not(.light) .logo-on-light {
   display: none;
 }
 
-/* Angled "controller" corners — the build-kit's non-negotiable shape language */
+/* Rounded surface language — matches the Drive site, keeps the DYGI logo. */
 .cut {
-  clip-path: polygon(
-    14px 0,
-    100% 0,
-    100% calc(100% - 14px),
-    calc(100% - 14px) 100%,
-    0 100%,
-    0 14px
-  );
+  border-radius: 16px;
 }
 
-/* Tonal card surface: navy in dark mode, warm cream in light mode. */
+/* Tonal card surface: warm charcoal in dark mode, warm cream in light mode. */
 @layer components {
+  .font-display {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .font-label {
+    font-weight: 600;
+  }
   .surface-card {
     background-image: linear-gradient(145deg, rgb(var(--panel)) 0%, rgb(var(--deep)) 100%);
   }
 }
 
 .cut-sm {
-  clip-path: polygon(
-    12px 0,
-    100% 0,
-    100% calc(100% - 12px),
-    calc(100% - 12px) 100%,
-    0 100%,
-    0 12px
-  );
+  border-radius: 12px;
 }
 
 /*

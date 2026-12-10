@@ -7,27 +7,18 @@ import { MobileActionBar } from '@/components/MobileActionBar';
 import { siteUrl } from '@/lib/site';
 
 /**
- * Self-hosted fonts (build-kit): Anton (display), Tektur (labels, variable
- * 500–700), Inter (body, variable 400–600). No third-party requests, no FOUT
- * from a remote stylesheet, and Inter gets a metric-adjusted Arial fallback so
- * the swap does not shift layout.
+ * Self-hosted fonts: Manrope (display and labels, variable 400–800) and Inter
+ * (body, variable 400–600). No third-party requests, no FOUT from a remote
+ * stylesheet, and Inter gets a metric-adjusted Arial fallback so the swap does
+ * not shift layout.
  */
-const anton = localFont({
-  src: './fonts/anton-400.woff2',
-  weight: '400',
+const manrope = localFont({
+  src: './fonts/manrope-variable.woff2',
+  weight: '400 800',
   style: 'normal',
-  variable: '--font-anton',
+  variable: '--font-manrope',
   display: 'swap',
-  adjustFontFallback: false,
-});
-
-const tektur = localFont({
-  src: './fonts/tektur-variable.woff2',
-  weight: '500 700',
-  style: 'normal',
-  variable: '--font-tektur',
-  display: 'swap',
-  adjustFontFallback: false,
+  adjustFontFallback: 'Arial',
 });
 
 const inter = localFont({
@@ -65,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${anton.variable} ${tektur.variable} ${inter.variable}`}
+      className={`${manrope.variable} ${inter.variable}`}
     >
       <head>
         {/*
@@ -82,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-screen flex-col font-sans">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-[#0B0B0C]"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-[#12100F]"
         >
           Skip to content
         </a>

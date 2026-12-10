@@ -57,6 +57,7 @@ IA and the build-kit visual system. No public copy changes until owners confirm.
 | Bootcamps | Focused intensives | 2024 deck: classes/workshops | `current` |
 | Online programs | Game Design 101, Coding Foundations, AI Explorers; 13+ | App Store: courses in cybersecurity, web development, design | `pending` — align course names with the app |
 | DYGI Drive | Mobile gaming/tech lab for schools and events | GoFundMe: mobile tech/gaming vehicle | `verified` |
+| Drive pricing | From $799 for two hours; trip charge by distance; 20% nonprofit discount | Live `drive.dygi.org` booking page | `pending` — public on the product site, owner confirmation before launch |
 | DYGI Hub | YWCA St. Paul with Velocity | 2024 deck: separate arena/incubator concept | `current` — do not conflate with the arena vision |
 | Age range | 10–18 (Drive FAQ); 13+ (online) | 12–18 (Thumbtack); 12–18 + 19–35 (2024 deck) | `pending` — publish one clear range per program |
 | Learning tracks | Game design, coding/AI, 3D, PC build, media/broadcast, photography | `Programs for DYGI.docx`; Website Outline | `pending` — see `docs/programs-content-map.md`; publish only confirmed tracks |

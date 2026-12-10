@@ -26,7 +26,7 @@ export default function ContactPage() {
             href="/contact-dygi/business"
             className="cut border border-line bg-panel p-8 transition hover:shadow-card"
           >
-            <h2 className="font-label text-xl font-semibold uppercase">Business & partnerships</h2>
+            <h2 className="font-label text-xl font-semibold normal-case">Business & partnerships</h2>
             <p className="mt-2 text-muted">
               Sponsorship, hosting a program, hiring graduates, or press.
             </p>
@@ -36,7 +36,7 @@ export default function ContactPage() {
             href="/contact-dygi/enroll"
             className="cut border border-line bg-panel p-8 transition hover:shadow-card"
           >
-            <h2 className="font-label text-xl font-semibold uppercase">Youth & families</h2>
+            <h2 className="font-label text-xl font-semibold normal-case">Youth & families</h2>
             <p className="mt-2 text-muted">
               Program signups, ages, locations, and questions from parents and guardians.
             </p>
@@ -57,7 +57,7 @@ export default function ContactPage() {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-4">
-          <span className="font-label text-xs uppercase tracking-[0.08em] text-muted">Follow</span>
+          <span className="font-label text-xs normal-case tracking-[0.08em] text-muted">Follow</span>
           <SocialLinks showLabels />
         </div>
       </section>

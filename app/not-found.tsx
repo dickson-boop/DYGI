@@ -2,8 +2,7 @@ import Link from 'next/link';
 import { SiteSearch } from '@/components/SiteSearch';
 
 /**
- * FR-09: a real not-found route with search and top links.
- * Styled in the build-kit language: Tektur eyebrow, Anton heading, cut links.
+ * Styled in the current system: Manrope eyebrow and heading, rounded links.
  */
 const topLinks = [
   { href: '/', label: 'Home' },
@@ -17,8 +16,8 @@ const topLinks = [
 export default function NotFound() {
   return (
     <section className="mx-auto max-w-3xl px-5 py-24">
-      <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent-ink">404</p>
-      <h1 className="mt-3 font-display text-4xl uppercase leading-[0.95] lg:text-5xl">
+      <p className="font-label text-[15px] normal-case tracking-[0.18em] text-accent-ink">404</p>
+      <h1 className="mt-3 font-display text-4xl normal-case leading-[0.95] lg:text-5xl">
         We couldn’t find that page
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-ink/75">
@@ -32,7 +31,7 @@ export default function NotFound() {
 
       <nav
         aria-label="Top links"
-        className="mt-10 flex flex-wrap gap-x-6 gap-y-3 font-label text-sm uppercase tracking-[0.06em]"
+        className="mt-10 flex flex-wrap gap-x-6 gap-y-3 font-label text-sm normal-case tracking-[0.06em]"
       >
         {topLinks.map((link) => (
           <Link

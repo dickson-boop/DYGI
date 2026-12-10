@@ -30,7 +30,7 @@ export default function AppPage() {
           target="_blank"
           rel="noreferrer"
           aria-label="Download DYGI on the App Store"
-          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
+          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold normal-case tracking-[0.06em] text-[#12100F] transition-colors hover:bg-accent-hover"
         >
           Download for iPhone
         </a>
@@ -39,7 +39,7 @@ export default function AppPage() {
           target="_blank"
           rel="noreferrer"
           aria-label="Get DYGI on Google Play"
-          className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
+          className="cut border border-[#3A322B] px-6 py-3.5 font-label text-base font-bold normal-case tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
         >
           Get it on Google Play
         </a>
@@ -51,7 +51,7 @@ export default function AppPage() {
             <YouTubeFacade id="zEWTglRQLQw" title="DYGI Mobile App" meta="1:24" />
           </div>
           <div>
-            <h2 className="font-label text-2xl font-semibold uppercase">What you get</h2>
+            <h2 className="font-label text-2xl font-semibold normal-case">What you get</h2>
             <ul className="mt-3 space-y-2 text-muted">
               <li>• Achievements, skills and certifications in one portfolio</li>
               <li>• Courses in cybersecurity, web development and design</li>
@@ -59,7 +59,7 @@ export default function AppPage() {
               <li>• Event announcements and reminders from partner sites</li>
             </ul>
 
-            <h2 className="mt-8 font-label text-2xl font-semibold uppercase">Get the app</h2>
+            <h2 className="mt-8 font-label text-2xl font-semibold normal-case">Get the app</h2>
             <p className="mt-2 text-muted">
               Free to download. Available now for iPhone and Android.
             </p>
@@ -72,10 +72,10 @@ export default function AppPage() {
                 className={storeBadge}
               >
                 <span>
-                  <span className="block font-label text-[10px] uppercase tracking-[0.12em]">
+                  <span className="block font-label text-[10px] normal-case tracking-[0.12em]">
                     Download on the
                   </span>
-                  <span className="block font-label text-lg font-semibold uppercase leading-none">App Store</span>
+                  <span className="block font-label text-lg font-semibold normal-case leading-none">App Store</span>
                 </span>
               </a>
               <a
@@ -86,14 +86,14 @@ export default function AppPage() {
                 className={storeBadge}
               >
                 <span>
-                  <span className="block font-label text-[10px] uppercase tracking-[0.12em]">
+                  <span className="block font-label text-[10px] normal-case tracking-[0.12em]">
                     Get it on
                   </span>
-                  <span className="block font-label text-lg font-semibold uppercase leading-none">Google Play</span>
+                  <span className="block font-label text-lg font-semibold normal-case leading-none">Google Play</span>
                 </span>
               </a>
             </div>
-            <p className="mt-4 font-label text-xs uppercase tracking-[0.08em] text-muted">
+            <p className="mt-4 font-label text-xs normal-case tracking-[0.08em] text-muted">
               Free · iPhone and Android
             </p>
           </div>

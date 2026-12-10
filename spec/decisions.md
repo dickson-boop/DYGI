@@ -186,3 +186,18 @@ Supporting artifacts:
 - `docs/hero-video-spec.md` — storyboard and technical spec.
 
 
+
+
+## D-16 — Warm, rounded visual system (2026-12-11)
+
+The Drive site's warm charcoal, sentence-case, rounded language is now the
+site-wide system, carrying the DYGI logo and orange.
+
+- Base `#12100F`; panel `#1A1715`; line `#2C2622`.
+- **Manrope** 400–800 for display, headings and labels; **Inter** 400–600 for body.
+- Headings are sentence case; the old all-caps Anton/Tektur treatment is retired.
+- Cards and buttons use 16px / 12px rounded surfaces; the hard cut-corner clip is retired.
+- The Drive page keeps the `drive.dygi.org` offer summary and pricing while the
+  booking itself hands off to the product site.
+- Pricing on the Drive page is copied from the live product site and remains
+  **pending confirmation** before launch.

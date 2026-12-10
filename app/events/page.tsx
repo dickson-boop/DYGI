@@ -22,7 +22,7 @@ function EventList({ events, past }: { events: EventItem[]; past?: boolean }) {
         <li key={event._id} className="py-5">
           <article className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <div>
-              <h3 className="font-label text-lg font-semibold uppercase">
+              <h3 className="font-label text-lg font-semibold normal-case">
                 <Link href={`/events/${event.slug}`} className="hover:underline">
                   {event.title}
                 </Link>
@@ -54,7 +54,7 @@ export default async function EventsPage() {
       />
 
       <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
-        <h2 className="font-label text-2xl font-semibold uppercase">Upcoming</h2>
+        <h2 className="font-label text-2xl font-semibold normal-case">Upcoming</h2>
         {upcoming.length > 0 ? (
           <div className="mt-4">
             <EventList events={upcoming} />
@@ -74,7 +74,7 @@ export default async function EventsPage() {
 
         {past.length > 0 ? (
           <div className="mt-14">
-            <h2 className="font-label text-2xl font-semibold uppercase">Past events</h2>
+            <h2 className="font-label text-2xl font-semibold normal-case">Past events</h2>
             <div className="mt-4">
               <EventList events={past} past />
             </div>
@@ -95,10 +95,10 @@ export default async function EventsPage() {
             />
           </div>
           <div>
-            <p className="font-label text-xs uppercase tracking-[0.12em] text-accent-ink">
+            <p className="font-label text-xs normal-case tracking-[0.12em] text-accent-ink">
               Recent event
             </p>
-            <h2 className="mt-2 font-label text-2xl font-semibold uppercase leading-none lg:text-3xl">
+            <h2 className="mt-2 font-label text-2xl font-semibold normal-case leading-none lg:text-3xl">
               DYGI at the Minnesota State Fair
             </h2>
             <p className="mt-3 max-w-xl text-muted">
@@ -107,7 +107,7 @@ export default async function EventsPage() {
             </p>
             <Link
               href="/events/state-fair"
-              className="mt-5 inline-block font-label text-sm uppercase tracking-[0.06em] text-accent-ink hover:text-accent-hover"
+              className="mt-5 inline-block font-label text-sm normal-case tracking-[0.06em] text-accent-ink hover:text-accent-hover"
             >
               See the recap and volunteer list →
             </Link>

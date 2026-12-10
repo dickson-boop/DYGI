@@ -61,8 +61,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ['var(--font-anton)', 'Impact', 'sans-serif'],
-        label: ['var(--font-tektur)', 'ui-monospace', 'monospace'],
+        display: ['var(--font-manrope)', 'Arial', 'sans-serif'],
+        label: ['var(--font-manrope)', 'Arial', 'sans-serif'],
         sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       keyframes: {

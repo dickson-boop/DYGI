@@ -26,20 +26,20 @@ export default async function ProgramsPage() {
       >
         <Link
           href="/contact-dygi/enroll"
-          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
+          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold normal-case tracking-[0.06em] text-[#12100F] transition-colors hover:bg-accent-hover"
         >
           Register interest
         </Link>
         <Link
           href="/locations"
-          className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
+          className="cut border border-[#3A322B] px-6 py-3.5 font-label text-base font-bold normal-case tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
         >
           Find a location
         </Link>
       </PageHeader>
 
       <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
-        <h2 className="font-label text-2xl font-semibold uppercase">All programs</h2>
+        <h2 className="font-label text-2xl font-semibold normal-case">All programs</h2>
         <div className="mt-6">
           <ProgramList
             programs={programs}
@@ -52,7 +52,7 @@ export default async function ProgramsPage() {
             href="/programs/academies"
             className="cut surface-card border border-line p-6 transition hover:border-accent/60 hover:shadow-card"
           >
-            <h3 className="font-label text-lg font-semibold uppercase">Academies</h3>
+            <h3 className="font-label text-lg font-semibold normal-case">Academies</h3>
             <p className="mt-2 text-sm text-muted">
               Multi-week programs in partner community spaces, built around games youth already love.
             </p>
@@ -61,7 +61,7 @@ export default async function ProgramsPage() {
             href="/programs/bootcamps"
             className="cut surface-card border border-line p-6 transition hover:border-accent/60 hover:shadow-card"
           >
-            <h3 className="font-label text-lg font-semibold uppercase">Bootcamps</h3>
+            <h3 className="font-label text-lg font-semibold normal-case">Bootcamps</h3>
             <p className="mt-2 text-sm text-muted">
               Focused intensives that take a skill from zero to demonstrable in a short window.
             </p>

@@ -43,7 +43,7 @@ export function SocialLinks({
               <path d={paths[social.icon]} />
             </svg>
             {showLabels ? (
-              <span className="font-label text-[12px] font-semibold uppercase tracking-[0.08em]">
+              <span className="font-label text-[12px] font-semibold normal-case tracking-[0.08em]">
                 {social.label}
               </span>
             ) : (

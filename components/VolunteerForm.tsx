@@ -4,7 +4,7 @@ import { useState, type FormEvent } from 'react';
 
 const inputClass =
   'mt-1 w-full border border-line bg-canvas px-3 py-2.5 text-sm text-ink focus:border-accent focus:outline-none';
-const labelClass = 'font-label text-xs uppercase tracking-[0.08em] text-ink/80';
+const labelClass = 'font-label text-xs normal-case tracking-[0.08em] text-ink/80';
 
 export function VolunteerForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
@@ -62,14 +62,14 @@ export function VolunteerForm() {
   if (state === 'ok') {
     return (
       <div className="cut border border-accent bg-panel p-8">
-        <p className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink">
+        <p className="font-label text-xs normal-case tracking-[0.08em] text-accent-ink">
           Interest received
         </p>
-        <h3 className="mt-3 font-label text-2xl font-semibold uppercase leading-none">You’re on the list</h3>
+        <h3 className="mt-3 font-label text-2xl font-semibold normal-case leading-none">You’re on the list</h3>
         <p className="mt-3 text-ink/75">{message}</p>
         <a
           href="mailto:hello@dygi.org"
-          className="mt-5 inline-block font-label text-sm uppercase tracking-[0.06em] text-accent-ink hover:text-accent-hover"
+          className="mt-5 inline-block font-label text-sm normal-case tracking-[0.06em] text-accent-ink hover:text-accent-hover"
         >
           Need to add something? Email us →
         </a>
@@ -187,7 +187,7 @@ export function VolunteerForm() {
       <button
         type="submit"
         disabled={state === 'sending'}
-        className="cut bg-accent px-7 py-4 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover disabled:opacity-60"
+        className="cut bg-accent px-7 py-4 font-label text-base font-bold normal-case tracking-[0.06em] text-[#12100F] transition-colors hover:bg-accent-hover disabled:opacity-60"
       >
         {state === 'sending' ? 'Sending…' : 'Join the volunteer list'}
       </button>
