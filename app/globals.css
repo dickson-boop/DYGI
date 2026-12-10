@@ -49,6 +49,8 @@ html.light {
 
 html {
   scroll-behavior: smooth;
+  /* Keep anchored sections clear of the 72px sticky header. */
+  scroll-padding-top: 6rem;
 }
 
 body {

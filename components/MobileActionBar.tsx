@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 /**
- * Phone-only sticky action bar (build-kit: Call / Chat / Book Drive).
+ * Phone-only sticky action bar (Call / Donate / Book Drive).
  * 64px targets, sits above the safe area, hidden from lg up.
  */
 export function MobileActionBar() {
@@ -17,10 +17,10 @@ export function MobileActionBar() {
         Call
       </a>
       <Link
-        href="/contact-dygi"
+        href="/donate"
         className="flex min-h-16 items-center justify-center border-l border-line font-label text-[13px] font-bold uppercase tracking-[0.06em] text-ink"
       >
-        Chat
+        Donate
       </Link>
       <Link
         href="/dygi-drive"

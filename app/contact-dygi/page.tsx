@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHeader } from '@/components/PageHeader';
+import { socialLinks } from '@/lib/social';
 import { siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function ContactPage() {
         intro="Pick the route that fits, so your message reaches the right person the first time."
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
         <div className="grid gap-6 sm:grid-cols-2">
           <Link
             href="/contact-dygi/business"
@@ -54,6 +55,22 @@ export default function ContactPage() {
           </a>
           .
         </div>
+
+        <nav aria-label="Social" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <span className="font-label text-xs uppercase tracking-[0.08em] text-muted">Follow</span>
+          {socialLinks.map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`DYGI on ${social.label}`}
+              className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink underline decoration-transparent underline-offset-4 transition-colors hover:text-accent-hover hover:decoration-current"
+            >
+              {social.label}
+            </a>
+          ))}
+        </nav>
       </section>
     </>
   );

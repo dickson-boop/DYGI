@@ -37,7 +37,7 @@ export default async function AboutPage() {
         </Link>
       </PageHeader>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
         <div className="grid gap-10 md:grid-cols-2">
           <div>
             <h2 className="font-display text-2xl uppercase">The case for change</h2>
@@ -75,7 +75,7 @@ export default async function AboutPage() {
       {/* FR-16 / D-07: renders only when the CMS toggle is on AND a metric is verified. */}
       {showMetrics ? (
         <section aria-labelledby="impact" className="border-y border-line bg-line/20">
-          <div className="mx-auto max-w-6xl px-4 py-16">
+          <div className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
             <h2 id="impact" className="font-label text-xs uppercase tracking-[0.08em] text-muted">
               Our impact
             </h2>

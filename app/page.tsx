@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { HeroMedia } from '@/components/HeroMedia';
 import { YouTubeFacade } from '@/components/YouTubeFacade';
+import { youtubeChannelUrl } from '@/lib/social';
 import { getHomeData } from '@/lib/sanity/queries';
 
 export const metadata: Metadata = {
@@ -94,11 +96,11 @@ const sponsorNames = [
   'Mortenson',
 ];
 
-const tiers = [
-  { name: 'Power-Up', price: '$2,500', style: 'bg-white text-[#0B0B0C]' },
-  { name: 'Skill Builder', price: '$5,000', style: 'bg-white text-[#0B0B0C]' },
-  { name: 'Innovation', price: '$7,500', style: 'bg-panel text-ink' },
-  { name: 'Title', price: '$10,000', style: 'bg-accent text-[#0B0B0C]' },
+const sponsorTracks = [
+  { name: 'Player sponsorship', detail: 'Fund one player or a full pod.' },
+  { name: 'Program partnership', detail: 'Underwrite a cohort at a partner site.' },
+  { name: 'Event sponsorship', detail: 'Support a tournament or community day.' },
+  { name: 'Community partnership', detail: 'Local business and in-kind support.' },
 ];
 
 export default async function HomePage() {
@@ -106,50 +108,59 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* HERO — full-screen intro reel, muted loop, poster first */}
+      {/* HERO — real footage on the right, solid angled copy panel on the left */}
       <section className="relative flex min-h-[620px] items-end overflow-hidden text-on-dark lg:min-h-[760px]">
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
+        <HeroMedia
           poster="/video/hero-poster.jpg"
-          aria-hidden="true"
-        >
-          <source src="/video/hero-loop.webm" type="video/webm" />
-          <source src="/video/hero-loop.mp4" type="video/mp4" />
-        </video>
+          mp4="/video/hero-loop.mp4"
+          webm="/video/hero-loop.webm"
+        />
+
+        {/* Mobile: legibility scrim only. Desktop: solid angled panel. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,11,12,0.94)_0%,rgba(11,11,12,0.6)_48%,rgba(11,11,12,0.1)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.25)_0%,rgba(11,11,12,0.92)_72%)] lg:hidden"
         />
-        <div className="relative mx-auto w-full max-w-[1296px] px-5 pb-16 lg:px-[clamp(20px,5vw,72px)] lg:pb-24">
-          <p className="font-label text-[13px] uppercase tracking-[0.18em] text-accent lg:text-[15px]">
-            Disinvested Youth Gaming Initiative
-          </p>
-          <h1 className="mt-4 max-w-[820px] font-display text-[56px] uppercase leading-[0.95] sm:text-[72px] lg:text-[clamp(56px,8vw,112px)]">
-            Same game.
-            <br />
-            <span className="text-accent">Brighter futures.</span>
-          </h1>
-          <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-on-dark/80 lg:text-xl">
-            We turn the games young people already love into real skills in coding, game design, AI
-            and technology.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Link
-              href="/dygi-drive"
-              className="cut bg-accent px-7 py-4 font-label text-[15px] font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
-            >
-              Book the DYGI Drive
-            </Link>
-            <Link
-              href="/programs"
-              className="cut border border-[#2C5A73] bg-panel px-7 py-4 font-label text-[15px] font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
-            >
-              Find a program
-            </Link>
+        <div
+          aria-hidden="true"
+          className="absolute inset-y-0 left-0 hidden w-[66%] bg-[#0B0B0C]/95 lg:block lg:[clip-path:polygon(0_0,100%_0,86%_100%,0_100%)] xl:w-[58%]"
+        />
+
+        <div className="relative mx-auto w-full max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 pb-16 lg:px-[clamp(20px,5vw,72px)] lg:pb-24">
+          <div className="max-w-[640px] 2xl:max-w-[800px]">
+            <p className="font-label text-[13px] uppercase tracking-[0.18em] text-accent lg:text-[15px]">
+              Minnesota’s mobile gaming + tech lab
+            </p>
+            <h1 className="mt-4 font-display text-[56px] uppercase leading-[0.95] sm:text-[72px] lg:text-[clamp(52px,7.2vw,104px)] 2xl:text-[clamp(104px,6vw,128px)]">
+              Same game.
+              <br />
+              <span className="text-accent">Brighter futures.</span>
+            </h1>
+            <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-on-dark/80 lg:text-xl 2xl:max-w-[660px] 2xl:text-[22px]">
+              We turn gaming into real skills, certifications and careers — and bring the mobile
+              lab to your school or event.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link
+                href="/dygi-drive"
+                className="cut bg-accent px-7 py-4 font-label text-[15px] font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
+              >
+                Book the DYGI Drive
+              </Link>
+              <Link
+                href="/get-involved#sponsor"
+                className="cut border border-[#2C5A73] bg-panel/80 px-7 py-4 font-label text-[15px] font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
+              >
+                Sponsor a player
+              </Link>
+            </div>
+            <p className="mt-5 font-label text-xs uppercase tracking-[0.08em] text-on-dark/55">
+              Families can still{' '}
+              <Link href="/programs" className="text-accent hover:text-accent-hover">
+                find a program
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>
@@ -157,7 +168,7 @@ export default async function HomePage() {
       {/* WHO IT'S FOR — 01 / 02 / 03 */}
       <section
         aria-label="Who DYGI is for"
-        className="reveal mx-auto grid max-w-[1296px] border-b border-line px-5 py-14 sm:grid-cols-3 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
+        className="reveal mx-auto grid max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] border-b border-line px-5 py-14 sm:grid-cols-3 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
       >
         {audiences.map((a, index) => (
           <Link
@@ -183,7 +194,7 @@ export default async function HomePage() {
       {/* IMPACT — numbers render only when verified (FR-16) */}
       <section
         aria-label="Impact"
-        className="reveal mx-auto flex max-w-[1296px] flex-wrap items-stretch gap-12 px-5 py-16 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
+        className="reveal mx-auto flex max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] flex-wrap items-stretch gap-12 px-5 py-16 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
       >
         <div className="min-w-0 flex-1 basis-[420px] border-t-2 border-accent">
           <div className="grid grid-cols-3">
@@ -235,21 +246,21 @@ export default async function HomePage() {
 
       {/* DYGI DRIVE — orange band with truck + interior */}
       <section id="drive" className="bg-accent px-5 py-20 text-[#0B0B0C] lg:px-[clamp(20px,5vw,72px)] lg:py-24">
-        <div className="mx-auto flex max-w-[1296px] flex-wrap items-center gap-14">
+        <div className="mx-auto flex max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] flex-wrap items-center gap-14">
           <div className="relative min-w-0 flex-1 basis-[520px]">
             <Image
-              src="/drive/drive-01.jpg"
-              alt="Students playing at the gaming stations inside the DYGI Drive"
-              width={2400}
-              height={1783}
+              src="/photos/drive-racing.jpg"
+              alt="A young person racing at a DYGI Drive event with a mentor beside them"
+              width={2200}
+              height={1467}
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="cut block aspect-video w-full object-cover"
             />
             <Image
-              src="/drive/drive-02.jpg"
-              alt="Inside the Drive: gaming chairs under hexagon lights"
-              width={2400}
-              height={1783}
+              src="/photos/drive-arcade.jpg"
+              alt="Inside the DYGI Drive: an arcade cabinet and gaming stations"
+              width={2200}
+              height={1467}
               sizes="(max-width: 1024px) 38vw, 19vw"
               className="cut absolute -bottom-12 -right-4 hidden w-[38%] border-4 border-accent object-cover lg:block"
             />
@@ -322,7 +333,7 @@ export default async function HomePage() {
           <polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="none" stroke="#7FD4FF" strokeWidth="1.5" />
         </svg>
 
-        <div className="relative mx-auto max-w-[1296px]">
+        <div className="relative mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px]">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[720px]">
               <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent-ink">
@@ -359,12 +370,12 @@ export default async function HomePage() {
 
       {/* WATCH DYGI — horizontal row of facades */}
       <section aria-label="Watch DYGI" className="reveal overflow-hidden bg-deep py-16 lg:py-20">
-        <div className="mx-auto mb-7 flex max-w-[1296px] flex-wrap items-end justify-between gap-4 px-5 lg:px-[clamp(20px,5vw,72px)]">
+        <div className="mx-auto mb-7 flex max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] flex-wrap items-end justify-between gap-4 px-5 lg:px-[clamp(20px,5vw,72px)]">
           <h2 className="font-display text-4xl uppercase leading-none lg:text-[48px]">
             Watch DYGI in action
           </h2>
           <a
-            href="https://www.youtube.com/@dygi"
+            href={youtubeChannelUrl}
             target="_blank"
             rel="noreferrer"
             className="font-label text-[15px] text-accent-ink hover:text-accent-hover"
@@ -384,7 +395,7 @@ export default async function HomePage() {
       </section>
 
       {/* TEAM — hover/focus swaps full body → headshot */}
-      <section className="reveal mx-auto max-w-[1296px] px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-28">
+      <section className="reveal mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-28">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <h2 className="font-display text-[44px] uppercase leading-none lg:text-[64px]">
             Meet the team
@@ -430,7 +441,7 @@ export default async function HomePage() {
 
       {/* LOCATIONS — cards + map panel */}
       <section className="reveal bg-panel px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-28">
-        <div className="mx-auto flex max-w-[1296px] flex-wrap gap-12">
+        <div className="mx-auto flex max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] flex-wrap gap-12">
           <div className="min-w-0 flex-1 basis-[360px]">
             <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent-ink">Locations</p>
             <h2 className="mt-3 font-display text-[44px] uppercase leading-none lg:text-[64px]">
@@ -483,7 +494,7 @@ export default async function HomePage() {
       {/* PARTNER SITES */}
       <section
         aria-label="Partner sites"
-        className="reveal mx-auto flex max-w-[1296px] flex-wrap items-center justify-between gap-10 px-5 py-14 lg:px-[clamp(20px,5vw,72px)]"
+        className="reveal mx-auto flex max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] flex-wrap items-center justify-between gap-10 px-5 py-14 lg:px-[clamp(20px,5vw,72px)]"
       >
         <p className="font-label text-sm uppercase tracking-[0.18em] text-muted">Partner sites</p>
         {partners.map((partner) => (
@@ -497,9 +508,9 @@ export default async function HomePage() {
         ))}
       </section>
 
-      {/* SPONSORS — cream band with marquee + tiers */}
+      {/* SPONSORS — cream band with marquee + tracks */}
       <section aria-label="Sponsors" className="reveal overflow-hidden bg-cream py-20 text-[#0B0B0C] lg:py-24">
-        <div className="mx-auto max-w-[1296px] px-5 lg:px-[clamp(20px,5vw,72px)]">
+        <div className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)]">
           <p className="font-label text-[15px] font-bold uppercase tracking-[0.18em] text-[#033047]">
             Our sponsors
           </p>
@@ -518,24 +529,29 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div className="mx-auto max-w-[1296px] px-5 lg:px-[clamp(20px,5vw,72px)]">
+        <div className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)]">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {tiers.map((tier) => (
-              <div key={tier.name} className={`cut p-6 ${tier.style}`}>
-                <p className="font-label text-sm font-bold uppercase tracking-[0.1em]">{tier.name}</p>
-                <p className="mt-2 font-display text-[44px] leading-none uppercase">{tier.price}</p>
+            {sponsorTracks.map((track) => (
+              <div
+                key={track.name}
+                className="cut border border-[#D6D0C4] bg-white p-6 text-[#0B0B0C]"
+              >
+                <p className="font-label text-sm font-bold uppercase tracking-[0.1em]">
+                  {track.name}
+                </p>
+                <p className="mt-2 text-sm text-[#4A5A63]">{track.detail}</p>
               </div>
             ))}
           </div>
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <Link
-              href="/get-involved"
+              href="/get-involved#sponsor"
               className="cut bg-[#0B0B0C] px-7 py-4 font-label text-base font-bold uppercase tracking-[0.06em] text-accent"
             >
               Become a sponsor
             </Link>
             <span className="font-label text-xs uppercase tracking-[0.06em] text-[#5E6B72]">
-              Sponsor names shown until logo files arrive
+              Packages are tailored — request the sponsor pack
             </span>
           </div>
         </div>
@@ -548,14 +564,14 @@ export default async function HomePage() {
       >
         <div aria-hidden="true" className="absolute right-0 top-0 hidden h-full w-[42%] lg:block">
           <Image
-            src="/team/group/team-photo-1.jpg"
+            src="/photos/team-event.jpg"
             alt=""
             fill
             sizes="42vw"
             className="object-cover opacity-35"
           />
         </div>
-        <div className="relative mx-auto max-w-[1296px]">
+        <div className="relative mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px]">
           <h2 className="font-display text-[56px] uppercase leading-[0.92] lg:text-[clamp(64px,8vw,120px)]">
             Let’s <span className="text-accent">talk.</span>
           </h2>

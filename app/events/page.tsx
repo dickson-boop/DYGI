@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { PageHeader } from '@/components/PageHeader';
 import { CtaBand } from '@/components/CtaBand';
@@ -52,7 +53,7 @@ export default async function EventsPage() {
         intro="Tournaments, workshops, and community sessions across the Twin Cities."
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
         <h2 className="font-display text-2xl uppercase">Upcoming</h2>
         {upcoming.length > 0 ? (
           <div className="mt-4">
@@ -79,6 +80,39 @@ export default async function EventsPage() {
             </div>
           </div>
         ) : null}
+      </section>
+
+      <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] pb-16">
+        <div className="grid items-center gap-8 border-t border-line pt-10 md:grid-cols-[1fr_1.1fr]">
+          <div className="cut overflow-hidden border border-line">
+            <Image
+              src="/photos/community-kids.jpg"
+              alt="Young people at a DYGI community event"
+              width={1400}
+              height={2099}
+              sizes="(max-width: 768px) 100vw, 45vw"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <div>
+            <p className="font-label text-xs uppercase tracking-[0.12em] text-accent-ink">
+              Recent event
+            </p>
+            <h2 className="mt-2 font-display text-3xl uppercase leading-none">
+              DYGI at the Minnesota State Fair
+            </h2>
+            <p className="mt-3 max-w-xl text-muted">
+              Twelve days with YWCA St. Paul, gaming stations, and conversations with families
+              about programs, the Drive and the app.
+            </p>
+            <Link
+              href="/events/state-fair"
+              className="mt-5 inline-block font-label text-sm uppercase tracking-[0.06em] text-accent-ink hover:text-accent-hover"
+            >
+              See the recap and volunteer list →
+            </Link>
+          </div>
+        </div>
       </section>
 
       <CtaBand

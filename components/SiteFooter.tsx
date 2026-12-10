@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { socialLinks } from '@/lib/social';
 
 /**
  * Footer per build-kit comp: deep-navy surface, mark logo, three-column link
@@ -20,18 +21,27 @@ const columns = [
     { href: '/locations', label: 'Locations' },
     { href: '/app', label: 'DYGI App' },
     { href: '/safeguarding', label: 'Safeguarding' },
+    { href: '/contact-dygi', label: 'Contact' },
   ],
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="bg-deep pb-24 pt-14 lg:pb-10">
-      <div className="mx-auto flex max-w-[1296px] flex-wrap items-start justify-between gap-10 px-5 lg:px-[clamp(20px,5vw,72px)] mb-10">
-        <Link href="/" aria-label="DYGI home">
+    <footer className="bg-deep pb-24 pt-16 lg:pb-10">
+      <div className="mb-10 flex w-full flex-wrap items-center justify-between gap-12 px-5 lg:px-[clamp(20px,3vw,64px)]">
+        <Link href="/" aria-label="DYGI home" className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-mark-inverted.svg" alt="DYGI" className="logo-on-dark w-24" />
+          <img
+            src="/brand/logo-mark-solid-wordmark.svg"
+            alt="DYGI"
+            className="logo-on-dark block h-auto w-20 lg:w-24 2xl:w-28"
+          />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-mark.svg" alt="DYGI" className="logo-on-light w-24" />
+          <img
+            src="/brand/logo-mark-solid-wordmark-light.svg"
+            alt="DYGI"
+            className="logo-on-light block h-auto w-20 lg:w-24 2xl:w-28"
+          />
         </Link>
 
         <nav
@@ -54,10 +64,26 @@ export function SiteFooter() {
         </nav>
       </div>
 
-      <div className="mx-auto max-w-[1296px] px-5 lg:px-[clamp(20px,5vw,72px)]">
-        <p className="text-[13px] text-muted">
-          © {new Date().getFullYear()} Disinvested Youth Gaming Initiative
-        </p>
+      <div className="w-full border-t border-line/60 px-5 pt-6 lg:px-[clamp(20px,3vw,64px)]">
+        <div className="flex flex-wrap items-center justify-between gap-5">
+          <p className="text-[13px] text-muted">
+            © {new Date().getFullYear()} Disinvested Youth Gaming Initiative
+          </p>
+          <nav aria-label="Social" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                className="font-label text-[12px] uppercase tracking-[0.08em] text-ink/70 transition-colors hover:text-accent-ink"
+                aria-label={`DYGI on ${social.label}`}
+              >
+                {social.label}
+              </a>
+            ))}
+          </nav>
+        </div>
       </div>
     </footer>
   );

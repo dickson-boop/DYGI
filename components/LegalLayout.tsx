@@ -16,7 +16,7 @@ export function LegalLayout({
       <p className="mt-2 text-sm text-muted">
         Last updated {updated} · Draft pending legal review
       </p>
-      <div className="mt-8 space-y-6 leading-relaxed text-muted [&_h2]:font-display [&_h2]:text-xl [&_h2]:text-ink [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 uppercase">
+      <div className="mt-8 space-y-6 leading-relaxed text-muted [&_h2]:font-display [&_h2]:text-xl [&_h2]:text-ink [&_h2]:uppercase [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
         {children}
       </div>
     </article>

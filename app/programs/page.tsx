@@ -38,7 +38,7 @@ export default async function ProgramsPage() {
         </Link>
       </PageHeader>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
         <h2 className="font-display text-2xl uppercase">All programs</h2>
         <div className="mt-6">
           <ProgramList

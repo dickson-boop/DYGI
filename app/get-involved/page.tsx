@@ -13,11 +13,24 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
-const tiers = [
-  { name: 'Power-Up — $2,500', detail: 'Logo on the website and event materials.' },
-  { name: 'Skill Builder — $5,000', detail: 'Logo placement, event recognition, and social features.' },
-  { name: 'Innovation — $7,500', detail: 'Front-of-site recognition and program co-branding.' },
-  { name: 'Title — $10,000', detail: 'Naming opportunities and the annual recognition ceremony.' },
+const tracks = [
+  {
+    name: 'Player sponsorship',
+    detail:
+      'Fund one player or a full pod — equipment, uniforms, coaching and certification support.',
+  },
+  {
+    name: 'Program partnership',
+    detail: 'Underwrite an academy, bootcamp or Hub cohort at a partner site.',
+  },
+  {
+    name: 'Event sponsorship',
+    detail: 'Support a tournament, State Fair activation or community event.',
+  },
+  {
+    name: 'Community partnership',
+    detail: 'Local businesses can support a specific activity or provide in-kind support.',
+  },
 ];
 
 const benefits = [
@@ -63,7 +76,7 @@ export default async function SponsorsPage() {
         </Link>
       </PageHeader>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
         <h2 className="font-display text-2xl uppercase">Sponsor benefits</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
           {benefits.map((benefit) => (
@@ -75,42 +88,39 @@ export default async function SponsorsPage() {
         </ul>
       </section>
 
-      <section className="border-y border-line bg-line/20">
-        <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 className="font-display text-2xl uppercase">Sponsorship tiers</h2>
+      <section id="sponsor" className="border-y border-line bg-line/20">
+        <div className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
+          <h2 className="font-display text-2xl uppercase">Sponsorship tracks</h2>
           <p className="mt-2 max-w-2xl text-muted">
-            Each tier builds on the one before it, giving you increasing visibility, engagement, and
-            community impact.
+            Packages are tailored by player, program, event or community partnership. Request the
+            current sponsor pack and we will match the level to your goals.
           </p>
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
-              <caption className="sr-only">Sponsorship tiers and benefits</caption>
-              <thead>
-                <tr className="border-b border-line">
-                  <th scope="col" className="py-3 pr-4 font-semibold">
-                    Tier
-                  </th>
-                  <th scope="col" className="py-3 font-semibold">
-                    What it includes
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {tiers.map((tier) => (
-                  <tr key={tier.name} className="border-b border-line">
-                    <th scope="row" className="py-3 pr-4 font-semibold text-link">
-                      {tier.name}
-                    </th>
-                    <td className="py-3 text-muted">{tier.detail}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {tracks.map((track) => (
+              <div key={track.name} className="cut border border-line bg-panel p-6">
+                <h3 className="font-display text-xl uppercase leading-none">{track.name}</h3>
+                <p className="mt-2 text-sm text-muted">{track.detail}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-7 flex flex-wrap gap-4">
+            <Link
+              href="/contact-dygi/business"
+              className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
+            >
+              Request the sponsor pack
+            </Link>
+            <Link
+              href="/donate"
+              className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
+            >
+              Donate instead
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
         <h2 className="font-display text-2xl uppercase">Current sponsors</h2>
         {sponsors.length > 0 ? (
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

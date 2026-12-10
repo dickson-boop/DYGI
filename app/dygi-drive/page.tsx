@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { PageHeader } from '@/components/PageHeader';
 import { CtaBand } from '@/components/CtaBand';
+import { DriveQuoteForm } from '@/components/DriveQuoteForm';
 
 export const metadata: Metadata = {
   title: 'DYGI Drive',
@@ -44,7 +46,7 @@ export default function DrivePage() {
         intro="A branded mobile gaming and tech lab for schools, community days, and celebrations across the Twin Cities."
       >
         <Link
-          href="#organisations"
+          href="#availability"
           className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
         >
           Check availability
@@ -57,24 +59,28 @@ export default function DrivePage() {
         </Link>
       </PageHeader>
 
-      <section className="mx-auto max-w-[1296px] px-5 pt-12 lg:px-[clamp(20px,5vw,72px)]">
+      <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 pt-12 lg:px-[clamp(20px,5vw,72px)]">
         <div className="grid gap-4 sm:grid-cols-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/drive/drive-01.jpg"
-            alt="The wrapped DYGI Drive truck"
+          <Image
+            src="/photos/drive-racing.jpg"
+            alt="A young person racing at a DYGI Drive event with a mentor beside them"
+            width={2200}
+            height={1467}
+            sizes="(max-width: 640px) 100vw, 50vw"
             className="cut aspect-video w-full object-cover"
           />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/drive/drive-02.jpg"
-            alt="Inside the Drive: gaming chairs under hexagon lights"
+          <Image
+            src="/photos/drive-arcade.jpg"
+            alt="Inside the DYGI Drive: an arcade cabinet and gaming stations"
+            width={2200}
+            height={1467}
+            sizes="(max-width: 640px) 100vw, 50vw"
             className="cut aspect-video w-full object-cover"
           />
         </div>
       </section>
 
-      <section aria-labelledby="availability" className="mx-auto max-w-6xl px-4 py-16">
+      <section aria-labelledby="availability" className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
         <h2 id="availability" className="font-display text-2xl uppercase">
           Packages & availability
         </h2>
@@ -86,10 +92,10 @@ export default function DrivePage() {
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
-              href="/contact-dygi/business"
+              href="#quote"
               className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
             >
-              Send an inquiry
+              Request a quote
             </Link>
             <Link
               href="/events"
@@ -115,30 +121,42 @@ export default function DrivePage() {
         aria-labelledby="organisations-heading"
         className="border-y border-line bg-line/20"
       >
-        <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 id="organisations-heading" className="font-display text-2xl uppercase">
-            For schools & organisations
-          </h2>
-          <p className="mt-2 max-w-2xl text-muted">
-            Booking for a class, a club, or a community day? We quote by date, headcount, and venue,
-            and we can build the session around a curriculum goal.
-          </p>
-          <ul className="mt-6 grid gap-3 text-muted sm:grid-cols-2">
-            <li>• Confirmed availability and staffing</li>
-            <li>• Deposit and invoice for purchase orders</li>
-            <li>• Travel and setup included in the quote</li>
-            <li>• Optional curriculum tie-in</li>
-          </ul>
-          <Link
-            href="/contact-dygi/business"
-            className="mt-8 inline-block cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
-          >
-            Request a quote
-          </Link>
+        <div className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <h2 id="organisations-heading" className="font-display text-2xl uppercase">
+                For schools & organisations
+              </h2>
+              <p className="mt-2 text-muted">
+                Booking for a class, a club, or a community day? We quote by date, headcount, and
+                venue, and we can build the session around a curriculum goal.
+              </p>
+              <ul className="mt-6 space-y-3 text-muted">
+                <li>• Confirmed availability and staffing</li>
+                <li>• Deposit and invoice for purchase orders</li>
+                <li>• Travel and setup included in the quote</li>
+                <li>• Optional curriculum tie-in</li>
+              </ul>
+              <p className="mt-6 text-sm text-muted">
+                No self-serve checkout yet: every booking starts with a conversation so we can
+                confirm the right setup.
+              </p>
+            </div>
+
+            <div id="quote" className="cut border border-line bg-panel p-6 sm:p-8">
+              <h3 className="font-display text-2xl uppercase leading-none">Request a quote</h3>
+              <p className="mt-2 text-sm text-muted">
+                Tell us the date, venue and group. We will confirm availability and send a quote.
+              </p>
+              <div className="mt-6">
+                <DriveQuoteForm />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="faq" className="mx-auto max-w-6xl px-4 py-16">
+      <section aria-labelledby="faq" className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
         <h2 id="faq" className="font-display text-2xl uppercase">
           Frequently asked questions
         </h2>
@@ -160,8 +178,8 @@ export default function DrivePage() {
       <CtaBand
         title="Bring the Drive to your community"
         body="Tell us your date and we will confirm availability and pricing."
-        primaryHref="/contact-dygi/business"
-        primaryLabel="Send an inquiry"
+        primaryHref="#quote"
+        primaryLabel="Get a quote"
         secondaryHref="/get-involved"
         secondaryLabel="Sponsor the Drive"
       />

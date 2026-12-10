@@ -30,7 +30,7 @@ export default function OnlineProgramsPage() {
   return (
     <>
       <section className="bg-panel px-5 pb-16 pt-20 lg:px-[clamp(20px,5vw,72px)] lg:pb-20 lg:pt-24">
-        <div className="mx-auto max-w-[1296px]">
+        <div className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px]">
           <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent-ink">Programs</p>
           <h1 className="mt-4 max-w-[820px] font-display text-[48px] uppercase leading-[0.95] lg:text-[clamp(52px,6vw,88px)]">
             Three free programs, in your pocket
@@ -56,7 +56,7 @@ export default function OnlineProgramsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1296px] px-5 py-16 lg:px-[clamp(20px,5vw,72px)] lg:py-20">
+      <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 py-16 lg:px-[clamp(20px,5vw,72px)] lg:py-20">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {courses.map((course) => (
             <li key={course.name} className="cut border border-line bg-panel p-6">

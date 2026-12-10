@@ -27,25 +27,25 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur">
-      <div className="mx-auto flex max-w-[1296px] flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4 lg:px-[clamp(20px,5vw,72px)]">
+      <div className="flex min-h-[72px] w-full flex-wrap items-center gap-x-6 gap-y-3 px-5 py-3 lg:px-[clamp(20px,3vw,64px)] 2xl:min-h-[80px]">
         <Link href="/" aria-label="DYGI home" className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/logo-horizontal-inverted.svg"
+            src="/brand/logo-horizontal-solid-wordmark.svg"
             alt="DYGI"
-            className="logo-on-dark h-[34px] w-auto"
+            className="logo-on-dark block h-10 w-auto 2xl:h-11"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/logo-horizontal.svg"
+            src="/brand/logo-horizontal-solid-wordmark-light.svg"
             alt="DYGI"
-            className="logo-on-light h-[34px] w-auto"
+            className="logo-on-light block h-10 w-auto 2xl:h-11"
           />
         </Link>
 
         <nav
           aria-label="Main"
-          className="ml-auto hidden items-center gap-7 font-label text-[15px] font-medium uppercase tracking-[0.04em] lg:flex"
+          className="hidden flex-1 items-center justify-center gap-4 font-label text-[15px] font-medium uppercase tracking-[0.04em] lg:flex xl:gap-7 2xl:text-[16px]"
         >
           {nav.map((item) => (
             <Link
@@ -59,13 +59,19 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto hidden items-center gap-3 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3 lg:flex">
           <ThemeToggle />
           <Link
             href="/contact-dygi"
+            className="hidden font-label text-[13px] uppercase tracking-[0.06em] text-ink/70 transition-colors hover:text-accent-ink xl:inline-flex"
+          >
+            Contact
+          </Link>
+          <Link
+            href="/dygi-drive"
             className="cut bg-accent px-6 py-3 font-label text-[15px] font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
           >
-            Contact us
+            Book the Drive
           </Link>
         </div>
 
@@ -108,9 +114,16 @@ export function SiteHeader() {
               <ThemeToggle />
             </div>
             <Link
-              href="/contact-dygi"
+              href="/dygi-drive"
               onClick={() => setOpen(false)}
               className="cut mt-3 flex min-h-12 items-center justify-center bg-accent px-6 py-3 font-label text-sm font-bold uppercase tracking-[0.06em] text-[#0B0B0C]"
+            >
+              Book the Drive
+            </Link>
+            <Link
+              href="/contact-dygi"
+              onClick={() => setOpen(false)}
+              className="mt-2 flex min-h-11 items-center justify-center border border-line px-6 py-3 font-label text-sm font-bold uppercase tracking-[0.06em] text-ink"
             >
               Contact us
             </Link>

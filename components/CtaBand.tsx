@@ -20,9 +20,9 @@ export function CtaBand({
   secondaryLabel?: string;
 }) {
   return (
-    <section className="mx-auto max-w-[1296px] px-5 pb-20 lg:px-[clamp(20px,5vw,72px)]">
-      <div className="cut bg-panel p-8">
-        <h2 className="font-display text-3xl uppercase leading-none">{title}</h2>
+    <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 pb-20 lg:px-[clamp(20px,5vw,72px)]">
+      <div className="cut bg-panel p-8 2xl:p-10">
+        <h2 className="font-display text-3xl uppercase leading-none 2xl:text-4xl">{title}</h2>
         <p className="mt-3 max-w-2xl text-ink/75">{body}</p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link

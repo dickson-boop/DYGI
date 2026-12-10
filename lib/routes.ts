@@ -25,6 +25,7 @@ export const publicRoutes: SiteRoute[] = [
   { href: '/partner', label: 'Partner with us' },
   { href: '/newsletter', label: 'News and updates' },
   { href: '/events', label: 'Events' },
+  { href: '/events/state-fair', label: 'Minnesota State Fair' },
   { href: '/donate', label: 'Donate' },
   { href: '/contact-dygi', label: 'Contact us' },
   { href: '/contact-dygi/business', label: 'Business & partnerships' },

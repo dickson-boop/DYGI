@@ -23,7 +23,7 @@ export default function HubPage() {
   return (
     <>
       <section className="bg-[linear-gradient(120deg,#0B2433_0%,#0B0B0C_70%)] px-5 pb-16 pt-20 lg:px-[clamp(20px,5vw,72px)] lg:pb-24 lg:pt-28">
-        <div className="mx-auto max-w-[1296px]">
+        <div className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px]">
           <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent">
             DYGI Hub · YWCA St. Paul · with Velocity
           </p>
@@ -51,7 +51,7 @@ export default function HubPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1296px] px-5 py-16 lg:px-[clamp(20px,5vw,72px)] lg:py-20">
+      <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 py-16 lg:px-[clamp(20px,5vw,72px)] lg:py-20">
         <h2 className="font-display text-3xl uppercase lg:text-[44px]">Take the tour</h2>
         <div className="cut mt-6 overflow-hidden border border-[#1F4A62]">
           <YouTubeFacade
@@ -62,7 +62,7 @@ export default function HubPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1296px] px-5 pb-20 lg:px-[clamp(20px,5vw,72px)]">
+      <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 pb-20 lg:px-[clamp(20px,5vw,72px)]">
         <h2 className="font-display text-3xl uppercase lg:text-[44px]">The rooms</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rooms.map((room) => (

@@ -24,7 +24,7 @@ export default async function AcademiesPage() {
         intro="Multi-week programs in partner community spaces, built around the games youth already love."
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
         <ProgramList
           programs={programs}
           emptyMessage="Academy dates for the next term are being confirmed. Register your interest and we will contact you first."
