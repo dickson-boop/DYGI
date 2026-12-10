@@ -57,7 +57,7 @@ export function ContactForm({ variant }: { variant: Variant }) {
         <p className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink">
           Message sent
         </p>
-        <h2 className="mt-3 font-display text-2xl uppercase leading-none">Thanks — we have it</h2>
+        <h2 className="mt-3 font-label text-2xl font-semibold uppercase leading-none">Thanks — we have it</h2>
         <p className="mt-3 text-ink/75">{message}</p>
         <a
           href="mailto:hello@dygi.org"

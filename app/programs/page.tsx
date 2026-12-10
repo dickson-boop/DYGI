@@ -39,7 +39,7 @@ export default async function ProgramsPage() {
       </PageHeader>
 
       <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
-        <h2 className="font-display text-2xl uppercase">All programs</h2>
+        <h2 className="font-label text-2xl font-semibold uppercase">All programs</h2>
         <div className="mt-6">
           <ProgramList
             programs={programs}
@@ -52,7 +52,7 @@ export default async function ProgramsPage() {
             href="/programs/academies"
             className="cut border border-line p-6 transition hover:shadow-card"
           >
-            <h3 className="font-display text-lg uppercase">Academies</h3>
+            <h3 className="font-label text-lg font-semibold uppercase">Academies</h3>
             <p className="mt-2 text-sm text-muted">
               Multi-week programs in partner community spaces, built around games youth already love.
             </p>
@@ -61,7 +61,7 @@ export default async function ProgramsPage() {
             href="/programs/bootcamps"
             className="cut border border-line p-6 transition hover:shadow-card"
           >
-            <h3 className="font-display text-lg uppercase">Bootcamps</h3>
+            <h3 className="font-label text-lg font-semibold uppercase">Bootcamps</h3>
             <p className="mt-2 text-sm text-muted">
               Focused intensives that take a skill from zero to demonstrable in a short window.
             </p>

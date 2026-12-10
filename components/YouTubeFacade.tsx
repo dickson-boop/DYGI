@@ -51,7 +51,7 @@ export function YouTubeFacade({
         </svg>
       </span>
       <span className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 bg-gradient-to-t from-[#06141C] to-transparent p-5">
-        <span className="font-display text-2xl uppercase text-on-dark">{title}</span>
+        <span className="font-label text-2xl font-semibold uppercase text-on-dark">{title}</span>
         {meta ? (
           <span className="font-label text-sm tracking-[0.06em] text-on-dark/70">{meta}</span>
         ) : null}

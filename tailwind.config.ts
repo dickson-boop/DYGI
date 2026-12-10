@@ -26,8 +26,22 @@ const config: Config = {
         on: {
           dark: 'rgb(var(--on-dark) / <alpha-value>)',
         },
-        navy: 'rgb(var(--navy) / <alpha-value>)',
-        cream: 'rgb(var(--cream) / <alpha-value>)',
+        navy: {
+          DEFAULT: 'rgb(var(--navy) / <alpha-value>)',
+          950: '#06141C',
+          900: '#0B2433',
+          800: '#033047',
+          700: '#0B3A52',
+          600: '#14506B',
+        },
+        cream: {
+          DEFAULT: 'rgb(var(--cream) / <alpha-value>)',
+          100: '#F4F1EA',
+          200: '#EFEADF',
+          300: '#E8E3D8',
+          400: '#D6D0C4',
+          500: '#B8B2A7',
+        },
         link: 'rgb(var(--link) / <alpha-value>)',
         sky: '#219EBC',
         teal: '#3CBDB4',
@@ -38,6 +52,12 @@ const config: Config = {
         orange: {
           DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
           dark: 'rgb(var(--accent-hover) / <alpha-value>)',
+          900: '#7A3A00',
+          700: '#B45A00',
+          600: '#E07800',
+          500: '#FB8500',
+          400: '#FFA23A',
+          300: '#FFC078',
         },
       },
       fontFamily: {

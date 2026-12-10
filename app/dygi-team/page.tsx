@@ -80,7 +80,7 @@ export default async function TeamPage() {
                 <div className="aspect-[3/4] w-full bg-[#173A4F]" aria-hidden="true" />
               )}
               <div className="p-5">
-                <h3 className="font-display text-xl uppercase leading-none">{member.name}</h3>
+                <h3 className="font-label text-xl font-semibold uppercase leading-none">{member.name}</h3>
                 {member.role ? <p className="mt-1 text-sm text-ink/70">{member.role}</p> : null}
               </div>
             </li>
@@ -88,7 +88,7 @@ export default async function TeamPage() {
         </ul>
 
         <div className="mt-16">
-          <h2 className="font-display text-2xl uppercase">Board of advisors</h2>
+          <h2 className="font-label text-2xl font-semibold uppercase">Board of advisors</h2>
           <ul className="mt-4 space-y-2 text-muted">
             {advisors.map((advisor) => (
               <li key={advisor}>{advisor}</li>

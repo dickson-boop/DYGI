@@ -63,7 +63,7 @@ export default function OnlineProgramsPage() {
               <p className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink">
                 {course.tag}
               </p>
-              <h2 className="mt-3 font-display text-2xl uppercase leading-none">{course.name}</h2>
+              <h2 className="mt-3 font-label text-2xl font-semibold uppercase leading-none">{course.name}</h2>
               <p className="mt-3 text-base leading-relaxed text-ink/75">{course.body}</p>
             </li>
           ))}

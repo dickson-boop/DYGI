@@ -74,7 +74,7 @@ export function DriveQuoteForm() {
         <p className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink">
           Request received
         </p>
-        <h3 className="mt-3 font-display text-2xl uppercase leading-none">We have your request</h3>
+        <h3 className="mt-3 font-label text-2xl font-semibold uppercase leading-none">We have your request</h3>
         <p className="mt-3 text-ink/75">{message}</p>
         <a
           href="mailto:hello@dygi.org"

@@ -51,7 +51,7 @@ export default function AppPage() {
             <YouTubeFacade id="zEWTglRQLQw" title="DYGI Mobile App" meta="1:24" />
           </div>
           <div>
-            <h2 className="font-display text-2xl uppercase">What you get</h2>
+            <h2 className="font-label text-2xl font-semibold uppercase">What you get</h2>
             <ul className="mt-3 space-y-2 text-muted">
               <li>• Achievements, skills and certifications in one portfolio</li>
               <li>• Courses in cybersecurity, web development and design</li>
@@ -59,7 +59,7 @@ export default function AppPage() {
               <li>• Event announcements and reminders from partner sites</li>
             </ul>
 
-            <h2 className="mt-8 font-display text-2xl uppercase">Get the app</h2>
+            <h2 className="mt-8 font-label text-2xl font-semibold uppercase">Get the app</h2>
             <p className="mt-2 text-muted">
               Free to download. Available now for iPhone and Android.
             </p>
@@ -75,7 +75,7 @@ export default function AppPage() {
                   <span className="block font-label text-[10px] uppercase tracking-[0.12em]">
                     Download on the
                   </span>
-                  <span className="block font-display text-lg uppercase leading-none">App Store</span>
+                  <span className="block font-label text-lg font-semibold uppercase leading-none">App Store</span>
                 </span>
               </a>
               <a
@@ -89,7 +89,7 @@ export default function AppPage() {
                   <span className="block font-label text-[10px] uppercase tracking-[0.12em]">
                     Get it on
                   </span>
-                  <span className="block font-display text-lg uppercase leading-none">Google Play</span>
+                  <span className="block font-label text-lg font-semibold uppercase leading-none">Google Play</span>
                 </span>
               </a>
             </div>

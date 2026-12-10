@@ -31,7 +31,7 @@ export default async function NewsPage() {
             {posts.map((post) => (
               <li key={post._id} className="py-6">
                 <article>
-                  <h2 className="font-display text-xl uppercase">
+                  <h2 className="font-label text-xl font-semibold uppercase">
                     <Link href={`/newsletter/${post.slug}`} className="hover:underline">
                       {post.title}
                     </Link>
@@ -47,7 +47,7 @@ export default async function NewsPage() {
           </ul>
         ) : (
           <div className="cut border border-line p-8">
-            <h2 className="font-display text-xl uppercase">Stories are on their way</h2>
+            <h2 className="font-label text-xl font-semibold uppercase">Stories are on their way</h2>
             <p className="mt-2 max-w-xl text-muted">
               We are migrating our archive. In the meantime, follow along on social or get in touch —
               we are happy to share what we are working on.

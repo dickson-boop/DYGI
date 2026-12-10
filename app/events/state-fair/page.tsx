@@ -50,7 +50,7 @@ export default function StateFairPage() {
             <p className="font-label text-xs uppercase tracking-[0.12em] text-accent-ink">
               2026 recap
             </p>
-            <h2 className="mt-2 font-display text-3xl uppercase leading-none">
+            <h2 className="mt-2 font-label text-2xl font-semibold uppercase leading-none lg:text-3xl">
               Gaming, learning and a lot of first conversations
             </h2>
             <p className="mt-4 text-muted">
@@ -77,7 +77,7 @@ export default function StateFairPage() {
             <p className="font-label text-xs uppercase tracking-[0.12em] text-accent-ink">
               Volunteers
             </p>
-            <h2 className="mt-2 font-display text-3xl uppercase leading-none">
+            <h2 className="mt-2 font-label text-2xl font-semibold uppercase leading-none lg:text-3xl">
               Next year starts here
             </h2>
             <p className="mt-4 text-muted">

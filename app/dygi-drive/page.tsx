@@ -81,7 +81,7 @@ export default function DrivePage() {
       </section>
 
       <section aria-labelledby="availability" className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
-        <h2 id="availability" className="font-display text-2xl uppercase">
+        <h2 id="availability" className="font-label text-2xl font-semibold uppercase">
           Packages & availability
         </h2>
         <div className="mt-6 cut border border-line p-8">
@@ -109,7 +109,7 @@ export default function DrivePage() {
         <div className="mt-12 grid gap-6 sm:grid-cols-3">
           {steps.map((step) => (
             <div key={step.title} className="cut border border-line p-6">
-              <h3 className="font-display text-lg uppercase">{step.title}</h3>
+              <h3 className="font-label text-lg font-semibold uppercase">{step.title}</h3>
               <p className="mt-2 text-sm text-muted">{step.body}</p>
             </div>
           ))}
@@ -124,7 +124,7 @@ export default function DrivePage() {
         <div className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
-              <h2 id="organisations-heading" className="font-display text-2xl uppercase">
+              <h2 id="organisations-heading" className="font-label text-2xl font-semibold uppercase">
                 For schools & organisations
               </h2>
               <p className="mt-2 text-muted">
@@ -144,7 +144,7 @@ export default function DrivePage() {
             </div>
 
             <div id="quote" className="cut border border-line bg-panel p-6 sm:p-8">
-              <h3 className="font-display text-2xl uppercase leading-none">Request a quote</h3>
+              <h3 className="font-label text-2xl font-semibold uppercase leading-none">Request a quote</h3>
               <p className="mt-2 text-sm text-muted">
                 Tell us the date, venue and group. We will confirm availability and send a quote.
               </p>
@@ -157,7 +157,7 @@ export default function DrivePage() {
       </section>
 
       <section aria-labelledby="faq" className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
-        <h2 id="faq" className="font-display text-2xl uppercase">
+        <h2 id="faq" className="font-label text-2xl font-semibold uppercase">
           Frequently asked questions
         </h2>
         <div className="mt-6 divide-y divide-line border-y border-line">

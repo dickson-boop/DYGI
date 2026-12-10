@@ -65,7 +65,7 @@ export function VolunteerForm() {
         <p className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink">
           Interest received
         </p>
-        <h3 className="mt-3 font-display text-2xl uppercase leading-none">You’re on the list</h3>
+        <h3 className="mt-3 font-label text-2xl font-semibold uppercase leading-none">You’re on the list</h3>
         <p className="mt-3 text-ink/75">{message}</p>
         <a
           href="mailto:hello@dygi.org"

@@ -40,7 +40,7 @@ export default async function AboutPage() {
       <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
         <div className="grid gap-10 md:grid-cols-2">
           <div>
-            <h2 className="font-display text-2xl uppercase">The case for change</h2>
+            <h2 className="font-label text-2xl font-semibold uppercase">The case for change</h2>
             <p className="mt-3 text-muted">
               Talented young people are kept out of tech by obstacles that have nothing to do with
               ability — access to equipment, mentorship, and industry connections. DYGI closes that
@@ -53,7 +53,7 @@ export default async function AboutPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-2xl uppercase">How we work</h2>
+            <h2 className="font-label text-2xl font-semibold uppercase">How we work</h2>
             <ul className="mt-3 space-y-3 text-muted">
               <li>
                 <strong className="text-ink">Gamified learning.</strong> We turn technical skills into

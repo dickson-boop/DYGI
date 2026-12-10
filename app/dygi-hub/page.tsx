@@ -52,7 +52,7 @@ export default function HubPage() {
       </section>
 
       <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 py-16 lg:px-[clamp(20px,5vw,72px)] lg:py-20">
-        <h2 className="font-display text-3xl uppercase lg:text-[44px]">Take the tour</h2>
+        <h2 className="font-label text-2xl font-semibold uppercase lg:text-[40px]">Take the tour</h2>
         <div className="cut mt-6 overflow-hidden border border-[#1F4A62]">
           <YouTubeFacade
             id="7CHo5BF6988"
@@ -63,7 +63,7 @@ export default function HubPage() {
       </section>
 
       <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 pb-20 lg:px-[clamp(20px,5vw,72px)]">
-        <h2 className="font-display text-3xl uppercase lg:text-[44px]">The rooms</h2>
+        <h2 className="font-label text-2xl font-semibold uppercase lg:text-[40px]">The rooms</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rooms.map((room) => (
             <li key={room.name} className="cut relative aspect-[4/3] overflow-hidden bg-panel">
@@ -74,7 +74,7 @@ export default function HubPage() {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="object-cover"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0B0C] to-transparent p-4 font-display text-xl uppercase text-on-dark">
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0B0C] to-transparent p-4 font-label text-xl font-semibold uppercase text-on-dark">
                 {room.name}
               </span>
             </li>

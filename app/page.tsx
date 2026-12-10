@@ -123,7 +123,11 @@ export default async function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-y-0 left-0 hidden w-[66%] bg-[#0B0B0C]/95 lg:block lg:[clip-path:polygon(0_0,100%_0,86%_100%,0_100%)] xl:w-[58%]"
+          className="absolute inset-y-0 left-0 hidden w-[66%] bg-[linear-gradient(135deg,rgba(6,20,28,0.97)_0%,rgba(11,11,12,0.95)_55%,rgba(3,48,71,0.92)_100%)] lg:block lg:[clip-path:polygon(0_0,100%_0,86%_100%,0_100%)] xl:w-[58%]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-36 right-[-6%] hidden h-[420px] w-[420px] rounded-full bg-accent/15 blur-[120px] lg:block"
         />
 
         <div className="relative mx-auto w-full max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 pb-16 lg:px-[clamp(20px,5vw,72px)] lg:pb-24">
@@ -143,7 +147,7 @@ export default async function HomePage() {
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
                 href="/dygi-drive"
-                className="cut bg-accent px-7 py-4 font-label text-[15px] font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
+                className="cut bg-[linear-gradient(135deg,#FB8500_0%,#FFA23A_100%)] px-7 py-4 font-label text-[15px] font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-[filter] hover:brightness-105"
               >
                 Book the DYGI Drive
               </Link>
@@ -168,7 +172,7 @@ export default async function HomePage() {
       {/* WHO IT'S FOR — 01 / 02 / 03 */}
       <section
         aria-label="Who DYGI is for"
-        className="reveal mx-auto grid max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] border-b border-line px-5 py-14 sm:grid-cols-3 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
+        className="reveal mx-auto grid max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] border-b border-line bg-[radial-gradient(circle_at_15%_0%,#0B2433_0%,#0B0B0C_45%)] px-5 py-14 sm:grid-cols-3 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
       >
         {audiences.map((a, index) => (
           <Link
@@ -183,7 +187,7 @@ export default async function HomePage() {
             <span className="font-label text-[15px] uppercase tracking-[0.08em] text-accent-ink">
               {a.n} / {a.label}
             </span>
-            <h2 className="mt-3 font-display text-3xl uppercase leading-none lg:text-[40px]">
+            <h2 className="mt-3 font-label text-3xl font-semibold uppercase leading-[0.95] lg:text-[40px]">
               {a.title}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ink/70">{a.body}</p>
@@ -210,7 +214,7 @@ export default async function HomePage() {
                 key={m.key}
                 className={`pt-7 ${index > 0 ? 'border-l border-line pl-5' : 'pr-5'}`}
               >
-                <p className="font-display text-5xl leading-none text-accent-ink lg:text-[72px] uppercase">
+                <p className="bg-[linear-gradient(135deg,#FB8500_0%,#FFC078_100%)] bg-clip-text font-display text-5xl uppercase leading-none text-transparent lg:text-[72px]">
                   {m.value}
                 </p>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink/80">{m.label}</p>
@@ -224,14 +228,14 @@ export default async function HomePage() {
           )}
         </div>
 
-        <figure className="cut min-w-0 flex-1 basis-[420px] bg-panel p-9">
+        <figure className="cut min-w-0 flex-1 basis-[420px] border border-[#1F4A62] bg-[linear-gradient(145deg,#0B2433_0%,#06141C_100%)] p-9">
           <span
             aria-hidden="true"
             className="float-right font-display text-[120px] leading-[0.6] text-accent/35 uppercase"
           >
             ”
           </span>
-          <blockquote className="font-display text-2xl uppercase leading-[1.15] lg:text-[32px]">
+          <blockquote className="font-sans text-2xl font-medium leading-relaxed lg:text-[30px]">
             A young person’s own words about what DYGI changed for them.
           </blockquote>
           <figcaption className="mt-6 flex items-center gap-4">
@@ -245,7 +249,7 @@ export default async function HomePage() {
       </section>
 
       {/* DYGI DRIVE — orange band with truck + interior */}
-      <section id="drive" className="bg-accent px-5 py-20 text-[#0B0B0C] lg:px-[clamp(20px,5vw,72px)] lg:py-24">
+      <section id="drive" className="relative overflow-hidden bg-[linear-gradient(135deg,#FB8500_0%,#FFA23A_48%,#E07800_100%)] px-5 py-20 text-[#0B0B0C] lg:px-[clamp(20px,5vw,72px)] lg:py-24">
         <div className="mx-auto flex max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] flex-wrap items-center gap-14">
           <div className="relative min-w-0 flex-1 basis-[520px]">
             <Image
@@ -267,7 +271,7 @@ export default async function HomePage() {
           </div>
           <div className="min-w-0 flex-1 basis-[400px]">
             <p className="font-label text-[15px] font-bold uppercase tracking-[0.18em]">DYGI Drive</p>
-            <h2 className="mt-3 font-display text-[44px] uppercase leading-[0.95] lg:text-[clamp(48px,5vw,76px)]">
+            <h2 className="mt-3 font-label text-[44px] font-semibold uppercase leading-[0.95] lg:text-[clamp(48px,5vw,76px)]">
               The gaming lab that comes to you
             </h2>
             <p className="mt-5 max-w-[520px] text-lg leading-relaxed">
@@ -309,7 +313,7 @@ export default async function HomePage() {
       {/* DYGI HUB — YWCA St. Paul + Velocity, drifting hexagons */}
       <section
         id="hub"
-        className="reveal relative overflow-hidden bg-canvas px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-28"
+        className="reveal relative overflow-hidden bg-[radial-gradient(circle_at_85%_0%,#0B3A52_0%,#0B0B0C_55%)] px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-28"
       >
         <svg
           aria-hidden="true"
@@ -339,7 +343,7 @@ export default async function HomePage() {
               <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent-ink">
                 DYGI Hub · YWCA St. Paul · with Velocity
               </p>
-              <h2 className="mt-3 font-display text-[44px] uppercase leading-[0.95] lg:text-[clamp(52px,6vw,88px)]">
+              <h2 className="mt-3 font-label text-[44px] font-semibold uppercase leading-[0.95] lg:text-[clamp(52px,6vw,88px)]">
                 Step inside the new <span className="text-accent">Tech Hub</span>
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-ink/80">
@@ -369,9 +373,9 @@ export default async function HomePage() {
       </section>
 
       {/* WATCH DYGI — horizontal row of facades */}
-      <section aria-label="Watch DYGI" className="reveal overflow-hidden bg-deep py-16 lg:py-20">
+      <section aria-label="Watch DYGI" className="reveal overflow-hidden bg-[linear-gradient(180deg,#0B2433_0%,#0B0B0C_100%)] py-16 lg:py-20">
         <div className="mx-auto mb-7 flex max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] flex-wrap items-end justify-between gap-4 px-5 lg:px-[clamp(20px,5vw,72px)]">
-          <h2 className="font-display text-4xl uppercase leading-none lg:text-[48px]">
+          <h2 className="font-label text-3xl font-semibold uppercase leading-none lg:text-[42px]">
             Watch DYGI in action
           </h2>
           <a
@@ -397,7 +401,7 @@ export default async function HomePage() {
       {/* TEAM — hover/focus swaps full body → headshot */}
       <section className="reveal mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-28">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-          <h2 className="font-display text-[44px] uppercase leading-none lg:text-[64px]">
+          <h2 className="font-label text-[44px] font-semibold uppercase leading-none lg:text-[60px]">
             Meet the team
           </h2>
           <p className="font-label text-sm uppercase tracking-[0.06em] text-muted">
@@ -426,7 +430,7 @@ export default async function HomePage() {
                 className="object-cover scale-105 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-within:scale-100 group-focus-within:opacity-100"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0B0C] via-[#0B0B0C]/70 to-transparent p-4 text-on-dark">
-                <h3 className="font-display text-xl uppercase leading-none lg:text-[26px]">
+                <h3 className="font-label text-lg font-semibold uppercase leading-none lg:text-[22px]">
                   {person.name}
                 </h3>
                 <p className="mt-1 text-sm text-on-dark/75">{person.role}</p>
@@ -444,7 +448,7 @@ export default async function HomePage() {
         <div className="mx-auto flex max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] flex-wrap gap-12">
           <div className="min-w-0 flex-1 basis-[360px]">
             <p className="font-label text-[15px] uppercase tracking-[0.18em] text-accent-ink">Locations</p>
-            <h2 className="mt-3 font-display text-[44px] uppercase leading-none lg:text-[64px]">
+            <h2 className="mt-3 font-label text-[44px] font-semibold uppercase leading-none lg:text-[60px]">
               Find DYGI near you
             </h2>
             <div className="mt-7 space-y-3">
@@ -509,18 +513,18 @@ export default async function HomePage() {
       </section>
 
       {/* SPONSORS — cream band with marquee + tracks */}
-      <section aria-label="Sponsors" className="reveal overflow-hidden bg-cream py-20 text-[#0B0B0C] lg:py-24">
+      <section aria-label="Sponsors" className="reveal overflow-hidden bg-[linear-gradient(135deg,#F4F1EA_0%,#EFEADF_50%,#E8E3D8_100%)] py-20 text-[#0B0B0C] lg:py-24">
         <div className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)]">
           <p className="font-label text-[15px] font-bold uppercase tracking-[0.18em] text-[#033047]">
             Our sponsors
           </p>
-          <h2 className="mt-3 font-display text-[40px] uppercase leading-none lg:text-[clamp(44px,5vw,72px)]">
+          <h2 className="mt-3 font-label text-[40px] font-semibold uppercase leading-none lg:text-[clamp(44px,5vw,72px)]">
             Powered by people who believe in them
           </h2>
         </div>
 
         <div className="my-12 overflow-hidden border-y border-[#D6D0C4] py-7">
-          <div className="flex w-max animate-marquee gap-[72px] whitespace-nowrap font-display text-[28px] uppercase text-[#4A5A63] lg:text-[34px]">
+          <div className="flex w-max animate-marquee gap-[72px] whitespace-nowrap font-label text-[26px] font-medium uppercase text-[#4A5A63] lg:text-[32px]">
             {[...sponsorNames, ...sponsorNames].map((name, index) => (
               <span key={`${name}-${index}`} aria-hidden={index >= sponsorNames.length}>
                 {name}
@@ -534,7 +538,7 @@ export default async function HomePage() {
             {sponsorTracks.map((track) => (
               <div
                 key={track.name}
-                className="cut border border-[#D6D0C4] bg-white p-6 text-[#0B0B0C]"
+                className="cut border border-[#D6D0C4] bg-white p-6 text-[#0B0B0C] transition-colors hover:border-[#FB8500] hover:bg-[#FFFBF4]"
               >
                 <p className="font-label text-sm font-bold uppercase tracking-[0.1em]">
                   {track.name}
@@ -560,7 +564,7 @@ export default async function HomePage() {
       {/* LET'S TALK */}
       <section
         id="contact"
-        className="reveal relative overflow-hidden border-t border-line bg-canvas px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
+        className="reveal relative overflow-hidden border-t border-line bg-[radial-gradient(circle_at_85%_45%,#2A1608_0%,#0B0B0C_42%)] px-5 py-20 lg:px-[clamp(20px,5vw,72px)] lg:py-24"
       >
         <div aria-hidden="true" className="absolute right-0 top-0 hidden h-full w-[42%] lg:block">
           <Image
@@ -601,22 +605,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* CHAT ASSISTANT — placeholder panel per the brief */}
-      <aside
-        aria-label="Chat with DYGI"
-        className="cut fixed bottom-24 right-5 z-30 hidden w-[300px] bg-cream p-5 text-[#0B0B0C] shadow-card lg:bottom-7 lg:right-7 lg:block"
-      >
-        <p className="font-label text-[13px] font-bold uppercase tracking-[0.08em] text-[#033047]">
-          DYGI Assistant
-        </p>
-        <p className="mt-2 text-[15px] leading-relaxed">
-          Hi there! Ask me about programs, the Drive, or how to get involved.
-        </p>
+      {/* CHAT ASSISTANT — compact launcher, no content overlap */}
+      <aside aria-label="Chat with DYGI" className="fixed bottom-24 right-5 z-30 hidden lg:bottom-7 lg:right-7 lg:block">
         <Link
           href="/contact-dygi"
-          className="mt-3 flex min-h-11 w-full items-center justify-center bg-accent font-label text-sm font-bold uppercase tracking-[0.06em] text-[#0B0B0C]"
+          className="cut flex min-h-12 items-center gap-3 bg-cream px-5 py-3 text-[#0B0B0C] shadow-card transition-colors hover:bg-white"
         >
-          Start a chat
+          <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
+          <span className="font-label text-[13px] font-bold uppercase tracking-[0.08em]">
+            Ask DYGI
+          </span>
         </Link>
       </aside>
 

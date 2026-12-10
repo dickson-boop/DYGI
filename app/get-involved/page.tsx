@@ -77,7 +77,7 @@ export default async function SponsorsPage() {
       </PageHeader>
 
       <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
-        <h2 className="font-display text-2xl uppercase">Sponsor benefits</h2>
+        <h2 className="font-label text-2xl font-semibold uppercase">Sponsor benefits</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
           {benefits.map((benefit) => (
             <li key={benefit.title} className="cut border border-line p-6">
@@ -90,7 +90,7 @@ export default async function SponsorsPage() {
 
       <section id="sponsor" className="border-y border-line bg-line/20">
         <div className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
-          <h2 className="font-display text-2xl uppercase">Sponsorship tracks</h2>
+          <h2 className="font-label text-2xl font-semibold uppercase">Sponsorship tracks</h2>
           <p className="mt-2 max-w-2xl text-muted">
             Packages are tailored by player, program, event or community partnership. Request the
             current sponsor pack and we will match the level to your goals.
@@ -98,7 +98,7 @@ export default async function SponsorsPage() {
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {tracks.map((track) => (
               <div key={track.name} className="cut border border-line bg-panel p-6">
-                <h3 className="font-display text-xl uppercase leading-none">{track.name}</h3>
+                <h3 className="font-label text-xl font-semibold uppercase leading-none">{track.name}</h3>
                 <p className="mt-2 text-sm text-muted">{track.detail}</p>
               </div>
             ))}
@@ -121,7 +121,7 @@ export default async function SponsorsPage() {
       </section>
 
       <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
-        <h2 className="font-display text-2xl uppercase">Current sponsors</h2>
+        <h2 className="font-label text-2xl font-semibold uppercase">Current sponsors</h2>
         {sponsors.length > 0 ? (
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {sponsors.map((sponsor) => (

@@ -42,7 +42,7 @@ export default function VolunteerPage() {
       </PageHeader>
 
       <section className="mx-auto max-w-[1296px] xl:max-w-[1440px] 2xl:max-w-[1728px] min-[2200px]:max-w-[2000px] px-5 lg:px-[clamp(20px,5vw,72px)] py-16">
-        <h2 className="font-display text-2xl uppercase">Where we need help</h2>
+        <h2 className="font-label text-2xl font-semibold uppercase">Where we need help</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {roles.map((role) => (
             <li key={role.title} className="cut border border-line p-6">
@@ -53,7 +53,7 @@ export default function VolunteerPage() {
         </ul>
 
         <div className="mt-10 cut border border-line bg-line/20 p-6">
-          <h2 className="font-display text-lg uppercase">How to apply</h2>
+          <h2 className="font-label text-lg font-semibold uppercase">How to apply</h2>
           <p className="mt-2 max-w-2xl text-muted">
             Applications open at launch. Until the form is live, email us with the role you are
             interested in and a line about your experience — we read every message.

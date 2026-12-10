@@ -36,7 +36,7 @@ export function ProgramList({
           <p className="font-label text-xs uppercase tracking-[0.08em] text-accent-ink">
             {typeLabel[program.type ?? ''] ?? 'Program'}
           </p>
-          <h3 className="mt-2 font-display text-2xl uppercase leading-none">{program.name}</h3>
+          <h3 className="mt-2 font-label text-2xl font-semibold uppercase leading-none">{program.name}</h3>
           {program.summary ? (
             <p className="mt-3 text-base leading-relaxed text-ink/75">{program.summary}</p>
           ) : null}
