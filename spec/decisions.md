@@ -160,3 +160,29 @@ never display `0+` again.
 | Renaming live slugs to the v1 IA (`/about`, `/team`, `/sponsors`, `/contact`) | Costs SEO continuity for no functional gain |
 | HubSpot Payments for the store | No real catalogue/cart; Stripe needed anyway for deposits |
 
+---
+
+## Revenue and content decisions — proposed 10 Dec 2026
+
+Status: **partially implemented 10 Dec 2026**; design/IA, legal name, sponsor tiers and
+content-source policy are confirmed. Team additions and entity/tax status remain open.
+
+| ID | Decision | Why | Owner | Status |
+|---|---|---|---|---|
+| D-08 | **Revenue-first IA.** Header carries Book the Drive and Donate; Drive and sponsorship are surfaced above institutional content; every page has one revenue CTA. | The site currently routes attention to Contact instead of bookings or sponsorships. | Hal | In progress — header, hero, mobile bar, app page and Drive quote form done |
+| D-09 | **Two sponsor tracks.** Program/player sponsorship keeps the older $75k / $55k / $40k / $25k structure; event sponsorship uses $500–$10k; the $2.5k–$10k website tiers are retired. Prices stay off the public site. | Three conflicting tier systems are live in the source material. Owner confirmed the older tiers on 2026-12-10. | Lauren / Hal | Approved internally — no public prices |
+| D-10 | **The app is live.** `/app` promotes the App Store and Google Play listings, QR code and feature story; no “coming soon” state. | Both listings are live and the current page is wrong. | Hal | Implemented |
+| D-11 | **State Fair becomes an event page** with volunteer signup and sponsor CTA. If the 2026 event is past, the page is a recap and 2027 template. | The volunteer sheet is an operational asset with no public funnel. | Hal | Implemented — 2026 recap + next-year interest list |
+| D-12 | **Hero route A.** Full-bleed real footage with a solid angled copy panel; poster-only on mobile; 8–12s three-beat loop. | Copy is competing with the video; the current loop is vehicle-led and heavy. | Hal | Implemented first pass — new footage pending |
+| D-13 | **Legal name is Disinvested Youth Gaming Initiative.** Entity/tax status remains separate and unresolved; tax copy stays unchanged per owner. | Owner confirmed the legal name 2026-12-10; App Store still says “Developed.” | Hal | Name approved; entity/tax pending |
+| D-14 | **The 2026 build-kit design and current IA remain authoritative.** The Website Outline is a content source only; do not adopt Goldman/Golos, gradients, rounded 210×84 buttons or the six-page IA. | The outline is a legacy WordPress brief with 2025 goals; the current site is the 2026 rebuild. | Hal | Approved 2026-12-10 |
+| D-15 | **New team members are not published until the review.** Kate, Malcolm and Joseph are pending; Crystal is unconfirmed. Old-logo shirts/truck in the new photos need a decision. | Roles, bios and brand fit are not confirmed. | Hal | Pending team review |
+
+Supporting artifacts:
+
+- `spec/content-register.md` — canonical facts and status.
+- `spec/asset-manifest.md` — photo/logo shortlist and rights.
+- `docs/revenue-ia.md` — page map and funnel.
+- `docs/hero-video-spec.md` — storyboard and technical spec.
+
+

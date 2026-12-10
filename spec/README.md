@@ -28,7 +28,9 @@ stack is settled as **Next.js App Router**.
 | File | Purpose |
 |---|---|
 | `README.md` | This index |
-| `decisions.md` | **The ledger.** D-01…D-07, the stack, the accepted defaults, open items |
+| `decisions.md` | **The ledger.** D-01…D-13, the stack, the accepted defaults, open items |
+| `content-register.md` | **Canonical public facts** — value, source, owner, status, last verified |
+| `asset-manifest.md` | Asset shortlist, photo/logo recommendations, rights and consent |
 | `audit-findings.md` | Live crawl of Dec 2, 2026: stack evidence, route status, bugs, site generations |
 | `requirements.md` | FR-01…FR-21 + NFRs + out of scope |
 | `design.md` | IA/navigation, route map, booking flow + state machine, 404 behaviour |
@@ -43,8 +45,18 @@ stack is settled as **Next.js App Router**.
 > in `next.config.js` — Next's config `redirects()` emits 308, and FR-09 requires
 > a literal 301.
 
-**Read order:** `decisions.md` → `audit-findings.md` → `requirements.md` →
-`design.md` → `content-model.yaml` → `architecture.json` → `tasks.json`.
+**Read order:** `decisions.md` → `content-register.md` → `asset-manifest.md` →
+`audit-findings.md` → `requirements.md` → `design.md` → `content-model.yaml` →
+`architecture.json` → `tasks.json`.
+
+Revenue and hero planning (Dec 10, 2026):
+
+| File | Purpose |
+|---|---|
+| `docs/revenue-ia.md` | Revenue-first page map, funnel, sponsorship tracks |
+| `docs/hero-video-spec.md` | Hero storyboard, layout, performance and production options |
+| `docs/review-pack-2026-12-10.md` | Compiled decisions and team-review questions |
+| `docs/programs-content-map.md` | Formats × tracks model for merging the outline’s program ideas |
 
 ---
 
