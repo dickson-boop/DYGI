@@ -44,3 +44,6 @@ next-env.d.ts
 
 # staging inbox for source assets (copied into public/ where used)
 public/assets-inbox/
+
+# local media tools (FFmpeg build; not deployed)
+tools/

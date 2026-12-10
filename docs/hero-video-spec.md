@@ -1,7 +1,7 @@
 # Hero Video Specification
 
-Status: proposed — 2026-12-10
-Scope: home page hero only. No code changes until the route is agreed.
+Status: implemented — 2026-12-10 (see “Implemented” below)
+Scope: home page hero only.
 
 ## Current state
 
@@ -159,8 +159,30 @@ ffmpeg -i 937A5042.MP4 -t 6 \
   -an -movflags +faststart hero-gamble-720.mp4
 ```
 
-The current environment has no `ffmpeg`, so I cannot produce this cut here. Drop the
-encoded file into `public/video/` and I will wire it into the poster-first hero.
+The current environment now has a local FFmpeg build under `tools/ffmpeg` (not
+committed). The encoded cut and poster are in `public/video/`.
+
+## Implemented — 2026-12-10
+
+- Source: `937A5041.MP4`, 0.1s–5.3s.
+- Crop: 864×1080 from x=380, scaled to **720×900** (4:5) so it fills the right
+  hero panel rather than stretching across the full viewport.
+- Encode: H.264 MP4, CRF 25, no audio, 24 fps, faststart.
+- Outputs:
+  - `public/video/hero-gamble.mp4` — 331 KB
+  - `public/video/hero-gamble.webm` — 230 KB
+  - `public/video/hero-gamble-poster.jpg` — 71 KB (900×1125)
+- `HeroMedia` now confines the desktop media to the visible right panel; mobile
+  gets the poster only. Video still mounts only on desktop with motion allowed.
+
+Command used:
+
+```bash
+ffmpeg -ss 0.1 -i 937A5041.MP4 -t 5.2 -an \
+  -vf "crop=864:1080:380:0,scale=720:900:flags=lanczos" \
+  -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p \
+  -movflags +faststart public/video/hero-gamble.mp4
+```
 
 ## Acceptance criteria
 

@@ -111,15 +111,15 @@ export default async function HomePage() {
       {/* HERO — real footage on the right, solid angled copy panel on the left */}
       <section className="relative flex min-h-[620px] items-end overflow-hidden text-on-dark lg:min-h-[760px]">
         <HeroMedia
-          poster="/video/hero-poster.jpg"
-          mp4="/video/hero-loop.mp4"
-          webm="/video/hero-loop.webm"
+          poster="/video/hero-gamble-poster.jpg"
+          mp4="/video/hero-gamble.mp4"
+          webm="/video/hero-gamble.webm"
         />
 
         {/* Mobile: legibility scrim only. Desktop: solid angled panel. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.25)_0%,rgba(11,11,12,0.92)_72%)] lg:hidden"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.55)_0%,rgba(11,11,12,0.9)_55%,rgba(11,11,12,0.96)_100%)] lg:hidden"
         />
         <div
           aria-hidden="true"
