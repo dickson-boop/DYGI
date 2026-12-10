@@ -162,27 +162,35 @@ ffmpeg -i 937A5042.MP4 -t 6 \
 The current environment now has a local FFmpeg build under `tools/ffmpeg` (not
 committed). The encoded cut and poster are in `public/video/`.
 
-## Implemented — 2026-12-10
+## Implemented — 2026-12-11 (current)
 
-- Source: `937A5041.MP4`, 0.1s–5.3s.
-- Crop: 864×1080 from x=380, scaled to **720×900** (4:5) so it fills the right
-  hero panel rather than stretching across the full viewport.
-- Encode: H.264 MP4, CRF 25, no audio, 24 fps, faststart.
+The first encode used `937A5041.MP4`, a 5-second two-shot of two students. It was
+emotional but **too static at hero size** — it read as a photograph rather than a
+moving image. The unused 91-second `hero-reel-full.mp4` has the truck exterior,
+the PC interior, racing and event footage, so the hero now uses a six-second cut
+from that reel.
+
+- Source: `public/video/hero-reel-full.mp4`, 2s–8s.
+- Montage: truck exterior → PC interior → racing/gaming.
+- Encode: 1280×720, H.264 MP4, CRF 24, no audio, 24 fps, faststart.
 - Outputs:
-  - `public/video/hero-gamble.mp4` — 331 KB
-  - `public/video/hero-gamble.webm` — 230 KB
-  - `public/video/hero-gamble-poster.jpg` — 71 KB (900×1125)
-- `HeroMedia` now confines the desktop media to the visible right panel; mobile
-  gets the poster only. Video still mounts only on desktop with motion allowed.
+  - `public/video/hero-reel-cut.mp4` — 942 KB
+  - `public/video/hero-reel-cut.webm` — 813 KB
+  - `public/video/hero-reel-cut-poster.jpg` — 144 KB (1600×900)
+- `HeroMedia` confines the desktop video to the visible right panel; mobile gets
+  the poster only. A CSS poster fallback sits behind the media so a failed video
+  never renders as a black panel.
 
 Command used:
 
 ```bash
-ffmpeg -ss 0.1 -i 937A5041.MP4 -t 5.2 -an \
-  -vf "crop=864:1080:380:0,scale=720:900:flags=lanczos" \
-  -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p \
-  -movflags +faststart public/video/hero-gamble.mp4
+ffmpeg -ss 2 -i public/video/hero-reel-full.mp4 -t 6 -an \
+  -vf "scale=1280:720:flags=lanczos" \
+  -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p \
+  -movflags +faststart public/video/hero-reel-cut.mp4
 ```
+
+The earlier `937A5041` cut remains in `public/video/` as a fallback asset.
 
 ## Acceptance criteria
 

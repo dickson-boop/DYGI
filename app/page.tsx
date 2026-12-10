@@ -119,9 +119,9 @@ export default async function HomePage() {
       {/* HERO — real footage on the right, solid angled copy panel on the left */}
       <section className="relative flex min-h-[620px] items-end overflow-hidden text-on-dark lg:min-h-[760px]">
         <HeroMedia
-          poster="/video/hero-gamble-poster.jpg"
-          mp4="/video/hero-gamble.mp4"
-          webm="/video/hero-gamble.webm"
+          poster="/video/hero-reel-cut-poster.jpg"
+          mp4="/video/hero-reel-cut.mp4"
+          webm="/video/hero-reel-cut.webm"
         />
 
         {/* Mobile: legibility scrim only. Desktop: solid angled panel. */}

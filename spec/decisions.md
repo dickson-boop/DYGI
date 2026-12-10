@@ -202,3 +202,10 @@ site-wide system, carrying the DYGI logo and orange.
   booking itself hands off to the product site.
 - Pricing on the Drive page is copied from the live product site and remains
   **pending confirmation** before launch.
+
+## D-17 — Dynamic hero reel
+
+The 5-second two-shot from 937A5041 read as a still at hero size. The hero uses a
+6-second cut from the existing 91-second hero-reel-full.mp4 (truck exterior →
+PC interior → racing), encoded at 1280×720 / 942 KB with a 1600×900 poster. The
+static cut remains as a fallback asset.
